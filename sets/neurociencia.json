@@ -1,4 +1,4 @@
- {
+{
   "meta": {
     "titulo": "Neurociencia",
     "subtitulo": "",
@@ -6308,6 +6308,726 @@
       "teoria": {
         "titulo": "IIT vs. GWT",
         "texto": "La teoría de la información integrada (IIT) y la teoría del espacio de trabajo global (GWT) son dos de las teorías más influyentes sobre la conciencia. Aunque ambas buscan explicar qué es la conciencia y cómo surge, difieren en sus supuestos y en sus predicciones.\n\nLa **IIT** (Tononi) identifica la conciencia con la **integración de información**. Propone que un sistema es consciente en la medida en que genera información integrada (Φ), es decir, en que su estado actual no puede descomponerse en partes independientes. La conciencia no es una función específica, sino una propiedad de la red. La IIT pone el énfasis en la arquitectura del sistema y en la integración causal.\n\nLa **GWT** (Baars, Dehaene) identifica la conciencia con la **difusión global de información**. Propone que la conciencia surge cuando la información se vuelve disponible a nivel global, a través de un \"espacio de trabajo\" que la difunde a múltiples sistemas. La conciencia no es una propiedad de la red, sino un proceso funcional: la información se hace consciente cuando se \"transmite\" globalmente.\n\nLa diferencia central es, por lo tanto, qué se identifica con la conciencia: la integración (IIT) o la difusión global (GWT). Ambas teorías tienen puntos fuertes y limitaciones, y su comparación es un tema activo de investigación.\n\nLas otras opciones son incorrectas. La IIT no se centra en el tálamo ni en el cerebelo (aunque la corteza tiene alto Φ), no es una teoría cuántica (es clásica), y no se distingue de la GWT por la técnica de medición (ambas se pueden estudiar con EEG y fMRI).\n\n<em>Ejemplo adicional:</em> en experimentos con TMS-EEG, se ha mostrado que la integración de la información (IIT) se reduce en estados de inconsciencia, mientras que la difusión global (GWT) también se altera; ambas teorías hacen predicciones contrastables que se están investigando."
+      }
+    },
+    {
+      "id": 351,
+      "tema": "Sueño",
+      "elo": 950,
+      "q": "El sonambulismo ocurre típicamente durante:",
+      "opts": [
+        "La fase REM",
+        "La fase N1",
+        "La fase N3 (sueño profundo)",
+        "La fase N2"
+      ],
+      "a": 2,
+      "sol": "El sonambulismo es un trastorno de arousal que ocurre durante el sueño profundo N3, típicamente en la primera mitad de la noche.",
+      "teoria": {
+        "titulo": "Sonambulismo",
+        "texto": "El sonambulismo es un trastorno de arousal (despertar parcial) que ocurre durante el sueño profundo N3, típicamente en la primera mitad de la noche, cuando N3 predomina. No es una \"actuación de sueños\" como en el REM: el sujeto está en un estado híbrido entre sueño y vigilia, con la corteza parcialmente despierta pero sin conciencia plena.\n\nDurante un episodio, el sujeto puede levantarse, caminar, realizar conductas automáticas e incluso hablar, con los ojos abiertos pero mirada ausente. Al despertar, no recuerda lo ocurrido. Es más frecuente en niños y suele remitir en la adolescencia. Los factores desencadenantes incluyen privación de sueño, fiebre, estrés y algunos fármacos.\n\nEs importante distinguirlo del trastorno de conducta del sueño REM (RBD), que ocurre en REM y se asocia con pérdida de atonía y conductas violentas, y de las pesadillas, que ocurren en REM y se recuerdan."
+      }
+    },
+    {
+      "id": 352,
+      "tema": "Sueño",
+      "elo": 1000,
+      "q": "Los terrores nocturnos se distinguen de las pesadillas porque:",
+      "opts": [
+        "Ocurren en REM y el niño recuerda el contenido",
+        "Ocurren en N3, con amnesia del episodio y sin despertar completo",
+        "Se asocian a enuresis nocturna",
+        "Son más frecuentes en adultos que en niños"
+      ],
+      "a": 1,
+      "sol": "Los terrores nocturnos ocurren en N3, con arousal autonómico intenso, amnesia del episodio y sin despertar completo; las pesadillas ocurren en REM y se recuerdan.",
+      "teoria": {
+        "titulo": "Terrores nocturnos vs. pesadillas",
+        "texto": "Los terrores nocturnos y las pesadillas son dos fenómenos distintos que a menudo se confunden. La diferencia clave está en la fase del sueño en la que ocurren y en el grado de conciencia y memoria asociado.\n\nLos terrores nocturnos ocurren durante el sueño profundo N3, típicamente en la primera mitad de la noche. El niño se sienta o grita, con intensa activación autonómica (taquicardia, sudoración, midriasis), pero no está completamente despierto y no responde a los intentos de consuelo. Al día siguiente, no recuerda el episodio (amnesia). Suelen remitir espontáneamente con la edad.\n\nLas pesadillas, en cambio, ocurren en REM, generalmente en la segunda mitad de la noche. El sujeto se despierta con miedo, recuerda el contenido onírico y responde al consuelo. Son más frecuentes en niños mayores y adultos, y pueden asociarse con estrés o trauma.\n\nEl manejo es distinto: los terrores nocturnos suelen requerir solo tranquilidad y medidas de seguridad, mientras que las pesadillas recurrentes pueden beneficiarse de terapia cognitivo-conductual."
+      }
+    },
+    {
+      "id": 353,
+      "tema": "Sueño",
+      "elo": 1050,
+      "q": "El síndrome de piernas inquietas se caracteriza por:",
+      "opts": [
+        "Movimientos oculares rápidos durante el sueño",
+        "Urgencia de mover las piernas, peor en reposo y de noche",
+        "Apneas centrales durante el sueño REM",
+        "Parálisis del sueño recurrente"
+      ],
+      "a": 1,
+      "sol": "El SPI produce una urgencia irresistible de mover las piernas, que empeora en reposo y por la noche, y mejora con el movimiento.",
+      "teoria": {
+        "titulo": "Síndrome de piernas inquietas",
+        "texto": "El síndrome de piernas inquietas (SPI) es un trastorno sensitivo-motor del sueño que se caracteriza por una urgencia irresistible de mover las piernas, generalmente acompañada de sensaciones desagradables (hormigueo, quemazón, dolor).\n\nSus criterios diagnósticos incluyen: (1) urgencia de mover las piernas, (2) empeoramiento en reposo, (3) alivio con el movimiento, (4) empeoramiento por la noche. Los síntomas siguen un ritmo circadiano y suelen aparecer en la tarde o noche, interfiriendo con el inicio del sueño.\n\nSu fisiopatología se relaciona con una disfunción del sistema dopaminérgico y con alteraciones del metabolismo del hierro en el cerebro. Por eso, la ferritina baja es un factor de riesgo, y el tratamiento incluye suplementos de hierro cuando hay déficit, agonistas dopaminérgicos y gabapentinoides.\n\nEs importante distinguirlo de los movimientos periódicos de las extremidades (PLMS), que son movimientos involuntarios durante el sueño y pueden coexistir con el SPI."
+      }
+    },
+    {
+      "id": 354,
+      "tema": "Sueño",
+      "elo": 1080,
+      "q": "El bruxismo del sueño se define como:",
+      "opts": [
+        "Rechinamiento o apretamiento de dientes durante el sueño",
+        "Ronquido intenso con apneas",
+        "Movimientos periódicos de las extremidades",
+        "Somniloquia con contenido verbal"
+      ],
+      "a": 0,
+      "sol": "El bruxismo del sueño es la actividad masticatoria repetitiva caracterizada por apretar o rechinar los dientes durante el sueño.",
+      "teoria": {
+        "titulo": "Bruxismo del sueño",
+        "texto": "El bruxismo del sueño es una actividad masticatoria repetitiva durante el sueño, caracterizada por apretar o rechinar los dientes. Se considera un trastorno del movimiento relacionado con el sueño, no una simple consecuencia del estrés.\n\nSu fisiopatología involucra una activación anómala del sistema nervioso autónomo y de los circuitos motores durante el sueño, con participación de la vigilancia y del arousal. Puede ser primario (sin causa identificable) o secundario (a fármacos como ISRS, o a trastornos del sueño como la apnea).\n\nLas consecuencias incluyen desgaste dental (atrición), dolor orofacial, cefaleas matutinas y trastornos de la articulación temporomandibular. El diagnóstico se realiza con polisomnografía o con dispositivos portátiles de electromiografía.\n\nEl tratamiento incluye medidas dentales (férulas oclusales), terapia cognitivo-conductual, relajación y, en casos seleccionados, toxina botulínica. Es importante tratar las causas secundarias, como la apnea obstructiva del sueño."
+      }
+    },
+    {
+      "id": 355,
+      "tema": "Sueño",
+      "elo": 900,
+      "q": "¿Cuál de las siguientes es una recomendación de higiene del sueño?",
+      "opts": [
+        "Usar la cama para trabajar y dormir",
+        "Exponerse a luz brillante antes de acostarse",
+        "Mantener horarios regulares de sueño",
+        "Consumir cafeína por la tarde"
+      ],
+      "a": 2,
+      "sol": "Mantener horarios regulares es una recomendación central de higiene del sueño; las otras opciones empeoran el sueño.",
+      "teoria": {
+        "titulo": "Higiene del sueño",
+        "texto": "La higiene del sueño es un conjunto de prácticas y hábitos que favorecen un sueño de buena calidad. Aunque por sí sola no cura el insomnio crónico, es una parte importante del tratamiento y de la prevención.\n\nSus recomendaciones principales incluyen:\n\n- Mantener horarios regulares de acostarse y levantarse, incluso los fines de semana.\n- Usar la cama solo para dormir y para la intimidad, no para trabajar, comer o ver televisión.\n- Evitar la cafeína por la tarde y el alcohol por la noche (el alcohol fragmenta el sueño, aunque facilite el inicio).\n- Evitar comidas pesadas y ejercicio intenso antes de acostarse.\n- Exponerse a luz natural durante el día y reducir la luz brillante por la noche.\n- Crear un ambiente oscuro, silencioso y fresco en el dormitorio.\n- Establecer una rutina relajante antes de dormir.\n\nEs importante entender que la higiene del sueño es un componente, no un tratamiento completo. En el insomnio crónico, la terapia cognitivo-conductual (TCC-I) es el tratamiento de primera línea, y la higiene del sueño se integra en ella."
+      }
+    },
+    {
+      "id": 356,
+      "tema": "Neurociencia cognitiva",
+      "elo": 950,
+      "q": "El efecto de posición serial en memoria se refiere a:",
+      "opts": [
+        "Mejor recuerdo de los ítems iniciales y finales de una lista",
+        "Peor recuerdo de los ítems finales de una lista",
+        "Independencia del orden de presentación",
+        "Mejor recuerdo de los ítems intermedios"
+      ],
+      "a": 0,
+      "sol": "El efecto de posición serial muestra primacía (mejor recuerdo inicial) y recencia (mejor recuerdo final).",
+      "teoria": {
+        "titulo": "Efecto de posición serial",
+        "texto": "El efecto de posición serial es un fenómeno clásico de la memoria que describe cómo el orden de presentación de los ítems influye en su recuerdo. Se observa en tareas de recuerdo libre, donde el sujeto debe recordar una lista de palabras en cualquier orden.\n\nEl patrón típico tiene dos componentes:\n\n- **Efecto de primacía:** los primeros ítems de la lista se recuerdan mejor, porque han tenido más tiempo para ser transferidos a la memoria de largo plazo.\n- **Efecto de recencia:** los últimos ítems también se recuerdan mejor, porque todavía están disponibles en la memoria de trabajo.\n\nLos ítems intermedios se recuerdan peor, porque sufren interferencia tanto de los anteriores como de los posteriores.\n\nEl efecto de posición serial es importante porque apoya la distinción entre memoria de corto y largo plazo. La primacía se asocia con la memoria de largo plazo, y la recencia con la memoria de trabajo. Cuando se introduce una tarea distractora entre la presentación y el recuerdo, el efecto de recencia desaparece, lo que confirma su dependencia de la memoria de trabajo."
+      }
+    },
+    {
+      "id": 357,
+      "tema": "Neurociencia cognitiva",
+      "elo": 1000,
+      "q": "La curva de olvido de Ebbinghaus muestra que:",
+      "opts": [
+        "El olvido es lineal con el tiempo",
+        "El olvido es rápido al inicio y luego se estabiliza",
+        "No hay olvido en los primeros días",
+        "El olvido depende solo del tipo de material"
+      ],
+      "a": 1,
+      "sol": "Ebbinghaus mostró que el olvido es rápido en las primeras horas y luego se desacelera, siguiendo una curva exponencial.",
+      "teoria": {
+        "titulo": "Curva de olvido de Ebbinghaus",
+        "texto": "Hermann Ebbinghaus, a finales del siglo XIX, fue pionero en el estudio experimental de la memoria. Para evitar la influencia del significado, utilizó sílabas sin sentido y se estudió a sí mismo como sujeto, midiendo cuánto olvidaba con el tiempo.\n\nSu hallazgo principal es la **curva de olvido**: el olvido es muy rápido en las primeras horas y días, y luego se desacelera, siguiendo una función aproximadamente exponencial. Es decir, perdemos gran parte de lo aprendido poco después de aprenderlo, pero lo que queda se estabiliza relativamente.\n\nEste patrón tiene implicaciones prácticas. Sugiere que el repaso espaciado (revisar el material a intervalos crecientes) es más eficaz que el repaso masivo, porque interfiere con la curva de olvido en los momentos en que más se olvida. También sugiere que la consolidación inicial es crítica.\n\nEs importante entender que la curva de Ebbinghaus se obtuvo con sílabas sin sentido, y que el olvido de material significativo es más lento. Sin embargo, el patrón general de olvido rápido inicial se ha confirmado en múltiples estudios."
+      }
+    },
+    {
+      "id": 358,
+      "tema": "Neurociencia cognitiva",
+      "elo": 1050,
+      "q": "La ceguera por desatención (inattentional blindness) se refiere a:",
+      "opts": [
+        "La incapacidad de detectar un estímulo inesperado cuando la atención está ocupada",
+        "La pérdida de visión periférica",
+        "La dificultad para reconocer caras",
+        "La incapacidad de detectar cambios en la escena"
+      ],
+      "a": 0,
+      "sol": "La ceguera por desatención ocurre cuando un estímulo inesperado no se percibe porque la atención está enfocada en otra tarea.",
+      "teoria": {
+        "titulo": "Ceguera por desatención",
+        "texto": "La ceguera por desatención (inattentional blindness) es un fenómeno perceptual en el que un estímulo inesperado, pero completamente visible, no se percibe porque la atención está enfocada en otra tarea. Fue popularizado por el experimento del gorila de Simons y Chabris (1999), en el que los participantes, concentrados en contar pases de balón, no veían a una persona disfrazada de gorila que cruzaba la escena.\n\nEste fenómeno demuestra que la percepción no es una grabación pasiva de la realidad, sino un proceso constructivo que depende de la atención. Sin atención, la información puede no llegar a la conciencia, aunque los ojos la capturen.\n\nEs importante distinguirla de la ceguera al cambio (change blindness), que es la dificultad de detectar cambios en una escena, y de la ceguera por desatención a estímulos emocionales, que puede estar modulada por el contenido afectivo.\n\nLa ceguera por desatención tiene implicaciones prácticas: en la conducción, en la medicina (por ejemplo, radiología) y en la seguridad, donde la atención sostenida es crítica."
+      }
+    },
+    {
+      "id": 359,
+      "tema": "Neurociencia cognitiva",
+      "elo": 1020,
+      "q": "El efecto cocktail party se refiere a:",
+      "opts": [
+        "La capacidad de seguir una conversación en un ambiente ruidoso",
+        "La pérdida de audición en ambientes ruidosos",
+        "La dificultad de recordar nombres en fiestas",
+        "La tendencia a hablar más en grupos grandes"
+      ],
+      "a": 0,
+      "sol": "El efecto cocktail party es la capacidad de atender selectivamente a una voz entre múltiples conversaciones.",
+      "teoria": {
+        "titulo": "Efecto cocktail party",
+        "texto": "El efecto cocktail party, descrito por Cherry en 1953, es la capacidad de atender selectivamente a una conversación en un ambiente ruidoso, con múltiples voces simultáneas. Es un ejemplo clásico de atención selectiva auditiva.\n\nEl fenómeno tiene dos componentes. Por un lado, podemos seguir una voz objetivo e ignorar las demás (atención selectiva). Por otro, podemos detectar información relevante en las voces no atendidas, como nuestro nombre (efecto de \"propio nombre\"). Este segundo componente sugiere que las voces no atendidas se procesan al menos parcialmente.\n\nLos modelos teóricos incluyen el filtro temprano (Broadbent), que propone que la selección ocurre en etapas sensoriales, y el filtro tardío (Treisman), que propone que la selección ocurre después del procesamiento semántico. La evidencia actual sugiere que ambos mecanismos coexisten, dependiendo de la carga y del contexto.\n\nA nivel neural, el efecto se asocia con la corteza auditiva y con redes frontoparietales de atención. Se ha estudiado con EEG, MEG y fMRI, y se ha vinculado con la capacidad de segregación auditiva."
+      }
+    },
+    {
+      "id": 360,
+      "tema": "Neurociencia cognitiva",
+      "elo": 1120,
+      "q": "La afasia de Wernicke se caracteriza por:",
+      "opts": [
+        "Habla no fluida con agramatismo",
+        "Comprensión alterada con habla fluida pero sin sentido",
+        "Repetición preservada con comprensión alterada",
+        "Mutismo con comprensión preservada"
+      ],
+      "a": 1,
+      "sol": "La afasia de Wernicke (temporal posterior) produce habla fluida pero incoherente y comprensión alterada.",
+      "teoria": {
+        "titulo": "Afasia de Wernicke",
+        "texto": "La afasia de Wernicke es un trastorno del lenguaje causado por una lesión en la región posterior del giro temporal superior del hemisferio izquierdo, conocida como área de Wernicke (área de Brodmann 22).\n\nSus características clínicas son distintas de las de la afasia de Broca. El habla es fluida, con prosodia normal, pero el contenido es incoherente, con parafasias (sustituciones de palabras) y neologismos. La comprensión del lenguaje está alterada, y el paciente puede no ser consciente de sus errores (anosognosia). La repetición también está alterada.\n\nEl modelo clásico de Wernicke-Geschwind propone que el área de Wernicke es el centro de la comprensión del lenguaje, y que se conecta con el área de Broca (producción) a través del fascículo arqueado. La lesión de esta vía produce la afasia de conducción, con repetición alterada y comprensión relativamente preservada.\n\nEs importante distinguir la afasia de Wernicke de la afasia de Broca (habla no fluida, agramatismo, comprensión preservada) y de la afasia global (afectación de ambas funciones)."
+      }
+    },
+    {
+      "id": 361,
+      "tema": "Neurociencia cognitiva",
+      "elo": 1150,
+      "q": "La teoría de prospectos de Kahneman y Tversky propone que:",
+      "opts": [
+        "Las personas evalúan resultados en términos absolutos",
+        "Las pérdidas pesan más que las ganancias equivalentes",
+        "La utilidad es siempre lineal con el valor",
+        "Las decisiones son independientes del contexto"
+      ],
+      "a": 1,
+      "sol": "La aversión a la pérdida: las pérdidas duelen más de lo que las ganancias equivalentes satisfacen.",
+      "teoria": {
+        "titulo": "Teoría de prospectos",
+        "texto": "La teoría de prospectos (prospect theory), propuesta por Daniel Kahneman y Amos Tversky en 1979, es una de las teorías más influyentes en la economía del comportamiento y en la neurociencia de la decisión. Describe cómo las personas toman decisiones en situaciones de riesgo, y se aparta de la teoría de la utilidad esperada.\n\nSus ideas centrales son:\n\n- **Aversión a la pérdida:** las pérdidas pesan más que las ganancias equivalentes. Perder 100 dólares duele más de lo que ganar 100 satisface. Esto se refleja en la asimetría de la función de valor.\n- **Punto de referencia:** las personas evalúan los resultados en relación con un punto de referencia (el statu quo), no en términos absolutos.\n- **Sensibilidad decreciente:** la diferencia entre 100 y 200 se percibe más que entre 1100 y 1200.\n- **Sesgo en la probabilidad:** las personas sobreestiman las probabilidades pequeñas y subestiman las grandes.\n\nA nivel neural, la aversión a la pérdida se ha asociado con la amígdala y la ínsula, mientras que la evaluación de ganancias se asocia con el estriado ventral y la corteza prefrontal ventromedial."
+      }
+    },
+    {
+      "id": 362,
+      "tema": "Neurociencia cognitiva",
+      "elo": 1080,
+      "q": "La teoría de James-Lange de la emoción propone que:",
+      "opts": [
+        "La emoción precede a la respuesta fisiológica",
+        "La respuesta fisiológica precede a la emoción",
+        "La emoción y la fisiología son simultáneas e independientes",
+        "Las emociones son puramente cognitivas"
+      ],
+      "a": 1,
+      "sol": "James-Lange: primero ocurre la respuesta corporal y luego se interpreta como emoción.",
+      "teoria": {
+        "titulo": "Teoría de James-Lange",
+        "texto": "La teoría de James-Lange, propuesta de forma independiente por William James y Carl Lange a finales del siglo XIX, es una de las primeras teorías modernas de la emoción. Su idea central es que la emoción es la percepción de los cambios corporales que ocurren en respuesta a un estímulo.\n\nEl orden propuesto es: estímulo → respuesta fisiológica (taquicardia, sudoración, tensión muscular) → emoción (miedo). Es decir, no tememos y luego temblamos, sino que temblamos y luego interpretamos ese estado como miedo. La emoción sería la etiqueta que ponemos a la respuesta corporal.\n\nEsta teoría contrasta con la de Cannon-Bard, que propone que la emoción y la respuesta fisiológica ocurren simultáneamente e independientemente, y con las teorías cognitivas (como la de Schachter-Singer), que enfatizan la interpretación cognitiva del arousal.\n\nLa teoría de James-Lange tiene apoyo parcial: la retroalimentación corporal influye en la emoción (como muestran los estudios de la postura facial y la respiración), pero no es suficiente por sí sola. La evidencia actual sugiere que la emoción involucra tanto la interpretación cognitiva como la retroalimentación corporal."
+      }
+    },
+    {
+      "id": 363,
+      "tema": "Neurociencia cognitiva",
+      "elo": 1000,
+      "q": "El condicionamiento operante se distingue del clásico porque:",
+      "opts": [
+        "Asocia un estímulo neutro con uno incondicionado",
+        "La conducta se modifica por sus consecuencias",
+        "No requiere aprendizaje",
+        "Solo ocurre en animales no humanos"
+      ],
+      "a": 1,
+      "sol": "En el operante, la conducta se modifica por refuerzos o castigos; en el clásico, por asociación de estímulos.",
+      "teoria": {
+        "titulo": "Condicionamiento clásico vs. operante",
+        "texto": "El condicionamiento es un proceso de aprendizaje por asociación, y existen dos formas principales: el clásico (pavloviano) y el operante (instrumental).\n\nEl **condicionamiento clásico**, descubierto por Pavlov, asocia un estímulo neutro con un estímulo incondicionado. Por ejemplo, un tono (estímulo neutro) se presenta repetidamente con comida (estímulo incondicionado); tras el aprendizaje, el tono solo produce salivación (respuesta condicionada). El sujeto aprende a anticipar el estímulo incondicionado a partir del condicionado. Es un aprendizaje de estímulos.\n\nEl **condicionamiento operante**, estudiado por Thorndike y Skinner, modifica la conducta en función de sus consecuencias. Si una conducta produce un refuerzo (recompensa), aumenta su frecuencia; si produce un castigo, disminuye. El sujeto aprende a asociar su propia conducta con las consecuencias. Es un aprendizaje de conductas.\n\nAmbos tipos de aprendizaje comparten mecanismos de plasticidad sináptica y se han estudiado en modelos animales. En el condicionamiento clásico, la amígdala es clave para el miedo condicionado; en el operante, el estriado y la dopamina son clave para el aprendizaje por refuerzo."
+      }
+    },
+    {
+      "id": 364,
+      "tema": "Neurociencia cognitiva",
+      "elo": 1030,
+      "q": "El priming es un ejemplo de:",
+      "opts": [
+        "Memoria explícita",
+        "Memoria implícita",
+        "Memoria de trabajo",
+        "Memoria prospectiva"
+      ],
+      "a": 1,
+      "sol": "El priming es un efecto de facilitación implícita: la exposición previa facilita el procesamiento posterior.",
+      "teoria": {
+        "titulo": "Priming",
+        "texto": "El priming es un fenómeno de memoria implícita en el que la exposición previa a un estímulo facilita el procesamiento posterior de ese estímulo o de estímulos relacionados. Es una forma de aprendizaje no consciente que influye en la percepción, la cognición y la conducta.\n\nExisten varios tipos de priming:\n\n- **Priming perceptual:** la exposición previa a una palabra o imagen facilita su reconocimiento posterior, incluso con estímulos degradados.\n- **Priming semántico:** la exposición previa a una palabra facilita el procesamiento de palabras relacionadas semánticamente (por ejemplo, \"médico\" facilita \"enfermera\").\n- **Priming de repetición:** la exposición repetida a un estímulo facilita su procesamiento.\n\nEl priming se distingue de la memoria explícita porque no requiere conciencia del episodio de exposición. Los pacientes amnésicos, que tienen déficits graves de memoria explícita, pueden mostrar priming normal, lo que sugiere que el priming depende de sistemas de memoria distintos del hipocampo (probablemente regiones corticales sensoriales).\n\nEl priming se ha estudiado con tareas de decisión léxica, de completación de palabras y de reconocimiento, y se ha vinculado con la plasticidad sináptica en la corteza sensorial."
+      }
+    },
+    {
+      "id": 365,
+      "tema": "Neuroanatomía",
+      "elo": 950,
+      "q": "En la médula espinal, las neuronas motoras se ubican en:",
+      "opts": [
+        "El asta posterior",
+        "El asta anterior",
+        "La comisura blanca",
+        "El ganglio de la raíz dorsal"
+      ],
+      "a": 1,
+      "sol": "Las motoneuronas están en el asta anterior; las sensoriales en el ganglio dorsal y asta posterior.",
+      "teoria": {
+        "titulo": "Organización de la médula espinal",
+        "texto": "La médula espinal tiene una organización anatómica característica que refleja su función: la sustancia gris central tiene forma de mariposa, rodeada por la sustancia blanca periférica.\n\nEn la sustancia gris, el **asta anterior** contiene las motoneuronas que inervan los músculos esqueléticos, y el **asta posterior** contiene las neuronas sensoriales que reciben información de la periferia. Las astas laterales (en la médula torácica y lumbar) contienen neuronas del sistema nervioso autónomo simpático.\n\nEsta organización es funcional: las neuronas motoras están en la parte anterior (ventral), porque los axones motores salen por la raíz anterior hacia los músculos, mientras que las sensoriales están en la parte posterior (dorsal), porque reciben información de la raíz posterior, que viene de los ganglios dorsales.\n\nLa sustancia blanca está organizada en cordones (posterior, lateral y anterior) que contienen tractos ascendentes (sensoriales) y descendentes (motores). Los tractos ascendentes llevan información al cerebro, y los descendentes llevan órdenes motoras a la médula.\n\nEl conocimiento de esta organización es esencial para interpretar los síndromes medulares y las lesiones."
+      }
+    },
+    {
+      "id": 366,
+      "tema": "Neuroanatomía",
+      "elo": 1050,
+      "q": "El círculo de Willis conecta:",
+      "opts": [
+        "Las arterias carótidas internas y el sistema vertebrobasilar",
+        "Las venas yugulares internas",
+        "Las arterias pulmonares",
+        "Los senos venosos durales"
+      ],
+      "a": 0,
+      "sol": "El polígono de Willis anastomosa las carótidas internas con el sistema vertebrobasilar.",
+      "teoria": {
+        "titulo": "Círculo de Willis",
+        "texto": "El círculo de Willis, o polígono de Willis, es una anastomosis arterial en la base del cerebro que conecta las principales arterias que irrigan el encéfalo. Su función es proporcionar una vía alternativa de flujo sanguíneo en caso de oclusión de una de las arterias principales.\n\nSus componentes incluyen:\n\n- Las arterias cerebrales anteriores (ACA), que se conectan por la arteria comunicante anterior.\n- Las arterias carótidas internas, que aportan la mayor parte del flujo.\n- Las arterias cerebrales medias (MCA), que se originan de las carótidas internas.\n- Las arterias cerebrales posteriores (PCA), que se originan del sistema vertebrobasilar.\n- Las arterias comunicantes posteriores, que conectan las carótidas con las PCA.\n\nEl círculo permite que, si una arteria se ocluye, la sangre pueda llegar a la región afectada por otra vía. Sin embargo, esta compensación no siempre es suficiente, y su eficacia varía entre individuos (el polígono puede estar incompleto).\n\nLas aneurismas del polígono de Willis son una causa importante de hemorragia subaracnoidea, y su localización típica se relaciona con los puntos de bifurcación."
+      }
+    },
+    {
+      "id": 367,
+      "tema": "Neuroanatomía",
+      "elo": 1120,
+      "q": "El área de Brodmann 17 corresponde a:",
+      "opts": [
+        "Corteza motora primaria",
+        "Corteza visual primaria",
+        "Corteza somatosensorial primaria",
+        "Corteza auditiva primaria"
+      ],
+      "a": 1,
+      "sol": "El área 17 es la corteza visual primaria (V1); el 4 es motora; 3,1,2 somatosensorial; 41,42 auditiva.",
+      "teoria": {
+        "titulo": "Áreas de Brodmann",
+        "texto": "Korbinian Brodmann, a principios del siglo XX, dividió la corteza cerebral en 52 áreas según su citoarquitectura (la organización de las células en capas). Esta parcelación sigue siendo una referencia fundamental en neuroanatomía y neuroimagen.\n\nAlgunas áreas clave:\n\n- **Área 4:** corteza motora primaria (M1), en el giro precentral.\n- **Áreas 3, 1, 2:** corteza somatosensorial primaria (S1), en el giro postcentral.\n- **Área 17:** corteza visual primaria (V1), en el lóbulo occipital.\n- **Áreas 41 y 42:** corteza auditiva primaria, en el giro temporal superior.\n- **Área 44 y 45:** área de Broca, en el giro frontal inferior.\n- **Área 22:** área de Wernicke, en el giro temporal superior posterior.\n\nLa parcelación de Brodmann se ha refinado con técnicas modernas (como la resonancia de alta resolución y la conectividad funcional), pero sigue siendo una herramienta útil para comunicar la localización de regiones corticales.\n\nEs importante entender que las áreas de Brodmann no son módulos funcionales estrictos: una misma área puede participar en múltiples funciones, y una función puede depender de varias áreas."
+      }
+    },
+    {
+      "id": 368,
+      "tema": "Neuroanatomía",
+      "elo": 1080,
+      "q": "La vía espinotalámica transmite principalmente:",
+      "opts": [
+        "Propiocepción consciente",
+        "Dolor y temperatura",
+        "Tacto fino y vibración",
+        "Control motor voluntario"
+      ],
+      "a": 1,
+      "sol": "El espinotalámico lleva dolor y temperatura; el cordón posterior lleva tacto fino y propiocepción.",
+      "teoria": {
+        "titulo": "Vía espinotalámica",
+        "texto": "La vía espinotalámica es una de las principales vías ascendentes de la médula espinal, encargada de transmitir información de dolor y temperatura al cerebro.\n\nSu recorrido es el siguiente. Las fibras sensoriales de dolor y temperatura (A-delta y C) entran en la médula por la raíz posterior, sinaptan en el asta posterior y cruzan la línea media (decusación) para ascender por el cordón lateral contralateral. Ascienden hasta el tálamo (núcleo ventral posterolateral) y desde allí proyectan a la corteza somatosensorial primaria.\n\nEs importante distinguirla de la vía del cordón posterior (lemnisco medial), que transmite tacto fino, vibración y propiocepción consciente. Esta vía asciende por el cordón posterior ipsilateral, sinapta en los núcleos del bulbo y cruza la línea media en el bulbo (decusación de los lemniscos).\n\nLas lesiones de la vía espinotalámica producen pérdida de dolor y temperatura contralateral, mientras que las lesiones del cordón posterior producen pérdida de tacto fino y propiocepción. El síndrome de Brown-Séquard (hemisección medular) combina ambos patrones."
+      }
+    },
+    {
+      "id": 369,
+      "tema": "Neurofisiología",
+      "elo": 1000,
+      "q": "Los receptores ionotrópicos se distinguen de los metabotrópicos porque:",
+      "opts": [
+        "Son canales iónicos activados por ligando",
+        "Activan proteínas G",
+        "Producen respuestas lentas y prolongadas",
+        "No responden a neurotransmisores"
+      ],
+      "a": 0,
+      "sol": "Los ionotrópicos son canales iónicos que abren directamente con el ligando; los metabotrópicos usan proteínas G.",
+      "teoria": {
+        "titulo": "Receptores ionotrópicos y metabotrópicos",
+        "texto": "Los receptores de neurotransmisores se clasifican en dos grandes familias según su mecanismo de acción: ionotrópicos y metabotrópicos.\n\nLos **receptores ionotrópicos** son canales iónicos activados por ligando. Cuando el neurotransmisor se une, el canal se abre directamente y permite el paso de iones, produciendo una respuesta rápida (milisegundos). Ejemplos: receptores nicotínicos de acetilcolina, AMPA y NMDA de glutamato, GABA-A.\n\nLos **receptores metabotrópicos** están acoplados a proteínas G. Cuando el neurotransmisor se une, activan una cascada de señalización intracelular que puede abrir canales iónicos, modificar la excitabilidad o regular la transcripción génica. Su respuesta es más lenta (segundos a minutos) y más prolongada. Ejemplos: receptores muscarínicos de acetilcolina, GABA-B, receptores metabotrópicos de glutamato (mGluR), receptores de dopamina (D1, D2).\n\nAmbos tipos coexisten y se complementan: los ionotrópicos median la transmisión rápida, y los metabotrópicos modulan la excitabilidad y la plasticidad. Muchos fármacos actúan selectivamente sobre uno u otro tipo."
+      }
+    },
+    {
+      "id": 370,
+      "tema": "Neurofisiología",
+      "elo": 1050,
+      "q": "Las fibras C en la nocicepción se caracterizan por:",
+      "opts": [
+        "Mielinizadas y rápidas",
+        "Amielínicas y lentas, con dolor sordo",
+        "Solo responden a estímulos táctiles",
+        "Conducen propiocepción"
+      ],
+      "a": 1,
+      "sol": "Las fibras C son amielínicas, lentas y median dolor sordo y difuso; las A-delta son mielinizadas y rápidas.",
+      "teoria": {
+        "titulo": "Fibras nociceptivas A-delta y C",
+        "texto": "La nocicepción (percepción del dolor) se transmite por dos tipos principales de fibras sensoriales, que se diferencian por su grado de mielinización, su velocidad de conducción y el tipo de dolor que producen.\n\nLas **fibras A-delta** son mielinizadas, de diámetro medio y velocidad de conducción rápida (5-30 m/s). Responden a estímulos mecánicos intensos y a temperaturas extremas, y producen el dolor agudo, punzante y bien localizado (el \"primer dolor\" de una lesión).\n\nLas **fibras C** son amielínicas, de pequeño diámetro y velocidad de conducción lenta (0,5-2 m/s). Responden a estímulos mecánicos, térmicos y químicos, y producen el dolor sordo, difuso y persistente (el \"segundo dolor\"). Son más numerosas y se asocian con la inflamación y el dolor crónico.\n\nAmbas fibras sinaptan en el asta posterior de la médula y activan la vía espinotalámica. La distinción entre ambas es importante clínicamente: el dolor neuropático y el dolor inflamatorio pueden tener perfiles distintos, y los tratamientos pueden dirigirse selectivamente a una u otra vía."
+      }
+    },
+    {
+      "id": 371,
+      "tema": "Neurofisiología",
+      "elo": 1020,
+      "q": "El órgano tendinoso de Golgi detecta:",
+      "opts": [
+        "La longitud del músculo",
+        "La tensión del tendón",
+        "La temperatura cutánea",
+        "La posición de la cabeza"
+      ],
+      "a": 1,
+      "sol": "El órgano de Golgi detecta la tensión (fuerza) en el tendón; el huso muscular detecta la longitud.",
+      "teoria": {
+        "titulo": "Órgano tendinoso de Golgi",
+        "texto": "El órgano tendinoso de Golgi es un receptor propioceptivo ubicado en la unión entre el músculo y el tendón. A diferencia del huso muscular, que detecta la longitud del músculo, el órgano de Golgi detecta la tensión (fuerza) que se ejerce sobre el tendón.\n\nSu estructura consiste en terminaciones nerviosas enrolladas entre las fibras de colágeno del tendón. Cuando el músculo se contrae y genera tensión, las fibras de colágeno se estiran y comprimen las terminaciones, lo que activa el receptor. Las aferencias del órgano de Golgi son del grupo Ib, mielinizadas y rápidas.\n\nSu función principal es proteger al músculo de tensiones excesivas. Cuando la tensión es muy alta, el órgano de Golgi activa interneuronas inhibitorias en la médula que inhiben las motoneuronas del músculo, produciendo una relajación refleja. Este reflejo se conoce como reflejo miotático inverso o reflejo tendinoso.\n\nEl órgano de Golgi también contribuye a la propiocepción consciente, junto con el huso muscular, y participa en el control fino del movimiento y en la regulación de la fuerza."
+      }
+    },
+    {
+      "id": 372,
+      "tema": "Neurofisiología",
+      "elo": 1100,
+      "q": "La ecuación de Nernst permite calcular:",
+      "opts": [
+        "El potencial de equilibrio de un ion",
+        "La velocidad de conducción del axón",
+        "La capacitancia de la membrana",
+        "La frecuencia de disparo"
+      ],
+      "a": 0,
+      "sol": "Nernst calcula el potencial de equilibrio de un ion según su gradiente de concentración.",
+      "teoria": {
+        "titulo": "Ecuación de Nernst",
+        "texto": "La ecuación de Nernst permite calcular el potencial de equilibrio de un ion, es decir, el potencial de membrana al cual el flujo neto de ese ion a través de la membrana es cero. Es un concepto fundamental en neurofisiología.\n\nLa ecuación es:\n\n$$E_{ion} = \\frac{RT}{zF} \\ln \\frac{[ion]_{ext}}{[ion]_{int}}$$\n\ndonde R es la constante de los gases, T la temperatura absoluta, z la valencia del ion, F la constante de Faraday, y las concentraciones son extracelular e intracelular.\n\nPara los iones relevantes en neuronas, los potenciales de equilibrio típicos son: K+ ≈ -90 mV, Na+ ≈ +60 mV, Cl- ≈ -70 mV, Ca2+ ≈ +130 mV.\n\nEl potencial de reposo de la neurona (~-70 mV) no coincide exactamente con el de ningún ion, porque la membrana es permeable a varios iones. Se calcula con la ecuación de Goldman-Hodgkin-Katz, que pondera la permeabilidad de cada ion.\n\nLa ecuación de Nernst es esencial para entender la generación del potencial de acción, la transmisión sináptica y los efectos de los cambios iónicos en la excitabilidad."
+      }
+    },
+    {
+      "id": 373,
+      "tema": "Neuroimagen",
+      "elo": 1050,
+      "q": "La espectroscopía cercana al infrarrojo (NIRS) mide:",
+      "opts": [
+        "La actividad eléctrica cortical directa",
+        "Cambios en la oxigenación de la hemoglobina cortical",
+        "La densidad de receptores dopaminérgicos",
+        "La integridad de la sustancia blanca"
+      ],
+      "a": 1,
+      "sol": "NIRS usa luz infrarroja para medir cambios hemodinámicos corticales, similar al BOLD pero óptico.",
+      "teoria": {
+        "titulo": "Espectroscopía cercana al infrarrojo (NIRS)",
+        "texto": "La espectroscopía cercana al infrarrojo (NIRS, near-infrared spectroscopy) es una técnica de neuroimagen no invasiva que mide cambios en la oxigenación de la hemoglobina en la corteza cerebral, utilizando luz en el rango del infrarrojo cercano (700-900 nm).\n\nSu principio es similar al de la fMRI: cuando una región cortical se activa, aumenta el flujo sanguíneo local y disminuye la proporción de hemoglobina desoxigenada. La luz infrarroja atraviesa el cráneo y el tejido, y se absorbe de forma distinta según el estado de oxigenación de la hemoglobina. Midiendo la luz que se absorbe y se dispersa, se estima el cambio en la oxigenación.\n\nSus ventajas incluyen la portabilidad, el bajo costo, la ausencia de radiación y la posibilidad de usarla en poblaciones especiales (niños, bebés, pacientes en movimiento). Sus limitaciones incluyen la baja resolución espacial, la penetración limitada a la corteza superficial y la sensibilidad a artefactos (movimiento, pelo).\n\nNIRS se ha usado en estudios de desarrollo cognitivo en bebés, en neurorehabilitación y en la monitorización de la oxigenación cerebral en cuidados intensivos."
+      }
+    },
+    {
+      "id": 374,
+      "tema": "Neuroimagen",
+      "elo": 1120,
+      "q": "Una ventaja del diseño evento-relacionado sobre el de bloques en fMRI es:",
+      "opts": [
+        "Mayor potencia estadística",
+        "Permite estudiar la respuesta a estímulos individuales",
+        "Menor sensibilidad al movimiento",
+        "Mejor relación señal-ruido"
+      ],
+      "a": 1,
+      "sol": "El diseño evento-relacionado permite estimar respuestas a estímulos individuales y analizar ensayos.",
+      "teoria": {
+        "titulo": "Diseño de bloques vs. evento-relacionado",
+        "texto": "En fMRI, el diseño experimental determina cómo se presenta la tarea y cómo se analizan los datos. Los dos diseños principales son el de bloques y el evento-relacionado.\n\nEn el **diseño de bloques**, los estímulos de una misma condición se presentan en bloques de varios segundos (por ejemplo, 20-30 s), separados por períodos de reposo o de otra condición. Este diseño tiene alta potencia estadística, porque la señal BOLD se acumula durante el bloque, y es relativamente robusto al ruido. Sin embargo, no permite estudiar la respuesta a estímulos individuales, y puede verse afectado por la habituación.\n\nEn el **diseño evento-relacionado**, los estímulos se presentan de forma individual y separados por intervalos variables (jitter). Este diseño permite estimar la respuesta a cada estímulo y analizar ensayos individuales, lo que permite estudiar la dinámica de la respuesta y los efectos de variables trial a trial. Su desventaja es que la señal es más débil y la potencia estadística es menor.\n\nLa elección del diseño depende de la pregunta experimental: si se busca máxima potencia, el de bloques; si se busca estudiar respuestas individuales o dinámicas, el evento-relacionado."
+      }
+    },
+    {
+      "id": 375,
+      "tema": "Neurofarmacología",
+      "elo": 1050,
+      "q": "La curva dosis-respuesta permite estimar:",
+      "opts": [
+        "La vida media del fármaco",
+        "La potencia (EC50) y la eficacia máxima",
+        "La biodisponibilidad oral",
+        "El volumen de distribución"
+      ],
+      "a": 1,
+      "sol": "La curva dosis-respuesta estima la potencia (EC50) y la eficacia (Emax) del fármaco.",
+      "teoria": {
+        "titulo": "Curva dosis-respuesta",
+        "texto": "La curva dosis-respuesta es una representación gráfica de la relación entre la dosis de un fármaco y la magnitud de su efecto. Es una herramienta fundamental en farmacología para caracterizar la potencia y la eficacia de un fármaco.\n\nSus parámetros principales son:\n\n- **EC50 (o ED50):** la dosis que produce el 50% del efecto máximo. Es una medida de la **potencia** del fármaco: cuanto menor es la EC50, más potente es el fármaco.\n- **Emax:** el efecto máximo alcanzable. Es una medida de la **eficacia** del fármaco.\n- **Pendiente:** la inclinación de la curva, que refleja la sensibilidad del sistema al fármaco.\n\nLa curva suele tener forma sigmoidea en escala logarítmica de dosis. Los agonistas completos alcanzan el Emax; los agonistas parciales alcanzan un Emax menor; los antagonistas desplazan la curva a la derecha (competitivos) o la reducen (no competitivos).\n\nLa curva dosis-respuesta permite comparar fármacos, determinar dosis terapéuticas y predecir efectos adversos. Es esencial en el desarrollo de fármacos y en la práctica clínica."
+      }
+    },
+    {
+      "id": 376,
+      "tema": "Neurofarmacología",
+      "elo": 1100,
+      "q": "Un agonista parcial se caracteriza por:",
+      "opts": [
+        "Producir la respuesta máxima del receptor",
+        "Producir una respuesta submáxima incluso a saturación",
+        "Bloquear el receptor",
+        "No unirse al receptor"
+      ],
+      "a": 1,
+      "sol": "El agonista parcial no alcanza la eficacia máxima del agonista completo, incluso ocupando todos los receptores.",
+      "teoria": {
+        "titulo": "Agonista parcial",
+        "texto": "Un agonista parcial es un fármaco que se une al receptor y lo activa, pero produce una respuesta menor que la del agonista completo, incluso cuando ocupa todos los receptores disponibles. Su eficacia intrínseca es menor que 1.\n\nLa diferencia entre agonista completo y parcial se puede entender con la curva dosis-respuesta. El agonista completo alcanza el efecto máximo (Emax) del sistema; el agonista parcial alcanza un efecto submáximo, aunque ocupe el 100% de los receptores.\n\nLos agonistas parciales tienen aplicaciones clínicas importantes. Por un lado, pueden actuar como antagonistas funcionales en presencia de un agonista completo: al ocupar los receptores, impiden que el agonista completo los active, reduciendo la respuesta global. Por otro lado, pueden proporcionar una activación más modulada y sostenida, con menor riesgo de efectos adversos por sobreestimulación.\n\nEjemplos: la buprenorfina (agonista parcial de receptores µ opioides), el aripiprazol (agonista parcial de D2), la vareniclina (agonista parcial de receptores nicotínicos).\n\nEs importante distinguir el agonista parcial del antagonista: el antagonista no activa el receptor, mientras que el agonista parcial sí lo activa, aunque de forma submáxima."
+      }
+    },
+    {
+      "id": 377,
+      "tema": "Neurofarmacología",
+      "elo": 1080,
+      "q": "El metabolismo de primera pasada afecta principalmente a fármacos administrados por vía:",
+      "opts": [
+        "Intravenosa",
+        "Oral",
+        "Intramuscular",
+        "Subcutánea"
+      ],
+      "a": 1,
+      "sol": "La vía oral expone al fármaco al hígado antes de la circulación sistémica, reduciendo su biodisponibilidad.",
+      "teoria": {
+        "titulo": "Metabolismo de primera pasada",
+        "texto": "El metabolismo de primera pasada (o efecto de primer paso) es un fenómeno farmacocinético que ocurre cuando un fármaco administrado por vía oral es metabolizado en el hígado antes de alcanzar la circulación sistémica.\n\nEl recorrido es el siguiente. El fármaco se absorbe en el intestino y pasa por la vena porta hacia el hígado, donde las enzimas hepáticas (como el CYP450) lo metabolizan parcialmente. Solo una fracción del fármaco alcanza la circulación sistémica y llega a los tejidos diana. Esta fracción se conoce como **biodisponibilidad oral**.\n\nEl efecto de primera pasada puede ser muy significativo para algunos fármacos. Por ejemplo, la morfina, la propranolol y la nitroglicerina tienen biodisponibilidad oral baja por este motivo. En estos casos, se prefieren otras vías de administración (intravenosa, sublingual, transdérmica) para evitar el hígado.\n\nEs importante distinguirlo de otros procesos farmacocinéticos. No es lo mismo que la distribución (el fármaco llega a los tejidos) ni que la eliminación (el fármaco se excreta). Es un proceso específico de la vía oral que reduce la cantidad de fármaco que llega a la circulación."
+      }
+    },
+    {
+      "id": 378,
+      "tema": "Neuroendocrinología",
+      "elo": 1000,
+      "q": "La diabetes insípida central se debe a:",
+      "opts": [
+        "Déficit de insulina",
+        "Déficit de vasopresina (ADH)",
+        "Exceso de aldosterona",
+        "Resistencia a la leptina"
+      ],
+      "a": 1,
+      "sol": "La diabetes insípida central es por déficit de ADH, con poliuria y polidipsia.",
+      "teoria": {
+        "titulo": "Diabetes insípida central",
+        "texto": "La diabetes insípida central es un trastorno caracterizado por la incapacidad de los riñones de concentrar la orina, debido a un déficit de vasopresina (ADH, hormona antidiurética).\n\nLa vasopresina se sintetiza en el hipotálamo y se libera desde la neurohipófisis. Su función es aumentar la reabsorción de agua en los túbulos colectores del riñón, reduciendo el volumen de orina. Cuando hay un déficit de vasopresina, los riñones no pueden reabsorber agua, y se produce una poliuria intensa (hasta 15-20 litros al día) con orina diluida, acompañada de polidipsia (sed intensa).\n\nLas causas incluyen lesiones del hipotálamo o de la neurohipófisis (tumores, cirugía, traumatismo, infiltración), mutaciones genéticas y causas idiopáticas. El diagnóstico se confirma con la prueba de deprivación de agua y con la medición de vasopresina.\n\nEl tratamiento es la desmopresina (análogo de la vasopresina), que se administra por vía intranasal u oral. Es importante distinguirla de la diabetes insípida nefrogénica, en la que el riñón no responde a la vasopresina, y de la diabetes mellitus, en la que la poliuria se debe a la glucosuria."
+      }
+    },
+    {
+      "id": 379,
+      "tema": "Neuroendocrinología",
+      "elo": 1100,
+      "q": "En el hipotiroidismo primario, los niveles de TSH suelen estar:",
+      "opts": [
+        "Disminuidos",
+        "Elevados",
+        "Normales",
+        "Indetectables"
+      ],
+      "a": 1,
+      "sol": "En el hipotiroidismo primario, la tiroides falla y la falta de feedback eleva la TSH.",
+      "teoria": {
+        "titulo": "Hipotiroidismo primario y TSH",
+        "texto": "El hipotiroidismo primario es una disfunción de la glándula tiroides que reduce la producción de hormonas tiroideas (T4 y T3). Como consecuencia, el eje hipotálamo-hipófisis-tiroides se altera.\n\nNormalmente, la tiroxina ejerce retroalimentación negativa sobre el hipotálamo y la hipófisis, inhibiendo la liberación de TRH y TSH. En el hipotiroidismo primario, la tiroides no produce suficiente hormona, la retroalimentación negativa disminuye, y la hipófisis aumenta la secreción de TSH como mecanismo compensatorio. Por eso, en el hipotiroidismo primario, la TSH está elevada.\n\nEn el hipotiroidismo secundario (central), en cambio, la causa está en la hipófisis o en el hipotálamo, y la TSH está baja o inapropiadamente normal. Esta distinción es importante para el diagnóstico y el tratamiento.\n\nLos síntomas del hipotiroidismo incluyen fatiga, aumento de peso, intolerancia al frío, bradicardia, estreñimiento y alteraciones cognitivas. El tratamiento es la levotiroxina (T4 sintética), ajustada según los niveles de TSH."
+      }
+    },
+    {
+      "id": 380,
+      "tema": "Plasticidad y desarrollo",
+      "elo": 1000,
+      "q": "El tubo neural da origen a:",
+      "opts": [
+        "El sistema nervioso periférico",
+        "El sistema nervioso central",
+        "Las células gliales periféricas",
+        "Los ganglios autónomos"
+      ],
+      "a": 1,
+      "sol": "El tubo neural origina el SNC; la cresta neural origina el SNP y otras estructuras.",
+      "teoria": {
+        "titulo": "Tubo neural",
+        "texto": "El tubo neural es la estructura embrionaria que da origen al sistema nervioso central (encéfalo y médula espinal). Su formación, llamada neurulación, ocurre en las primeras semanas del desarrollo embrionario.\n\nEl proceso comienza con la formación de la placa neural, que se pliega y se fusiona en la línea media para formar el tubo neural. La fusión comienza en la región cervical y se extiende en dirección rostral y caudal, cerrando en los neuroporos anterior y posterior.\n\nLas células de la cresta neural, que se separan del tubo durante la neurulación, dan origen al sistema nervioso periférico (ganglios sensitivos, ganglios autónomos), a las células de Schwann, a la médula suprarrenal y a estructuras no neurales (melanocitos, cartílago facial).\n\nLos defectos del cierre del tubo neural producen malformaciones graves: la anencefalia (falta de cierre del neuroporo anterior) y la espina bífida (falta de cierre del neuroporo posterior). La suplementación con ácido fólico antes y durante el embarazo reduce significativamente el riesgo de estos defectos."
+      }
+    },
+    {
+      "id": 381,
+      "tema": "Plasticidad y desarrollo",
+      "elo": 1120,
+      "q": "La migración neuronal radial en la corteza depende de:",
+      "opts": [
+        "La glía radial",
+        "Los oligodendrocitos",
+        "La microglía",
+        "Las células ependimarias"
+      ],
+      "a": 0,
+      "sol": "La glía radial guía la migración radial de las neuronas corticales durante el desarrollo.",
+      "teoria": {
+        "titulo": "Migración neuronal radial",
+        "texto": "La migración neuronal es el proceso por el cual las neuronas recién generadas se desplazan desde su lugar de origen (la zona ventricular) hasta su posición final en la corteza. Es un paso crucial en el desarrollo del sistema nervioso.\n\nEn la corteza cerebral, la migración es principalmente **radial**: las neuronas se desplazan a lo largo de las prolongaciones de la glía radial, que actúan como andamios. La glía radial es un tipo especial de célula glial con un cuerpo celular en la zona ventricular y una prolongación que se extiende hasta la superficie pial.\n\nLa migración ocurre en olas sucesivas: las neuronas generadas primero ocupan las capas más profundas, y las generadas después migran más allá de ellas para ocupar las capas más superficiales. Este patrón se conoce como \"inside-out\" (de dentro hacia fuera).\n\nLos defectos en la migración neuronal producen malformaciones corticales, como la lisencefalia (corteza lisa) y la heterotopia (neuronas en lugares anómalos), que se asocian con epilepsia y discapacidad intelectual."
+      }
+    },
+    {
+      "id": 382,
+      "tema": "Neurociencia clínica",
+      "elo": 1050,
+      "q": "El ACV hemorrágico se debe a:",
+      "opts": [
+        "Oclusión arterial",
+        "Ruptura de un vaso cerebral",
+        "Infección viral",
+        "Déficit de dopamina"
+      ],
+      "a": 1,
+      "sol": "El ACV hemorrágico resulta de la ruptura de un vaso, con hemorragia intraparenquimatosa o subaracnoidea.",
+      "teoria": {
+        "titulo": "ACV hemorrágico",
+        "texto": "El accidente cerebrovascular (ACV) hemorrágico se produce por la ruptura de un vaso sanguíneo cerebral, lo que lleva a la extravasación de sangre en el parénquima cerebral (hemorragia intraparenquimatosa) o en el espacio subaracnoideo (hemorragia subaracnoidea).\n\nSus causas principales incluyen hipertensión arterial crónica (la causa más frecuente de hemorragia intraparenquimatosa), malformaciones vasculares (como aneurismas y malformaciones arteriovenosas), angiopatía amiloide cerebral y trastornos de la coagulación.\n\nLa fisiopatología involucra varios mecanismos: el efecto de masa de la sangre extravasada, la toxicidad de los productos de degradación de la hemoglobina, la inflamación y el edema. El daño puede ser inmediato (por compresión) y progresivo (por edema y toxicidad).\n\nEl cuadro clínico depende de la localización: cefalea súbita intensa (especialmente en la hemorragia subaracnoidea), déficits neurológicos focales, alteración del nivel de conciencia y signos de hipertensión intracraneal.\n\nEs importante distinguirlo del ACV isquémico, que se debe a la oclusión de una arteria, y que tiene un tratamiento distinto (trombólisis, trombectomía). En el hemorrágico, el tratamiento se centra en el control de la presión arterial, la reversión de anticoagulantes y, en algunos casos, la cirugía."
+      }
+    },
+    {
+      "id": 383,
+      "tema": "Neurociencia clínica",
+      "elo": 1120,
+      "q": "Los síntomas negativos de la esquizofrenia incluyen:",
+      "opts": [
+        "Alucinaciones y delirios",
+        "Apatía, alogia y anhedonia",
+        "Agitación psicomotora",
+        "Ideas de referencia"
+      ],
+      "a": 1,
+      "sol": "Los síntomas negativos incluyen apatía, alogia, anhedonia y aislamiento social.",
+      "teoria": {
+        "titulo": "Síntomas negativos de la esquizofrenia",
+        "texto": "La esquizofrenia se caracteriza por un conjunto heterogéneo de síntomas que tradicionalmente se clasifican en positivos, negativos y cognitivos.\n\nLos **síntomas positivos** son aquellos que se \"añaden\" a la experiencia normal: alucinaciones (especialmente auditivas), delirios, pensamiento desorganizado y conducta desorganizada. Responden relativamente bien a los antipsicóticos.\n\nLos **síntomas negativos** son aquellos que reflejan una disminución o pérdida de funciones normales: apatía (falta de motivación), alogia (pobreza del habla), anhedonia (incapacidad de sentir placer), aislamiento social, embotamiento afectivo y abulia (falta de voluntad). Estos síntomas son especialmente incapacitantes y responden mal a los antipsicóticos.\n\nLos **síntomas cognitivos** incluyen déficits en atención, memoria de trabajo, funciones ejecutivas y cognición social.\n\nLa distinción es importante porque los síntomas positivos y negativos tienen sustratos neurales distintos (los positivos se asocian con hiperactividad dopaminérgica mesolímbica; los negativos, con hipoactividad mesocortical y alteraciones estructurales) y respondedores distintos al tratamiento."
+      }
+    },
+    {
+      "id": 384,
+      "tema": "Compilado",
+      "elo": 1300,
+      "q": "Los DREADDs (receptores de diseño activados por fármacos de diseño) permiten:",
+      "opts": [
+        "Controlar la actividad neuronal con luz",
+        "Controlar la actividad neuronal con un fármaco inerte",
+        "Medir calcio intracelular",
+        "Editar genes"
+      ],
+      "a": 1,
+      "sol": "Los DREADDs son receptores modificados que se activan o inhiben con un ligando inerte, la clozapina-N-óxido.",
+      "teoria": {
+        "titulo": "DREADDs",
+        "texto": "Los DREADDs (designer receptors exclusively activated by designer drugs) son receptores modificados genéticamente que permiten controlar la actividad neuronal mediante la administración de un fármaco inerte. Son una alternativa quimiogenética a la optogenética.\n\nSu diseño es ingenioso. Se modifica un receptor acoplado a proteína G (por ejemplo, el receptor muscarínico M3 o M4) para que responda a un ligando sintético inerte, la clozapina-N-óxido (CNO), pero no al ligando endógeno (acetilcolina). Cuando se administra CNO, el receptor se activa o se inhibe, modulando la actividad neuronal.\n\nExisten variantes excitatorias (hM3Dq, que activa la neurona) e inhibitorias (hM4Di, que la inhibe). Se expresan en poblaciones neuronales específicas mediante vectores virales o ratones transgénicos.\n\nSus ventajas sobre la optogenética incluyen la ausencia de implantes de fibra óptica (el fármaco se administra sistémicamente) y la posibilidad de controlar poblaciones neuronales durante períodos más largos. Sus limitaciones incluyen la cinética más lenta (minutos a horas) y la necesidad de validar la especificidad del ligando.\n\nLos DREADDs se han usado para estudiar circuitos de recompensa, miedo, memoria y sueño, y son una herramienta complementaria a la optogenética."
+      }
+    },
+    {
+      "id": 385,
+      "tema": "Compilado",
+      "elo": 1250,
+      "q": "La imagen de calcio (calcium imaging) permite:",
+      "opts": [
+        "Medir la actividad de poblaciones neuronales mediante indicadores fluorescentes",
+        "Medir la actividad eléctrica de una sola neurona",
+        "Registrar la actividad de la médula espinal",
+        "Medir el flujo sanguíneo"
+      ],
+      "a": 0,
+      "sol": "Los indicadores de calcio (GCaMP) permiten registrar la actividad de muchas neuronas a la vez.",
+      "teoria": {
+        "titulo": "Imagen de calcio",
+        "texto": "La imagen de calcio (calcium imaging) es una técnica que permite registrar la actividad de poblaciones neuronales mediante indicadores fluorescentes sensibles al calcio. Es una de las herramientas más potentes de la neurociencia moderna.\n\nSu principio se basa en que la entrada de calcio en la neurona está acoplada a la actividad sináptica y al disparo de potenciales de acción. Los indicadores de calcio (como GCaMP, una proteína fluorescente modificada) aumentan su fluorescencia cuando se unen al calcio. Al registrar la fluorescencia con un microscopio, se puede inferir la actividad de las neuronas.\n\nSus ventajas incluyen la capacidad de registrar simultáneamente cientos o miles de neuronas, con resolución celular y temporal (decenas de milisegundos). Se puede combinar con microscopía de dos fotones para registrar en tejido profundo in vivo, o con miniscopios para registrar en animales en movimiento.\n\nSus limitaciones incluyen la cinética del indicador (que puede enlentecer la respuesta), la dificultad de distinguir potenciales de acción individuales y la necesidad de expresar el indicador (mediante vectores virales o ratones transgénicos).\n\nLa imagen de calcio ha revolucionado el estudio de los códigos neuronales, permitiendo registrar la actividad de miles de neuronas simultáneamente en tareas de comportamiento."
+      }
+    },
+    {
+      "id": 386,
+      "tema": "Compilado",
+      "elo": 1200,
+      "q": "La potencia estadística de un estudio es:",
+      "opts": [
+        "La probabilidad de rechazar la hipótesis nula cuando es verdadera",
+        "La probabilidad de detectar un efecto cuando existe",
+        "La probabilidad de cometer un error tipo I",
+        "El tamaño del efecto observado"
+      ],
+      "a": 1,
+      "sol": "La potencia es 1-β: la probabilidad de detectar un efecto real.",
+      "teoria": {
+        "titulo": "Potencia estadística",
+        "texto": "La potencia estadística es la probabilidad de rechazar la hipótesis nula cuando esta es falsa, es decir, la probabilidad de detectar un efecto cuando realmente existe. Se denota como 1-β, donde β es la probabilidad de cometer un error tipo II (no detectar un efecto que existe).\n\nLa potencia depende de varios factores:\n\n- **Tamaño del efecto:** efectos más grandes son más fáciles de detectar.\n- **Tamaño de la muestra:** muestras más grandes aumentan la potencia.\n- **Nivel de significación (α):** un α más alto aumenta la potencia, pero también el riesgo de error tipo I.\n- **Variabilidad:** menor variabilidad aumenta la potencia.\n\nEn neurociencia, la baja potencia es un problema extendido. Muchos estudios tienen muestras pequeñas y efectos pequeños, lo que reduce la probabilidad de detectar efectos reales y aumenta la tasa de falsos positivos (porque los resultados significativos que se obtienen tienden a ser exageraciones).\n\nEl análisis de potencia (power analysis) se usa para calcular el tamaño de muestra necesario para detectar un efecto de interés con una potencia adecuada (típicamente 0.80). Es una práctica recomendada en el diseño de estudios y en la interpretación de resultados."
+      }
+    },
+    {
+      "id": 387,
+      "tema": "Compilado",
+      "elo": 1220,
+      "q": "El p-hacking se refiere a:",
+      "opts": [
+        "La manipulación de análisis hasta obtener significación",
+        "El uso de pruebas no paramétricas",
+        "La corrección por comparaciones múltiples",
+        "La publicación de resultados negativos"
+      ],
+      "a": 0,
+      "sol": "El p-hacking es la práctica de explorar análisis hasta obtener p < 0.05, inflando falsos positivos.",
+      "teoria": {
+        "titulo": "p-hacking",
+        "texto": "El p-hacking (o \"data dredging\") es una práctica cuestionable de investigación que consiste en manipular los análisis estadísticos hasta obtener un resultado estadísticamente significativo (p < 0.05). Es una de las principales causas de la crisis de reproducibilidad.\n\nSus formas incluyen:\n\n- Probar múltiples análisis y reportar solo el que da significativo.\n- Excluir datos atípicos selectivamente.\n- Añadir o quitar covariables hasta que el efecto sea significativo.\n- Detener la recolección de datos cuando se alcanza significación.\n- Reportar solo algunos resultados de un estudio más amplio.\n\nEl problema es que estas prácticas inflan la tasa de falsos positivos. Si se realizan muchas comparaciones y se reporta solo la significativa, la probabilidad de que esa comparación sea un falso positivo es alta.\n\nLas soluciones incluyen el preregistro de hipótesis y análisis, la publicación de todos los resultados (incluidos los negativos), la transparencia en los datos y el código, y el uso de correcciones por comparaciones múltiples cuando corresponda.\n\nEs importante distinguir el p-hacking de la exploración legítima de datos: la exploración es válida si se reporta como tal y se valida en muestras independientes. El problema es presentar los resultados exploratorios como confirmatorios."
+      }
+    },
+    {
+      "id": 388,
+      "tema": "Neurociencia clínica",
+      "elo": 1080,
+      "q": "El trastorno bipolar se caracteriza por:",
+      "opts": [
+        "Episodios de manía y depresión",
+        "Solo episodios depresivos",
+        "Solo episodios maníacos",
+        "Alucinaciones crónicas"
+      ],
+      "a": 0,
+      "sol": "El trastorno bipolar cursa con episodios maníacos o hipomaníacos y depresivos.",
+      "teoria": {
+        "titulo": "Trastorno bipolar",
+        "texto": "El trastorno bipolar es un trastorno del estado de ánimo caracterizado por la alternancia de episodios de manía (o hipomanía) y episodios de depresión. Es una enfermedad crónica y recurrente, con un componente genético importante.\n\nLos episodios maníacos se caracterizan por un estado de ánimo elevado o irritable, aumento de la energía y de la actividad, disminución de la necesidad de dormir, grandiosidad, fuga de ideas, distractibilidad y conductas de riesgo (gasto excesivo, conducta sexual impulsiva). Los episodios hipomaníacos son similares pero menos graves y sin psicosis.\n\nLos episodios depresivos incluyen tristeza persistente, anhedonia, fatiga, alteraciones del sueño y del apetito, y pensamientos de muerte.\n\nExisten varios subtipos: bipolar I (con manía), bipolar II (con hipomanía y depresión) y ciclotimia (oscilaciones leves y crónicas).\n\nEl tratamiento incluye estabilizadores del ánimo (litio, valproato, lamotrigina), antipsicóticos atípicos y, en algunos casos, antidepresivos (con precaución por el riesgo de viraje maníaco). La psicoterapia es un complemento importante."
+      }
+    },
+    {
+      "id": 389,
+      "tema": "Neurociencia clínica",
+      "elo": 1000,
+      "q": "El TDAH se caracteriza por:",
+      "opts": [
+        "Inatención, hiperactividad e impulsividad",
+        "Alucinaciones y delirios",
+        "Déficit de memoria episódica",
+        "Temblor de reposo"
+      ],
+      "a": 0,
+      "sol": "El TDAH cursa con inatención, hiperactividad e impulsividad, con inicio en la infancia.",
+      "teoria": {
+        "titulo": "TDAH",
+        "texto": "El trastorno por déficit de atención con hiperactividad (TDAH) es un trastorno del neurodesarrollo caracterizado por un patrón persistente de inatención, hiperactividad e impulsividad que interfiere con el funcionamiento cotidiano.\n\nSus síntomas se agrupan en dos dimensiones: inatención (dificultad para mantener la atención, olvidos frecuentes, desorganización) e hiperactividad/impulsividad (inquietud motora, dificultad para esperar el turno, interrupciones). Según la predominancia, se clasifica en presentación inatenta, hiperactiva/impulsiva o combinada.\n\nEl TDAH tiene un fuerte componente genético (heredabilidad ~70-80%) y se asocia con alteraciones en el desarrollo de redes frontoparietales y en la neurotransmisión dopaminérgica y noradrenérgica.\n\nEl diagnóstico requiere que los síntomas estén presentes antes de los 12 años, en múltiples contextos, y que causen deterioro significativo. El tratamiento incluye psicoestimulantes (metilfenidato, anfetaminas), no estimulantes (atomoxetina, guanfacina) y terapia conductual.\n\nEs importante distinguir el TDAH de otras condiciones (ansiedad, depresión, trastornos del aprendizaje) y evitar el sobrediagnóstico y el subdiagnóstico."
+      }
+    },
+    {
+      "id": 390,
+      "tema": "Neuroanatomía",
+      "elo": 1200,
+      "q": "El síndrome de desconexión por lesión del cuerpo calloso se caracteriza por:",
+      "opts": [
+        "Apraxia ideomotora de la mano izquierda",
+        "Afasia de Broca",
+        "Hemiplejía espástica",
+        "Ataxia cerebelosa"
+      ],
+      "a": 0,
+      "sol": "La lesión del cuerpo calloso produce desconexión interhemisférica, con apraxia de la mano izquierda y otros signos.",
+      "teoria": {
+        "titulo": "Síndrome de desconexión",
+        "texto": "El síndrome de desconexión (disconnection syndrome) es un conjunto de signos que aparecen cuando se interrumpen las conexiones entre los hemisferios cerebrales, típicamente por una lesión del cuerpo calloso. Fue estudiado clásicamente por Roger Sperry y Michael Gazzaniga en pacientes con callosotomía.\n\nEl cuerpo calloso es la principal comisura interhemisférica, con ~200 millones de axones que conectan áreas homólogas y heterólogas de ambos hemisferios. Cuando se lesiona, los hemisferios quedan funcionalmente aislados, y aparecen signos característicos.\n\nEl signo más llamativo es la **apraxia ideomotora de la mano izquierda**: cuando se le da una orden verbal al paciente (procesada por el hemisferio izquierdo), la mano derecha la ejecuta correctamente, pero la mano izquierda (controlada por el hemisferio derecho, que no entiende la orden) puede realizar movimientos contradictorios o no responder.\n\nOtros signos incluyen la incapacidad de nombrar objetos presentados al hemisferio derecho (porque el centro del lenguaje está en el izquierdo) y la dificultad de comparar información entre hemisferios.\n\nEl síndrome de desconexión ha sido fundamental para entender la especialización hemisférica y la organización de las funciones cognitivas."
       }
     }
   ]
