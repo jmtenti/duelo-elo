@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estudio interactivo de LTP y LTD: mecanismos moleculares, curvas de calcio y frecuencia, y simulador temporal de plasticidad sináptica.">
+<meta charset="UTF-8">
+<title>Estudio Interactivo: LTP y LTD — Plasticidad Sináptica de Largo Plazo</title>
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']]},
+    messageStyle: "none"
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<style>
+  :root {
+    --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --primary-color: #1a252f;
+    --secondary-color: #2c3e50;
+    --accent-color: #c0392b;
+    --link-color: #2980b9;
+    --bg-color: #f8f9fa;
+    --ltp-color: #2980b9;
+    --ltd-color: #c0392b;
+    --nmda-color: #8e44ad;
+    --intuition-color: #d35400;
+    --warning-color: #c0392b;
+    --hist-color: #b7791f;
+    --cal-color: #e67e22;
+  }
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--bg-color); color: #333;
+    line-height: 1.8; margin: 0; padding: 40px 0; font-size: 16px;
+  }
+  .container {
+    max-width: 1080px; margin: auto; background: white;
+    padding: 50px 80px; border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  }
+  h1 { color: var(--primary-color); text-align: center; font-size: 2.1em; font-family: var(--font-ui); margin-bottom: 10px;}
+  .subtitle { text-align: center; color: #7f8c8d; font-style: italic; margin-bottom: 40px; }
+  h2 { color: var(--secondary-color); margin-top: 55px; border-bottom: 2px solid #ecf0f1; padding-bottom: 5px; font-family: var(--font-ui);}
+  h3 { color: var(--secondary-color); margin-top: 35px; font-family: var(--font-ui); font-size: 1.18em;}
+  h4 { color: var(--ltp-color); margin-top: 25px; font-family: var(--font-ui); font-size: 1.02em; font-style: italic;}
+  p { text-align: justify; margin-bottom: 20px; }
+  ul, ol { text-align: justify; }
+  li { margin-bottom: 8px; }
+  .math-box {
+    background: #fdfefe; border-left: 4px solid var(--link-color);
+    padding: 15px 25px; margin: 25px 0; overflow-x: auto; font-size: 1.1em;
+  }
+  .note-box {
+    background: #fef9e7; border-left: 4px solid #f39c12;
+    padding: 12px 20px; margin: 20px 0; font-size: 0.98em;
+  }
+  .ltp-box {
+    background: #eaf2f8; border-left: 4px solid var(--ltp-color);
+    padding: 14px 22px; margin: 22px 0; font-size: 0.97em;
+  }
+  .ltp-box strong:first-child { color: var(--ltp-color); }
+  .ltd-box {
+    background: #fdedec; border-left: 4px solid var(--ltd-color);
+    padding: 14px 22px; margin: 22px 0; font-size: 0.97em;
+  }
+  .ltd-box strong:first-child { color: var(--ltd-color); }
+  .intuition-box {
+    background: #fdf2e9; border-left: 4px solid var(--intuition-color);
+    padding: 14px 22px; margin: 22px 0; font-size: 0.97em;
+  }
+  .intuition-box strong:first-child { color: var(--intuition-color); }
+  .warning-box {
+    background: #fdedec; border-left: 4px solid var(--warning-color);
+    padding: 14px 22px; margin: 22px 0; font-size: 0.97em;
+  }
+  .warning-box strong:first-child { color: var(--warning-color); }
+  .guide-box {
+    background: #eef6fc; border-left: 4px solid var(--link-color);
+    padding: 14px 22px; margin: 22px 0; font-size: 0.96em;
+  }
+  .guide-box strong:first-child { color: var(--link-color); }
+  .guide-box ol { margin: 8px 0 0 0; padding-left: 22px; }
+  .history-box {
+    background: #fbf6e9; border-left: 4px solid var(--hist-color);
+    padding: 14px 22px; margin: 22px 0; font-size: 0.95em;
+    font-style: italic; color: #5b4a1e;
+  }
+  .history-box strong { font-style: normal; }
+  .worked-example {
+    background: #faf7fd; border: 1px solid #d5c8e8;
+    border-left: 5px solid #8e44ad; border-radius: 8px;
+    padding: 22px 30px 24px; margin: 35px 0; font-size: 0.98em;
+  }
+  .worked-example .we-header {
+    font-family: var(--font-ui); font-size: 0.78em;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: #8e44ad; font-weight: bold; margin-bottom: 6px;
+  }
+  .worked-example .we-title {
+    font-family: var(--font-ui); color: #8e44ad;
+    font-size: 1.08em; font-weight: 600; margin: 0 0 16px 0;
+  }
+  .worked-example .step {
+    margin: 18px 0; padding-left: 18px;
+    border-left: 2px solid #e3d4f0;
+  }
+  .worked-example .step-label {
+    font-family: var(--font-ui); font-weight: bold;
+    color: #8e44ad; font-size: 0.86em;
+    display: block; margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .worked-example .result {
+    background: #efe9f7; border-radius: 5px;
+    padding: 10px 16px; margin-top: 8px; font-weight: 500;
+  }
+  .exercise-box {
+    background: #fdf2f2; border: 1px solid #f5c6c6;
+    border-radius: 8px; padding: 22px 28px; margin: 35px 0;
+  }
+  .exercise-box h4 {
+    color: var(--accent-color); margin-top: 0;
+    font-style: normal; font-size: 1.05em;
+  }
+  .hint {
+    background: #fff8e1; border-radius: 4px;
+    padding: 8px 14px; margin: 10px 0;
+    font-size: 0.92em; color: #6d4c00;
+    border-left: 3px solid #f39c12;
+  }
+  .solution-toggle {
+    background: var(--accent-color); color: white;
+    border: none; padding: 8px 18px; border-radius: 4px;
+    cursor: pointer; font-family: var(--font-ui);
+    font-size: 0.92em; margin-top: 12px;
+  }
+  .solution-toggle:hover { background: #a02828; }
+  .solution-content {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.5s ease, margin 0.3s ease;
+    margin-top: 0;
+  }
+  .solution-content.open {
+    max-height: 6000px; margin-top: 18px;
+  }
+  .interactive-figure {
+    background: #fafafa; border: 1px solid #e0e0e0;
+    border-radius: 10px; padding: 25px; margin: 40px 0;
+    font-family: var(--font-ui);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  }
+  .figure-title {
+    text-align: center; color: var(--secondary-color);
+    font-weight: bold; font-size: 1.2em; margin-top: 0;
+  }
+  .plot-area { width: 100%; height: 440px; margin-bottom: 15px; }
+  .controls {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    padding: 18px 20px; background: #fff;
+    border-radius: 8px; border: 1px solid #eee; margin-bottom: 15px;
+  }
+  .control-panel h4 {
+    margin-top: 0; color: var(--secondary-color);
+    font-size: 0.9em; text-transform: uppercase;
+    letter-spacing: 0.08em; font-style: normal;
+  }
+  .slider-row {
+    display: block; margin: 12px 0;
+    font-size: 0.93em; color: #333;
+  }
+  .slider-row input[type=range] {
+    width: 100%; accent-color: var(--accent-color); cursor: pointer;
+  }
+  .slider-val {
+    font-family: Consolas, monospace;
+    color: var(--accent-color); font-weight: bold;
+  }
+  select {
+    width: 100%; padding: 6px 10px; border-radius: 5px;
+    border: 1px solid #ccc; font-family: var(--font-ui);
+    font-size: 0.93em; margin-top: 4px;
+  }
+  .stats {
+    margin-top: 12px; padding: 12px 16px;
+    background: #f4f6f7; border-radius: 6px;
+    font-family: Consolas, monospace; font-size: 0.86em;
+    line-height: 1.7; text-align: center;
+  }
+  .stats .stat-item {
+    display: inline-block; margin: 3px 6px;
+    padding: 3px 10px; background: white;
+    border-radius: 4px; border: 1px solid #e0e0e0;
+  }
+  .stats .stat-item .lbl { color: #888; }
+  .stats .stat-item .val { color: var(--accent-color); font-weight: bold; }
+  .caption {
+    font-size: 0.95em; color: #555; text-align: justify;
+    padding: 10px 20px; border-left: 3px solid var(--accent-color);
+    background: #fff;
+  }
+  table.generic { border-collapse: collapse; width: 100%; margin: 20px 0; font-size: 0.95em;}
+  table.generic th, table.generic td {
+    border: 1px solid #e0e0e0; padding: 8px 12px;
+    text-align: left; vertical-align: top;
+  }
+  table.generic th { background: #ecf0f1; }
+  .toc {
+    background: #f4f6f7; border-radius: 8px;
+    padding: 20px 30px; margin: 30px 0;
+    font-family: var(--font-ui); font-size: 0.95em;
+  }
+  .toc h3 { margin-top: 0; color: var(--secondary-color); font-size: 1.05em;}
+  .toc ol { margin: 0; padding-left: 22px;}
+  .toc li { margin: 4px 0;}
+  .toc a { color: var(--link-color); text-decoration: none;}
+  .toc a:hover { text-decoration: underline;}
+  .svg-figure {
+    background: #fff; border: 1px solid #e0e0e0;
+    border-radius: 10px; padding: 20px; margin: 30px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  }
+  .svg-figure svg { display: block; width: 100%; height: auto; }
+  .legend-svg {
+    display: flex; flex-wrap: wrap; gap: 14px 26px;
+    justify-content: center; margin-top: 14px;
+    font-family: var(--font-ui); font-size: 0.85em;
+    color: #555;
+  }
+  .legend-svg .lg-item { display: flex; align-items: center; gap: 7px; }
+  .legend-svg .lg-swatch {
+    display: inline-block; width: 16px; height: 16px;
+    border-radius: 4px; border: 1px solid rgba(0,0,0,0.15);
+  }
+  @media (max-width: 800px) {
+    .container { padding: 30px 20px; }
+    .controls { grid-template-columns: 1fr; }
+  }
+
+  /* --- Figura 1 animada --- */
+  .fig1-wrapper {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 22px 22px 18px;
+    margin: 30px 0;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  }
+  .fig1-wrapper .figure-title { margin-bottom: 8px; }
+  .fig1-stage {
+    background: #fcfcfd;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .fig1-stage svg { display: block; width: 100%; height: auto; }
+  .fig1-controls {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    align-items: center; justify-content: center;
+    margin-top: 16px;
+    font-family: var(--font-ui);
+  }
+  .fig1-btn {
+    background: #3b82f6; color: #fff;
+    border: none; padding: 9px 18px; border-radius: 8px;
+    cursor: pointer; font-size: 0.92em; font-weight: 600;
+    font-family: var(--font-ui);
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 2px 6px rgba(59,130,246,0.25);
+  }
+  .fig1-btn:hover:not(:disabled) { background: #2563eb; }
+  .fig1-btn:active:not(:disabled) { transform: scale(0.97); }
+  .fig1-btn:disabled { background: #cbd5e1; cursor: not-allowed; box-shadow: none; }
+  .fig1-btn.secondary { background: #64748b; box-shadow: 0 2px 6px rgba(100,116,139,0.25); }
+  .fig1-btn.secondary:hover:not(:disabled) { background: #475569; }
+  .fig1-btn.primary {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 3px 10px rgba(220,38,38,0.35);
+  }
+  .fig1-btn.primary:hover:not(:disabled) { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+  .fig1-step-label {
+    font-family: var(--font-ui); font-size: 0.93em;
+    color: #1e293b; font-weight: 700;
+    min-width: 260px; text-align: center;
+    letter-spacing: 0.02em;
+  }
+  .fig1-progress {
+    width: 100%; height: 5px; background: #e2e8f0;
+    border-radius: 3px; margin-top: 12px; overflow: hidden;
+  }
+  .fig1-progress-fill {
+    height: 100%; background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    border-radius: 3px; width: 0%;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .fig1-caption-step {
+    margin-top: 12px; padding: 12px 18px;
+    background: linear-gradient(90deg, #eff6ff, #f5f3ff);
+    border-left: 4px solid #3b82f6;
+    border-radius: 6px; font-family: var(--font-ui);
+    font-size: 0.94em; color: #1e293b;
+    min-height: 52px; line-height: 1.5;
+  }
+  .fig1-dots {
+    display: flex; gap: 8px; justify-content: center;
+    margin-top: 10px;
+  }
+  .fig1-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #cbd5e1; transition: all 0.3s;
+  }
+  .fig1-dot.active { background: #3b82f6; transform: scale(1.4); box-shadow: 0 0 8px rgba(59,130,246,0.5); }
+  .fig1-dot.done { background: #8b5cf6; }
+
+  .fig1-dot { cursor: pointer; }
+  .fig1-speed {
+    font-family: var(--font-ui); font-size: 0.85em; color: #475569;
+    display: inline-flex; align-items: center; gap: 6px; margin-left: 6px;
+  }
+  .fig1-speed select { width: auto; margin-top: 0; padding: 4px 8px; }
+  .fig1-caption-step { transition: none; }
+
+  /* ===================== Mejoras generales (v2) ===================== */
+  html { scroll-behavior: smooth; }
+  h2, h3 { scroll-margin-top: 18px; }
+  p, li { hyphens: auto; -webkit-hyphens: auto; }
+  img, svg { max-width: 100%; }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px; z-index: 2000;
+    background: var(--primary-color); color: #fff; padding: 8px 14px;
+    border-radius: 6px; font-family: var(--font-ui); font-size: 0.9em;
+    text-decoration: none;
+  }
+  .skip-link:focus { left: 12px; }
+
+  #read-progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0;
+    background: linear-gradient(90deg, var(--ltp-color), var(--nmda-color), var(--ltd-color));
+    z-index: 1000; transition: width 0.1s linear;
+  }
+
+  :focus-visible { outline: 3px solid #5dade2; outline-offset: 2px; border-radius: 3px; }
+
+  /* Navegación lateral (solo pantallas anchas) */
+  .side-toc {
+    display: none; position: fixed; top: 84px;
+    left: max(8px, calc((100vw - 1080px) / 2 - 212px));
+    width: 196px; max-height: calc(100vh - 120px); overflow: auto;
+    font-family: var(--font-ui); font-size: 0.78em; line-height: 1.35; z-index: 50;
+  }
+  @media (min-width: 1500px) { .side-toc { display: block; } }
+  .side-toc .st-title {
+    text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700;
+    color: #95a5a6; font-size: 0.85em; margin: 0 0 8px 10px;
+  }
+  .side-toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid #e3e8ec; }
+  .side-toc li { margin: 0; }
+  .side-toc a {
+    display: block; padding: 5px 10px; color: #5d6d7e; text-decoration: none;
+    border-left: 3px solid transparent; margin-left: -2px;
+  }
+  .side-toc a:hover { color: var(--link-color); }
+  .side-toc a.active { color: var(--accent-color); font-weight: 600; border-left-color: var(--accent-color); }
+
+  #to-top {
+    position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px;
+    border-radius: 50%; border: none; background: var(--secondary-color); color: #fff;
+    font-size: 1.2em; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    opacity: 0; pointer-events: none; transform: translateY(10px);
+    transition: opacity 0.25s, transform 0.25s; z-index: 900;
+  }
+  #to-top.show { opacity: 0.9; pointer-events: auto; transform: none; }
+  #to-top:hover { opacity: 1; background: var(--primary-color); }
+
+  /* Tabla comparativa */
+  .table-wrap { overflow-x: auto; margin: 20px 0; }
+  .table-wrap table.generic { margin: 0; min-width: 560px; }
+  table.generic tbody tr:nth-child(even) { background: #fafbfc; }
+  table.generic th:nth-child(2) { color: var(--ltp-color); }
+  table.generic th:nth-child(3) { color: var(--ltd-color); }
+
+  /* Soluciones: ocultas a lectores de pantalla y al teclado mientras están cerradas */
+  .solution-content { visibility: hidden; transition: max-height 0.5s ease, margin 0.3s ease, visibility 0s linear 0.5s; }
+  .solution-content.open { visibility: visible; transition: max-height 0.5s ease, margin 0.3s ease, visibility 0s; }
+
+  /* Figura 5: panel lateral EPSP antes/después */
+  .sim-layout { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 14px; align-items: stretch; margin-bottom: 15px; }
+  .sim-layout .plot-area { margin-bottom: 0; }
+  .epsp-compare {
+    background: #fff; border: 1px solid #e0e0e0; border-radius: 8px;
+    padding: 10px 12px; font-family: var(--font-ui); display: flex; flex-direction: column; justify-content: center;
+  }
+  .epsp-compare h4 {
+    margin: 0 0 6px; font-size: 0.78em; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--secondary-color); font-style: normal;
+  }
+  .epsp-compare svg { width: 100%; height: auto; display: block; }
+  #epsp_delta { text-align: center; font-weight: 700; font-size: 1.35em; margin-top: 6px; }
+  .control-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .control-row select { flex: 1; min-width: 220px; width: auto; margin-top: 0; }
+  .plot-fallback { padding: 40px 20px; text-align: center; color: #7f8c8d; font-style: italic; }
+
+  .refs { font-size: 0.93em; }
+  .refs li { margin-bottom: 10px; }
+
+  @media (max-width: 800px) {
+    body { padding: 0; font-size: 15.5px; }
+    .container { padding: 24px 16px 40px; border-radius: 0; box-shadow: none; }
+    h1 { font-size: 1.6em; }
+    h2 { font-size: 1.3em; }
+    .math-box { padding: 12px 14px; }
+    .worked-example { padding: 16px 16px 18px; }
+    .exercise-box { padding: 16px; }
+    .interactive-figure, .svg-figure, .fig1-wrapper { padding: 14px; }
+    .sim-layout { grid-template-columns: 1fr; }
+    .epsp-compare { max-width: 340px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+    .fig1-step-label { min-width: 0; width: 100%; order: -1; }
+    .fig1-btn { padding: 8px 12px; font-size: 0.86em; }
+  }
+  @media (max-width: 600px) {
+    .plot-area { height: 340px; }
+    .caption, .fig1-caption-step { padding: 10px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .solution-content, .solution-content.open, #to-top, #read-progress { transition: none; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; font-size: 12pt; }
+    .container { box-shadow: none; max-width: none; padding: 0; }
+    .side-toc, #read-progress, #to-top, .skip-link, .fig1-controls, .fig1-progress,
+    .fig1-dots, .controls, .solution-toggle, .toc { display: none !important; }
+    .solution-content { max-height: none !important; visibility: visible !important; margin-top: 12px !important; }
+    .interactive-figure, .svg-figure, .worked-example, .exercise-box, .fig1-wrapper, .note-box,
+    .ltp-box, .ltd-box, .intuition-box, .warning-box, .math-box { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  #plot_sim { height: 520px; }
+  @media (max-width: 800px) { p, ul, ol { text-align: left; } }
+  @media (max-width: 600px) { #plot_sim { height: 400px; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div id="read-progress" aria-hidden="true"></div>
+<button id="to-top" type="button" aria-label="Volver arriba">↑</button>
+
+<main class="container" id="contenido">
+  <h1>LTP y LTD: Plasticidad Sináptica de Largo Plazo</h1>
+  <div class="subtitle">Cómo las sinapsis se fortalecen o se debilitan: mecanismos moleculares, similitudes, diferencias y exploración interactiva</div>
+
+  <div class="note-box">
+    <strong>Notación y definiciones.</strong>
+    <ul style="margin:8px 0 0 0;">
+      <li><strong>EPSP</strong> (<em>Excitatory Postsynaptic Potential</em>, potencial postsináptico excitador): despolarización transitoria de la membrana postsináptica producida por la entrada de Na⁺ (y Ca²⁺) a través de los receptores AMPA/NMDA activados por glutamato. Su amplitud (en mV) es la <em>medida experimental de la eficacia sináptica</em>.</li>
+      <li>$\Delta D_{\rm EPSP}$: cambio porcentual de la amplitud del EPSP respecto a la línea base (100 %). Es la variable que graficamos como "peso sináptico".</li>
+      <li>$[\mathrm{Ca}^{2+}]_i$: calcio intracelular postsináptico normalizado (0–1 en las figuras).</li>
+      <li>HFS/LFS: estimulación de alta/baja frecuencia. CaMKII: proteína quinasa dependiente de Ca²⁺/calmodulina II. PP1: proteína fosfatasa 1. CN: calcineurina (PP2B). AMPA/NMDA: receptores ionotrópicos de glutamato.</li>
+    </ul>
+  </div>
+
+  <div class="intuition-box">
+    <strong>La idea en una frase.</strong> La LTP y la LTD son las dos caras de la plasticidad sináptica de largo plazo: ambas usan el mismo detector de coincidencia (el receptor NMDA) y el mismo mensajero (el calcio), pero la <em>magnitud y la dinámica</em> de la señal de calcio determinan si la sinapsis se refuerza (LTP, calcio alto y transitorio) o se debilita (LTD, calcio moderado y sostenido). El resultado se mide como un cambio en la amplitud del EPSP.
+  </div>
+
+  <h2 id="s0">0. ¿Qué es el EPSP y por qué es la variable clave?</h2>
+
+  <p>Cuando el glutamato liberado por la terminal presináptica se une a los receptores AMPA de la membrana postsináptica, se abren canales catiónicos y entra Na⁺ a la célula. Ese flujo de carga despolariza transitoriamente la membrana: ese es el <strong>EPSP</strong>. Su amplitud (de décimas de mV en una sinapsis individual; el EPSP que se registra en un experimento suma muchas sinapsis y alcanza varios mV) refleja cuánta corriente entró, es decir, <em>cuántos receptores AMPA funcionales hay en la membrana y con qué conductancia</em>.</p>
+
+  <div class="math-box">
+    $$ \mathrm{EPSP}_{\text{amplitud}} \;\propto\; N_{\rm AMPA} \cdot g_{\rm AMPA} \cdot \Delta V \cdot \tau_m $$
+    <p style="text-align:center;font-size:0.9em;color:#555;margin-top:8px;">
+      donde $N_{\rm AMPA}$ es el número de receptores AMPA funcionales, $g_{\rm AMPA}$ su conductancia unitaria, $\Delta V$ la fuerza electromotriz y $\tau_m$ la constante de tiempo de la membrana.
+    </p>
+  </div>
+
+  <p>Por eso la plasticidad de largo plazo se expresa como un cambio en el EPSP: <strong>LTP</strong> aumenta $N_{\rm AMPA}$ (inserción) y su conductancia (fosforilación) → EPSP más grande; <strong>LTD</strong> disminuye $N_{\rm AMPA}$ (endocitosis) y su conductancia (desfosforilación) → EPSP más pequeño. Medir el EPSP antes y después de un protocolo es la forma estándar de cuantificar LTP y LTD en el laboratorio.</p>
+
+  <div class="ltp-box">
+    <strong>LTP en términos de EPSP.</strong> La sinapsis se fortalece: la misma estimulación presináptica produce una respuesta postsináptica mayor (EPSP ↑, típicamente +20 % a +100 %). Se induce con estimulación de alta frecuencia (HFS, típicamente 100 Hz) y se asocia con la formación de memorias.
+  </div>
+
+  <div class="ltd-box">
+    <strong>LTD en términos de EPSP.</strong> La sinapsis se debilita: la misma estimulación presináptica produce una respuesta postsináptica menor (EPSP ↓, típicamente −15 % a −40 %). Se induce con estimulación de baja frecuencia (LFS, típicamente 1 Hz) y se asocia con el olvido adaptativo y el refinamiento de circuitos.
+  </div>
+
+  <div class="history-box">
+    <strong>Contexto histórico.</strong> La LTP fue descubierta por Terje Lømo en 1966 y publicada por Bliss y Lømo en 1973 en el hipocampo de conejo. La LTD fue descrita por primera vez en el cerebelo por Ito y colaboradores en 1982, y en el hipocampo por Dudek y Bear en 1992. Desde entonces, ambas se han convertido en los modelos experimentales más estudiados de plasticidad sináptica.
+  </div>
+
+  <div class="toc">
+    <h3>Contenido</h3>
+    <ol>
+      <li><a href="#s0">¿Qué es el EPSP y por qué es la variable clave?</a></li>
+      <li><a href="#s1">¿Qué son LTP y LTD?</a></li>
+      <li><a href="#s2">El mecanismo común: NMDA como detector de coincidencia</a> <em>(Figura 1 interactiva)</em></li>
+      <li><a href="#s3">La cascada de la LTP</a></li>
+      <li><a href="#s4">La cascada de la LTD</a> <em>(Figura 2 SVG)</em></li>
+      <li><a href="#s5">Similitudes y diferencias</a></li>
+      <li><a href="#s6">Dependencia del calcio: la curva bifásica</a> <em>(Figura 3 interactiva)</em></li>
+      <li><a href="#s7">Dependencia de la frecuencia: ¿LTP o LTD?</a> <em>(Figura 4 interactiva)</em></li>
+      <li><a href="#s8">Simulador temporal de plasticidad</a> <em>(Figura 5 interactiva)</em></li>
+      <li><a href="#s9">Ejemplos en el cerebro: hipocampo y cerebelo</a></li>
+      <li><a href="#s10">Ejemplos resueltos</a></li>
+      <li><a href="#s11">Ejercicios propuestos</a></li>
+      <li><a href="#s12">Conclusiones</a></li>
+    </ol>
+  </div>
+
+  <h2 id="s1">1. ¿Qué son LTP y LTD?</h2>
+
+  <p>La <strong>potenciación de largo plazo</strong> (LTP) y la <strong>depresión de largo plazo</strong> (LTD) son las dos formas principales de plasticidad sináptica de largo plazo. Ambas modifican la eficacia de la transmisión sináptica de forma duradera (minutos a horas, y con cambios estructurales, días o más), y se consideran correlatos celulares del aprendizaje y la memoria.</p>
+
+  <p>Como se explicó en la sección 0, la eficacia sináptica se mide experimentalmente como la <strong>amplitud del EPSP</strong>: LTP la aumenta, LTD la disminuye. Esa es la variable que aparece en las Figuras 3, 4 y 5.</p>
+
+  <h2 id="s2">2. El mecanismo común: NMDA como detector de coincidencia</h2>
+
+  <p>El receptor NMDA es el elemento central compartido por la LTP y la LTD. Es un canal iónico activado por glutamato pero <strong>bloqueado por Mg²⁺</strong> a potenciales de reposo. Para que el canal se abra, deben coincidir dos condiciones:</p>
+
+  <ol>
+    <li><strong>Glutamato</strong> liberado por la terminal presináptica (actividad presináptica).</li>
+    <li><strong>Despolarización</strong> de la membrana postsináptica (actividad postsináptica) que expulsa el Mg²⁺ del poro.</li>
+  </ol>
+
+  <p>Por eso se dice que el receptor NMDA es un <strong>detector de coincidencia</strong>: solo permite la entrada de Ca²⁺ cuando la actividad presináptica y postsináptica ocurren al mismo tiempo. Este es el punto de partida común de la LTP y la LTD.</p>
+
+  <div class="fig1-wrapper">
+    <div class="figure-title">Figura 1 interactiva: la sinapsis paso a paso</div>
+
+    <div class="fig1-stage">
+      <svg id="fig1_svg" viewBox="0 0 900 665" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" style="visibility: hidden;">
+        <defs>
+          <clipPath id="f1_clip_term">
+            <path d="M 90 60 Q 90 20 130 20 L 770 20 Q 810 20 810 60 L 810 160 Q 810 185 785 185 L 115 185 Q 90 185 90 160 Z"/>
+          </clipPath>
+          <linearGradient id="f1_apgrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#facc15" stop-opacity="0"/>
+            <stop offset="0.55" stop-color="#facc15" stop-opacity="0.85"/>
+            <stop offset="1" stop-color="#fde047" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="f1_cagrad">
+            <stop offset="0" stop-color="#ef4444" stop-opacity="0.55"/>
+            <stop offset="0.6" stop-color="#f87171" stop-opacity="0.25"/>
+            <stop offset="1" stop-color="#fca5a5" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="f1_halograd">
+            <stop offset="0" stop-color="#fde047" stop-opacity="0.9"/>
+            <stop offset="0.65" stop-color="#fde68a" stop-opacity="0.45"/>
+            <stop offset="1" stop-color="#fef3c7" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <rect x="0" y="0" width="900" height="665" fill="#fdfdfd"/>
+
+        <!-- TERMINAL PRESINÁPTICO -->
+        <path d="M 90 60 Q 90 20 130 20 L 770 20 Q 810 20 810 60 L 810 160 Q 810 185 785 185 L 115 185 Q 90 185 90 160 Z"
+              fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="450" y="45" text-anchor="middle" font-size="13" font-weight="bold" fill="#075985">Terminal presináptico</text>
+
+        <!-- Vesículas de reserva -->
+        <circle cx="180" cy="120" r="11" fill="#fcd34d" stroke="#b45309" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="245" cy="100" r="9" fill="#fcd34d" stroke="#b45309" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="710" cy="120" r="11" fill="#fcd34d" stroke="#b45309" stroke-width="1.2" opacity="0.55"/>
+        <circle cx="645" cy="100" r="9" fill="#fcd34d" stroke="#b45309" stroke-width="1.2" opacity="0.55"/>
+
+        <!-- Onda del potencial de acción (recortada al terminal) -->
+        <g clip-path="url(#f1_clip_term)">
+          <rect id="f1_ap" x="40" y="20" width="130" height="165" fill="url(#f1_apgrad)" opacity="0"/>
+        </g>
+        <g id="f1_aplabel" opacity="0">
+          <text x="104" y="76" font-size="11" font-weight="bold" fill="#a16207">potencial de acción →</text>
+        </g>
+
+        <!-- Zona activa + canales de Ca²⁺ dependientes de voltaje -->
+        <line x1="380" y1="184" x2="520" y2="184" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,4"/>
+        <text x="530" y="181" font-size="9" fill="#dc2626" font-style="italic">zona activa</text>
+        <rect class="vgcc" x="388" y="174" width="12" height="12" rx="2" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+        <rect class="vgcc" x="500" y="174" width="12" height="12" rx="2" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+        <text x="380" y="170" text-anchor="end" font-size="8.5" fill="#9a3412">canal de Ca²⁺ (voltaje)</text>
+        <g id="f1_preca_particles">
+          <circle class="pca" r="3" fill="#f97316" opacity="0" cx="394" cy="182"/>
+          <circle class="pca" r="3" fill="#f97316" opacity="0" cx="394" cy="182"/>
+          <circle class="pca" r="3" fill="#f97316" opacity="0" cx="394" cy="182"/>
+          <circle class="pca" r="3" fill="#f97316" opacity="0" cx="506" cy="182"/>
+          <circle class="pca" r="3" fill="#f97316" opacity="0" cx="506" cy="182"/>
+          <circle class="pca" r="3" fill="#f97316" opacity="0" cx="506" cy="182"/>
+        </g>
+
+        <!-- Vesícula sináptica -->
+        <g id="f1_vesicle" transform="translate(450, 90)">
+          <circle r="20" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+          <text y="4" text-anchor="middle" font-size="9" fill="white" font-weight="bold">Glu</text>
+        </g>
+
+        <!-- HENDIDURA SINÁPTICA -->
+        <path d="M 90 185 Q 450 200 810 185 L 810 215 Q 450 230 90 215 Z"
+              fill="#fef9c3" stroke="#eab308" stroke-width="1"/>
+        <text x="335" y="207" text-anchor="middle" font-size="9" fill="#854d0e" font-style="italic">hendidura sináptica (~20 nm)</text>
+        <circle id="f1_ripple" cx="450" cy="188" r="4" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0"/>
+
+        <!-- MEMBRANA POSTSINÁPTICA -->
+        <path d="M 90 215 Q 450 230 810 215 L 810 655 L 90 655 Z"
+              fill="#f3e8ff" stroke="#8b5cf6" stroke-width="2"/>
+        <text x="450" y="648" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6">Espina dendrítica postsináptica</text>
+
+        <!-- Halos de unión de glutamato (detrás de los receptores) -->
+        <ellipse class="halo" cx="234" cy="238" rx="32" ry="34" fill="url(#f1_halograd)" opacity="0"/>
+        <ellipse class="halo" cx="448" cy="242" rx="40" ry="46" fill="url(#f1_halograd)" opacity="0"/>
+        <ellipse class="halo" cx="664" cy="238" rx="32" ry="34" fill="url(#f1_halograd)" opacity="0"/>
+
+        <!-- Nube de Ca²⁺ intracelular -->
+        <ellipse id="f1_cacloud" cx="448" cy="365" rx="95" ry="55" fill="url(#f1_cagrad)" opacity="0"/>
+        <text id="f1_ca_label" x="448" y="432" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c" opacity="0">[Ca²⁺] intracelular ↑</text>
+
+        <!-- AMPA izquierda -->
+        <g id="f1_ampa_left" transform="translate(210, 215)">
+          <rect class="ampa-pore" x="20" y="0" width="8" height="45" fill="#bfdbfe" opacity="0"/>
+          <rect x="0" y="0" width="8" height="45" rx="2" fill="#3b82f6" stroke="#1e40af" stroke-width="1.2"/>
+          <rect x="12" y="0" width="8" height="45" rx="2" fill="#3b82f6" stroke="#1e40af" stroke-width="1.2"/>
+          <rect x="28" y="0" width="8" height="45" rx="2" fill="#3b82f6" stroke="#1e40af" stroke-width="1.2"/>
+          <rect x="40" y="0" width="8" height="45" rx="2" fill="#3b82f6" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="-6" y="26" text-anchor="end" font-size="10" fill="#1e40af" font-weight="bold">AMPA</text>
+        </g>
+
+        <!-- AMPA derecha -->
+        <g id="f1_ampa_right" transform="translate(640, 215)">
+          <rect class="ampa-pore" x="20" y="0" width="8" height="45" fill="#bfdbfe" opacity="0"/>
+          <rect x="0" y="0" width="8" height="45" rx="2" fill="#3b82f6" stroke="#1e40af" stroke-width="1.2"/>
+          <rect x="12" y="0" width="8" height="45" rx="2" fill="#3b82f6" stroke="#1e40af" stroke-width="1.2"/>
+          <rect x="28" y="0" width="8" height="45" rx="2" fill="#3b82f6" stroke="#1e40af" stroke-width="1.2"/>
+          <rect x="40" y="0" width="8" height="45" rx="2" fill="#3b82f6" stroke="#1e40af" stroke-width="1.2"/>
+          <text x="54" y="26" text-anchor="start" font-size="10" fill="#1e40af" font-weight="bold">AMPA</text>
+        </g>
+
+        <!-- NMDA -->
+        <g id="f1_nmda" transform="translate(420, 205)">
+          <rect id="f1_nmda_pore" x="20" y="0" width="16" height="70" fill="#f5d0fe" opacity="0"/>
+          <rect x="0" y="0" width="8" height="70" rx="2" fill="#a855f7" stroke="#5b21b6" stroke-width="1.2"/>
+          <rect x="12" y="0" width="8" height="70" rx="2" fill="#a855f7" stroke="#5b21b6" stroke-width="1.2"/>
+          <rect x="36" y="0" width="8" height="70" rx="2" fill="#a855f7" stroke="#5b21b6" stroke-width="1.2"/>
+          <rect x="48" y="0" width="8" height="70" rx="2" fill="#a855f7" stroke="#5b21b6" stroke-width="1.2"/>
+          <text x="-8" y="40" text-anchor="end" font-size="10" fill="#5b21b6" font-weight="bold">NMDA</text>
+          <g id="f1_mg" transform="translate(28, 35)">
+            <circle r="6.5" fill="#64748b" stroke="#334155" stroke-width="1.2"/>
+            <text y="2.6" text-anchor="middle" font-size="7" fill="#fff" font-weight="bold">Mg</text>
+          </g>
+        </g>
+
+        <!-- Glutamato (por encima de los receptores) -->
+        <g id="f1_glu_particles">
+          <circle class="glu" r="4" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" opacity="0"/>
+          <circle class="glu" r="4" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" opacity="0"/>
+          <circle class="glu" r="4" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" opacity="0"/>
+          <circle class="glu" r="4" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" opacity="0"/>
+          <circle class="glu" r="4" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" opacity="0"/>
+          <circle class="glu" r="4" fill="#f59e0b" stroke="#b45309" stroke-width="0.8" opacity="0"/>
+        </g>
+
+        <!-- Na⁺ -->
+        <g id="f1_na_particles">
+          <circle class="na" r="3.5" fill="#1e40af" opacity="0"/>
+          <circle class="na" r="3.5" fill="#3b82f6" opacity="0"/>
+          <circle class="na" r="3.5" fill="#1e40af" opacity="0"/>
+          <circle class="na" r="3.5" fill="#3b82f6" opacity="0"/>
+          <circle class="na" r="3.5" fill="#1e40af" opacity="0"/>
+          <circle class="na" r="3.5" fill="#3b82f6" opacity="0"/>
+        </g>
+
+        <!-- Ca²⁺ -->
+        <g id="f1_ca_particles">
+          <circle class="ca" r="4" fill="#ef4444" opacity="0"/>
+          <circle class="ca" r="4" fill="#dc2626" opacity="0"/>
+          <circle class="ca" r="4" fill="#ef4444" opacity="0"/>
+          <circle class="ca" r="4" fill="#dc2626" opacity="0"/>
+          <circle class="ca" r="4" fill="#ef4444" opacity="0"/>
+          <circle class="ca" r="4" fill="#dc2626" opacity="0"/>
+          <circle class="ca" r="4" fill="#ef4444" opacity="0"/>
+          <circle class="ca" r="4" fill="#dc2626" opacity="0"/>
+        </g>
+
+        <!-- Medidor de potencial de membrana -->
+        <g id="f1_vm" transform="translate(655, 372)">
+          <rect x="0" y="0" width="140" height="92" rx="8" fill="#fff" stroke="#c4b5fd" stroke-width="1.2"/>
+          <text x="70" y="17" text-anchor="middle" font-size="10" font-weight="bold" fill="#5b21b6">Potencial de membrana</text>
+          <text id="f1_vm_text" x="70" y="46" text-anchor="middle" font-size="21" font-weight="bold" fill="#334155">−70 mV</text>
+          <rect x="12" y="58" width="116" height="8" rx="4" fill="#e2e8f0"/>
+          <rect id="f1_vm_bar" x="12" y="58" width="0" height="8" rx="4" fill="#059669"/>
+          <line x1="99" y1="54" x2="99" y2="70" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="2,2"/>
+          <text x="99" y="82" text-anchor="middle" font-size="8.5" fill="#7c3aed">desbloqueo Mg²⁺</text>
+        </g>
+
+        <!-- Traza EPSP -->
+        <g id="f1_epsp" opacity="0">
+          <text x="120" y="500" font-size="11" fill="#059669" font-weight="bold">EPSP:</text>
+          <path id="f1_epsp_path"
+                d="M 170 500 L 215 500 Q 235 475 255 500 L 305 500 Q 325 475 345 500 L 395 500 Q 415 475 435 500 L 485 500"
+                stroke="#059669" stroke-width="2.5" fill="none" stroke-dasharray="0 500"/>
+          <text x="495" y="503" font-size="9" fill="#065f46" font-style="italic">mV</text>
+        </g>
+
+        <!-- Leyenda -->
+        <g font-size="10" fill="#475569">
+          <circle cx="124" cy="532" r="4" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/><text x="133" y="536">Glutamato</text>
+          <circle cx="212" cy="532" r="3.5" fill="#1e40af"/><text x="220" y="536">Na⁺</text>
+          <circle cx="268" cy="532" r="6" fill="#64748b" stroke="#334155" stroke-width="1"/><text x="278" y="536">Mg²⁺</text>
+          <circle cx="338" cy="532" r="4" fill="#ef4444"/><text x="347" y="536">Ca²⁺</text>
+        </g>
+
+        <!-- Bifurcación LTP / LTD -->
+        <g id="f1_branch" opacity="0">
+          <g class="br">
+            <rect x="120" y="560" width="310" height="55" rx="10" fill="#3b82f6"/>
+            <text x="275" y="583" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Ca²⁺ ALTO → CaMKII</text>
+            <text x="275" y="602" text-anchor="middle" font-size="10" fill="#dbeafe">→ LTP (sinapsis reforzada)</text>
+          </g>
+          <g class="br">
+            <rect x="470" y="560" width="310" height="55" rx="10" fill="#ef4444"/>
+            <text x="625" y="583" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Ca²⁺ MODERADO → PP1</text>
+            <text x="625" y="602" text-anchor="middle" font-size="10" fill="#fee2e2">→ LTD (sinapsis debilitada)</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="fig1-controls">
+      <button id="f1_prev" class="fig1-btn secondary" disabled>◀ Anterior</button>
+      <span id="f1_step_label" class="fig1-step-label">Paso 0 de 5 · estado basal</span>
+      <button id="f1_next" class="fig1-btn">Siguiente ▶</button>
+      <button id="f1_play" class="fig1-btn primary">▶ Reproducir secuencia</button>
+      <button id="f1_reset" class="fig1-btn secondary">↺ Reiniciar</button>
+      <label class="fig1-speed">Velocidad
+        <select id="f1_speed">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="fig1-progress">
+      <div id="f1_progress_fill" class="fig1-progress-fill"></div>
+    </div>
+    <div id="f1_dots" class="fig1-dots" title="Haz clic en un punto para saltar a ese paso"></div>
+
+    <div id="f1_caption" class="fig1-caption-step">
+      Estado basal: el receptor NMDA está bloqueado por Mg²⁺. Sin actividad, no hay flujo iónico.
+    </div>
+  </div>
+
+  <h2 id="s3">3. La cascada de la LTP</h2>
+
+  <p>La LTP se induce con estimulación de <strong>alta frecuencia</strong> (HFS, 100 Hz), que produce una entrada <strong>masiva y transitoria</strong> de Ca²⁺. Ese calcio activa la quinasa <strong>CaMKII</strong>, que se autofosforila y se vuelve constitutivamente activa. La CaMKII fosforila los receptores AMPA y promueve la inserción de nuevos receptores en la membrana, aumentando la respuesta sináptica (EPSP ↑).</p>
+
+  <div class="ltp-box">
+    <strong>Cadena molecular simplificada de la LTP.</strong>
+    HFS → glutamato + despolarización → apertura de NMDA → gran entrada de Ca²⁺ → CaMKII activa (autofosforilación en Thr286) → ↑ fosforilación de AMPA (Ser831) + inserción de nuevos AMPA → ↑ EPSP → sinapsis reforzada.
+  </div>
+
+  <h3>3.1 Mecanismos presinápticos y postsinápticos</h3>
+  <p>La LTP clásica en el hipocampo (CA1) es principalmente <strong>postsináptica</strong>: más receptores AMPA y de mayor conductancia. Pero también hay un componente <strong>presináptico</strong> mediado por mensajeros retrógrados como el óxido nítrico (NO), que aumentan la probabilidad de liberación de glutamato.</p>
+
+  <h3>3.2 Persistencia: de la LTP temprana a la tardía</h3>
+  <p>La LTP temprana (minutos a horas) depende de cambios postraduccionales y tráfico de receptores. La LTP tardía (horas a días) requiere transcripción génica, síntesis de proteínas y cambios estructurales (crecimiento de espinas dendríticas), mediados por CREB, MAPK y PKC.</p>
+
+  <h2 id="s4">4. La cascada de la LTD</h2>
+
+  <p>La LTD se induce con estimulación de <strong>baja frecuencia</strong> (LFS, 1 Hz), que produce una entrada <strong>moderada y sostenida</strong> de Ca²⁺. Ese calcio activa la fosfatasa <strong>calcineurina</strong> (PP2B), que a su vez activa la fosfatasa <strong>PP1</strong>. La PP1 desfosforila los receptores AMPA y promueve su internalización por endocitosis, reduciendo la respuesta sináptica (EPSP ↓).</p>
+
+  <div class="ltd-box">
+    <strong>Cadena molecular simplificada de la LTD.</strong>
+    LFS → glutamato + despolarización moderada → apertura de NMDA → entrada moderada y sostenida de Ca²⁺ → calcineurina → PP1 → ↓ fosforilación de AMPA (Ser845) + endocitosis de AMPA → ↓ EPSP → sinapsis debilitada.
+  </div>
+
+  <h3>4.1 La reciprocidad entre quinasas y fosfatasas</h3>
+  <p>La LTP y la LTD no son procesos independientes: comparten el mismo sustrato (los receptores AMPA) y sus enzimas efectoras se inhiben mutuamente. La PP1 puede desfosforilar e inactivar la CaMKII, y la actividad de la CaMKII (junto con vías asociadas como PKA y el inhibidor-1) tiende a mantener a la PP1 inhibida. Este <strong>antagonismo recíproco</strong> hace que las dos vías tiendan a excluirse en una sinapsis dada, y contribuye a estabilizar su estado.</p>
+
+  <div class="svg-figure">
+    <div class="figure-title">Figura 2: Cascadas comparadas de LTP y LTD</div>
+    <svg viewBox="0 0 940 620" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+      <defs>
+        <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#2980b9"/>
+        </marker>
+        <marker id="arrRed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#c0392b"/>
+        </marker>
+        <marker id="arrInh" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+          <polygon points="0 0, 10 3, 0 6" fill="#7f8c8d"/>
+        </marker>
+        <linearGradient id="gLTP" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#eaf2f8"/>
+          <stop offset="100%" stop-color="#d6eaf8"/>
+        </linearGradient>
+        <linearGradient id="gLTD" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fdedec"/>
+          <stop offset="100%" stop-color="#fadbd8"/>
+        </linearGradient>
+      </defs>
+
+      <rect x="0" y="0" width="940" height="620" fill="#fdfdfd"/>
+      <line x1="470" y1="20" x2="470" y2="590" stroke="#d0d0d0" stroke-width="2" stroke-dasharray="8,6"/>
+
+      <rect x="30" y="60" width="410" height="500" rx="16" fill="url(#gLTP)" opacity="0.55"/>
+      <text x="235" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#2980b9">LTP</text>
+      <text x="235" y="52" text-anchor="middle" font-size="12" fill="#2980b9" font-style="italic">potenciación · sinapsis reforzada</text>
+
+      <rect x="80" y="75" width="310" height="40" rx="20" fill="#d6eaf8" stroke="#2980b9" stroke-width="1.6"/>
+      <text x="235" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a5276">HFS · 100 Hz · 100 pulsos · 1 s</text>
+      <path d="M 235 115 L 235 138" stroke="#2980b9" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+
+      <rect x="95" y="140" width="280" height="52" rx="10" fill="#fadbd8" stroke="#c0392b" stroke-width="1.6"/>
+      <text x="235" y="162" text-anchor="middle" font-size="13" font-weight="bold" fill="#922b21">Ca²⁺ ALTO · transitorio</text>
+      <text x="235" y="180" text-anchor="middle" font-size="11" fill="#922b21">gran amplitud · pico rápido</text>
+      <path d="M 235 195 L 235 218" stroke="#2980b9" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+
+      <rect x="95" y="220" width="280" height="52" rx="10" fill="#d4e6f1" stroke="#2980b9" stroke-width="1.6"/>
+      <g transform="translate(112, 232)">
+        <circle cx="0" cy="14" r="14" fill="#2980b9" stroke="#1a5276" stroke-width="1.4"/>
+        <text x="0" y="18" text-anchor="middle" font-size="9" fill="white" font-weight="bold">CAM</text>
+      </g>
+      <text x="265" y="242" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a5276">CaMKII activa</text>
+      <text x="265" y="259" text-anchor="middle" font-size="11" fill="#1a5276">autofosforilación Thr286</text>
+      <path d="M 235 275 L 235 298" stroke="#2980b9" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+
+      <rect x="95" y="300" width="280" height="62" rx="10" fill="#d5f5e3" stroke="#16a085" stroke-width="1.6"/>
+      <g transform="translate(112, 312)">
+        <rect x="0" y="0" width="34" height="34" rx="5" fill="#3498db" stroke="#1f618d" stroke-width="1.3"/>
+        <text x="17" y="22" text-anchor="middle" font-size="8" fill="white" font-weight="bold">AMPA</text>
+        <path d="M 40 10 L 62 10" stroke="#16a085" stroke-width="2" marker-end="url(#arrBlue)"/>
+      </g>
+      <text x="270" y="323" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0e6251">↑ Fosforilación de AMPA</text>
+      <text x="270" y="341" text-anchor="middle" font-size="11" fill="#0e6251">+ inserción de nuevos receptores</text>
+      <path d="M 235 364 L 235 388" stroke="#2980b9" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+
+      <rect x="80" y="390" width="310" height="70" rx="12" fill="#2980b9"/>
+      <text x="235" y="414" text-anchor="middle" font-size="15" font-weight="bold" fill="white">EPSP ↑ (~+45 %)</text>
+      <text x="235" y="434" text-anchor="middle" font-size="11.5" fill="#d6eaf8">sinapsis reforzada · memoria</text>
+      <path d="M 130 450 Q 160 420 190 450 L 340 450" stroke="#aed6f1" stroke-width="2.4" fill="none"/>
+
+      <rect x="500" y="60" width="410" height="500" rx="16" fill="url(#gLTD)" opacity="0.55"/>
+      <text x="705" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#c0392b">LTD</text>
+      <text x="705" y="52" text-anchor="middle" font-size="12" fill="#c0392b" font-style="italic">depresión · sinapsis debilitada</text>
+
+      <rect x="550" y="75" width="310" height="40" rx="20" fill="#fadbd8" stroke="#c0392b" stroke-width="1.6"/>
+      <text x="705" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#7b241c">LFS · 1 Hz · 900 pulsos · 15 min</text>
+      <path d="M 705 115 L 705 138" stroke="#c0392b" stroke-width="2.4" marker-end="url(#arrRed)"/>
+
+      <rect x="565" y="140" width="280" height="52" rx="10" fill="#fdebd0" stroke="#d35400" stroke-width="1.6"/>
+      <text x="705" y="162" text-anchor="middle" font-size="13" font-weight="bold" fill="#a04000">Ca²⁺ MODERADO · sostenido</text>
+      <text x="705" y="180" text-anchor="middle" font-size="11" fill="#a04000">baja amplitud · decae lento</text>
+      <path d="M 705 195 L 705 218" stroke="#c0392b" stroke-width="2.4" marker-end="url(#arrRed)"/>
+
+      <rect x="565" y="220" width="280" height="52" rx="10" fill="#f5eef8" stroke="#8e44ad" stroke-width="1.6"/>
+      <g transform="translate(582, 232)">
+        <circle cx="0" cy="14" r="14" fill="#8e44ad" stroke="#4a235a" stroke-width="1.4"/>
+        <text x="0" y="18" text-anchor="middle" font-size="9" fill="white" font-weight="bold">CN</text>
+      </g>
+      <text x="735" y="242" text-anchor="middle" font-size="13" font-weight="bold" fill="#5b2c6f">Calcineurina activa</text>
+      <text x="735" y="259" text-anchor="middle" font-size="11" fill="#5b2c6f">→ activa PP1</text>
+      <path d="M 705 275 L 705 298" stroke="#c0392b" stroke-width="2.4" marker-end="url(#arrRed)"/>
+
+      <rect x="565" y="300" width="280" height="62" rx="10" fill="#fadbd8" stroke="#c0392b" stroke-width="1.6"/>
+      <g transform="translate(582, 312)">
+        <rect x="0" y="0" width="34" height="34" rx="5" fill="#3498db" stroke="#1f618d" stroke-width="1.3" opacity="0.6"/>
+        <text x="17" y="22" text-anchor="middle" font-size="8" fill="white" font-weight="bold">AMPA</text>
+        <path d="M 40 17 L 62 17" stroke="#c0392b" stroke-width="2" marker-end="url(#arrRed)"/>
+      </g>
+      <text x="740" y="323" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7b241c">↓ Fosforilación de AMPA</text>
+      <text x="740" y="341" text-anchor="middle" font-size="11" fill="#7b241c">+ endocitosis de receptores</text>
+      <path d="M 705 364 L 705 388" stroke="#c0392b" stroke-width="2.4" marker-end="url(#arrRed)"/>
+
+      <rect x="550" y="390" width="310" height="70" rx="12" fill="#c0392b"/>
+      <text x="705" y="414" text-anchor="middle" font-size="15" font-weight="bold" fill="white">EPSP ↓ (~−30 %)</text>
+      <text x="705" y="434" text-anchor="middle" font-size="11.5" fill="#fadbd8">sinapsis debilitada · olvido</text>
+      <path d="M 600 450 Q 615 438 630 450 L 780 450" stroke="#f5b7b1" stroke-width="2.4" fill="none"/>
+
+      <path d="M 380 246 Q 470 210 565 246" stroke="#7f8c8d" stroke-width="1.9" stroke-dasharray="5,3" fill="none" marker-end="url(#arrInh)"/>
+      <text x="470" y="204" text-anchor="middle" font-size="10.5" fill="#7f8c8d" font-style="italic" font-weight="bold">CaMKII ⊣ PP1</text>
+
+      <path d="M 565 330 Q 470 366 380 330" stroke="#7f8c8d" stroke-width="1.9" stroke-dasharray="5,3" fill="none" marker-end="url(#arrInh)"/>
+      <text x="470" y="378" text-anchor="middle" font-size="10.5" fill="#7f8c8d" font-style="italic" font-weight="bold">PP1 ⊣ CaMKII</text>
+
+      <text x="470" y="595" text-anchor="middle" font-size="11" fill="#555" font-style="italic">
+        La inhibición recíproca entre CaMKII y PP1 hace que ambas vías sean mutuamente excluyentes y estabiliza el estado de la sinapsis.
+      </text>
+    </svg>
+    <div class="legend-svg">
+      <div class="lg-item"><span class="lg-swatch" style="background:#2980b9;"></span> Vía LTP (quinasa)</div>
+      <div class="lg-item"><span class="lg-swatch" style="background:#c0392b;"></span> Vía LTD (fosfatasa)</div>
+      <div class="lg-item"><span class="lg-swatch" style="background:#3498db;"></span> Receptor AMPA</div>
+      <div class="lg-item"><span class="lg-swatch" style="background:#7f8c8d;"></span> Inhibición recíproca</div>
+    </div>
+    <div class="caption" style="margin-top:14px;">
+      <strong>Epígrafe:</strong> Comparación de las cascadas de LTP (izquierda) y LTD (derecha). Ambas parten de la activación de NMDA y de la entrada de Ca²⁺, pero difieren en la magnitud del calcio (alto y transitorio vs moderado y sostenido), en las enzimas efectoras (CaMKII vs calcineurina/PP1) y en el destino de los receptores AMPA (inserción vs endocitosis). El resultado final se mide como un cambio en la amplitud del EPSP. Las flechas punteadas centrales indican la inhibición recíproca entre CaMKII y PP1.
+    </div>
+  </div>
+
+  <h2 id="s5">5. Similitudes y diferencias</h2>
+
+  <div class="table-wrap">
+  <table class="generic">
+    <thead>
+      <tr><th>Aspecto</th><th>LTP</th><th>LTD</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Efecto sobre la sinapsis</strong></td><td>Refuerza (EPSP ↑)</td><td>Debilita (EPSP ↓)</td></tr>
+      <tr><td><strong>Protocolo de inducción</strong></td><td>Alta frecuencia (HFS, 100 Hz)</td><td>Baja frecuencia (LFS, 1 Hz)</td></tr>
+      <tr><td><strong>Receptor requerido</strong></td><td>NMDA (postsináptico)</td><td>NMDA (postsináptico)</td></tr>
+      <tr><td><strong>Segundo mensajero</strong></td><td>Ca²⁺ (alto, transitorio)</td><td>Ca²⁺ (moderado, sostenido)</td></tr>
+      <tr><td><strong>Enzima efectora</strong></td><td>CaMKII (quinasa)</td><td>Calcineurina → PP1 (fosfatasa)</td></tr>
+      <tr><td><strong>Acción sobre AMPA</strong></td><td>Fosforilación + inserción</td><td>Desfosforilación + endocitosis</td></tr>
+      <tr><td><strong>Dependencia de coincidencia</strong></td><td>Sí (glutamato + despolarización)</td><td>Sí (glutamato + despolarización moderada)</td></tr>
+      <tr><td><strong>Función propuesta</strong></td><td>Formación de memorias</td><td>Olvido adaptativo, refinamiento de circuitos</td></tr>
+      <tr><td><strong>Ejemplo clásico</strong></td><td>Hipocampo CA1 (Schaffer-CA1)</td><td>Hipocampo CA1 (LFS) / cerebelo (PF-PC)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note-box">
+    <strong>Similitudes fundamentales.</strong> Ambas (1) requieren activación de receptores NMDA; (2) dependen de la entrada de Ca²⁺ postsináptico; (3) dependen de la coincidencia entre actividad pre y postsináptica; (4) modifican el tráfico y la función de los receptores AMPA; (5) participan en aprendizaje y memoria, en direcciones complementarias; (6) se regulan mutuamente mediante inhibición recíproca entre quinasas y fosfatasas.
+  </div>
+
+  <div class="warning-box">
+    <strong>Error común.</strong> "LTP y LTD son procesos independientes." No. Comparten el mismo detector (NMDA), el mismo mensajero (Ca²⁺) y el mismo sustrato (AMPA). Lo que cambia es la <em>magnitud y la dinámica</em> de la señal de calcio, que inclina la balanza hacia quinasas (LTP) o hacia fosfatasas (LTD). El equilibrio entre ambas determina la fuerza neta de la sinapsis y la estabilidad de la red.
+  </div>
+
+  <h2 id="s6">6. Dependencia del calcio: la curva bifásica</h2>
+
+  <p>El modelo clásico de Lisman (1989) propone que la plasticidad sináptica depende de la concentración de Ca²⁺ postsináptico de forma <strong>bifásica</strong>:</p>
+
+  <ul>
+    <li><strong>Calcio bajo (basal):</strong> no hay cambio duradero.</li>
+    <li><strong>Calcio moderado:</strong> se activan preferentemente las fosfatasas (calcineurina, PP1) → <strong>LTD</strong>.</li>
+    <li><strong>Calcio alto:</strong> se activa preferentemente la CaMKII → <strong>LTP</strong>.</li>
+  </ul>
+
+  <p>La razón es que la CaMKII tiene una <strong>cooperatividad</strong> mayor que la calcineurina: necesita un umbral de calcio más alto para activarse de forma sostenida. La Figura 3 permite explorar esta curva de forma interactiva.</p>
+
+  <div class="interactive-figure">
+    <div class="figure-title">Figura 3: Curva bifásica de inducción dependiente de Ca²⁺</div>
+    <div id="plot_ca" class="plot-area"></div>
+    <div class="controls" style="grid-template-columns: 1fr;">
+      <div class="control-panel">
+        <h4>Nivel de Ca²⁺ postsináptico (normalizado)</h4>
+        <label class="slider-row">
+          $[\mathrm{Ca}^{2+}]_i$: <span id="v_ca" class="slider-val">0.50</span>
+          <input type="range" id="s_ca" min="0" max="1" step="0.01" value="0.5">
+        </label>
+      </div>
+    </div>
+    <div id="stats_ca" class="stats"></div>
+    <div class="guide-box">
+      <strong>Qué observar en la Figura 3.</strong>
+      <ol>
+        <li>La curva es <strong>bifásica</strong>: pasa por un mínimo negativo (LTD) y luego sube a un plateau positivo (LTP).</li>
+        <li>El mínimo de LTD está en torno a $[\mathrm{Ca}^{2+}]_i \approx 0.35$ (calcio moderado).</li>
+        <li>El cruce por cero está en torno a $0.50$: por debajo predomina LTD, por encima LTP.</li>
+        <li>El plateau de LTP se alcanza para $[\mathrm{Ca}^{2+}]_i > 0.7$.</li>
+        <li>El marcador naranja indica el nivel de calcio actual y el resultado predicho sobre el EPSP.</li>
+      </ol>
+    </div>
+    <div class="caption">
+      <strong>Epígrafe:</strong> Curva bifásica de inducción de plasticidad en función del calcio postsináptico (modelo de Lisman). El mínimo negativo corresponde a LTD (calcio moderado) y el plateau positivo a LTP (calcio alto). El eje vertical es el cambio porcentual del EPSP respecto a la línea base. El slider permite explorar la curva y ver el resultado predicho para cada nivel de calcio.
+    </div>
+  </div>
+
+  <div class="intuition-box">
+    <strong>Interpretación.</strong> La curva bifásica explica por qué la LTP y la LTD comparten el mismo mensajero: no es el <em>tipo</em> de señal lo que cambia, sino su <em>intensidad</em>. Un calcio moderado activa preferentemente fosfatasas (que tienen alta afinidad pero baja capacidad); un calcio alto recluta además quinasas (que tienen menor afinidad pero alta capacidad y cooperatividad). La célula "lee" la amplitud del calcio como un código de dirección.
+  </div>
+
+  <h2 id="s7">7. Dependencia de la frecuencia: ¿LTP o LTD?</h2>
+
+  <p>Como la frecuencia de estimulación controla la magnitud y la dinámica de la entrada de calcio, existe una relación entre frecuencia y plasticidad. La Figura 4 muestra la curva frecuencia-respuesta clásica (basada en Dudek y Bear, 1992):</p>
+
+  <ul>
+    <li><strong>Frecuencias bajas (~1 Hz):</strong> LTD.</li>
+    <li><strong>Frecuencias intermedias (~5–10 Hz):</strong> poco o ningún cambio.</li>
+    <li><strong>Frecuencias altas (~50–100 Hz):</strong> LTP.</li>
+  </ul>
+
+  <div class="interactive-figure">
+    <div class="figure-title">Figura 4: Curva frecuencia-respuesta — ¿LTP o LTD según la frecuencia?</div>
+    <div id="plot_freq" class="plot-area"></div>
+    <div class="controls" style="grid-template-columns: 1fr;">
+      <div class="control-panel">
+        <h4>Frecuencia de estimulación</h4>
+        <label class="slider-row">
+          $f$: <span id="v_freq" class="slider-val">100 Hz</span>
+          <input type="range" id="s_freq" min="-0.3" max="2.3" step="0.02" value="2.0">
+        </label>
+        <p style="font-size:0.82em; color:#666; margin-top:6px;">(escala logarítmica: de 0.5 Hz a 200 Hz)</p>
+      </div>
+    </div>
+    <div id="stats_freq" class="stats"></div>
+    <div class="guide-box">
+      <strong>Qué observar en la Figura 4.</strong>
+      <ol>
+        <li>La curva muestra el cambio porcentual del EPSP en función de la frecuencia de estimulación.</li>
+        <li>Para frecuencias bajas (1 Hz) el cambio es negativo: LTD.</li>
+        <li>Para frecuencias altas (100 Hz) el cambio es positivo: LTP.</li>
+        <li>Existe una <strong>zona de transición</strong> (≈5–20 Hz) donde el cambio es pequeño o nulo.</li>
+        <li>El marcador naranja indica la frecuencia seleccionada y el resultado predicho.</li>
+        <li>El sombreado colorea las zonas de LTD (rojo), sin cambio (gris) y LTP (azul).</li>
+      </ol>
+    </div>
+    <div class="caption">
+      <strong>Epígrafe:</strong> Curva frecuencia-respuesta de la plasticidad sináptica (esquema basado en Dudek y Bear, 1992). Frecuencias bajas inducen LTD; frecuencias altas, LTP; las intermedias producen poco cambio. El eje vertical es el cambio porcentual del EPSP. El slider permite explorar la curva y ver el resultado predicho para cada frecuencia.
+    </div>
+  </div>
+
+  <h2 id="s8">8. Simulador temporal de plasticidad</h2>
+
+  <p>Las Figuras 3 y 4 muestran relaciones estáticas. La Figura 5 integra todo en una <strong>simulación temporal</strong>: muestra qué ocurre en una sinapsis cuando se aplica un protocolo de estimulación. El panel inferior muestra la evolución del peso sináptico (EPSP como % de la línea base); el panel superior, el estímulo presináptico (barras moradas) y el transitorio de Ca²⁺ (curva naranja). A la derecha se muestran <strong>dos trazas esquemáticas de EPSP</strong> —antes y después del protocolo— para visualizar el cambio de amplitud de forma directa.</p>
+
+  <div class="interactive-figure">
+    <div class="figure-title">Figura 5: Simulador temporal — HFS vs LFS</div>
+    <div class="sim-layout">
+      <div id="plot_sim" class="plot-area" role="img"></div>
+      <aside class="epsp-compare" aria-label="Comparación esquemática del EPSP antes y después del protocolo">
+        <h4>EPSP antes / después</h4>
+        <svg id="epsp_svg" viewBox="0 0 180 196" role="img" aria-label="Trazas esquemáticas de EPSP antes y después"></svg>
+        <div id="epsp_delta"></div>
+      </aside>
+    </div>
+    <div class="controls" style="grid-template-columns: 1fr;">
+      <div class="control-panel">
+        <h4>Protocolo de estimulación</h4>
+        <div class="control-row">
+        <select id="sel_protocol" aria-label="Protocolo de estimulación">
+          <option value="HFS" selected>HFS — Alta frecuencia (100 Hz × 1 s)</option>
+          <option value="LFS">LFS — Baja frecuencia (1 Hz × 15 s)</option>
+          <option value="BASE">Basal — sin estimulación</option>
+        </select>
+        <button id="btn_sim_play" class="fig1-btn primary" type="button">▶ Reproducir</button>
+        </div>
+      </div>
+    </div>
+    <div id="stats_sim" class="stats"></div>
+    <div class="guide-box">
+      <strong>Qué observar en la Figura 5.</strong>
+      <ol>
+        <li>El <strong>panel inferior</strong> muestra el peso sináptico (EPSP % del basal) a lo largo del tiempo.</li>
+        <li>El <strong>panel superior</strong> muestra los pulsos presinápticos (barras moradas) y el transitorio de Ca²⁺ (curva naranja) que generan.</li>
+        <li>Las <strong>dos trazas laterales de EPSP</strong> muestran la amplitud antes (gris) y después (color) del protocolo: se ve directamente el cambio de mV.</li>
+        <li>Con <strong>HFS</strong>, el Ca²⁺ es alto y transitorio: el peso sube hasta ~145 % (LTP) y la traza post es más alta.</li>
+        <li>Con <strong>LFS</strong>, el Ca²⁺ es moderado y sostenido: el peso baja hasta ~75 % (LTD) y la traza post es más baja.</li>
+        <li>Después del protocolo (línea punteada derecha), el cambio <em>persiste</em>: eso es la "larga duración" de la plasticidad.</li>
+      </ol>
+    </div>
+    <div class="caption">
+      <strong>Epígrafe:</strong> Simulación temporal de la inducción de plasticidad. El panel superior muestra el estímulo presináptico y la dinámica del Ca²⁺ postsináptico; el panel inferior, la evolución del peso sináptico. Las trazas de la derecha muestran el EPSP antes y después del protocolo, para visualizar el cambio de amplitud. Con HFS el calcio es alto y transitorio y se induce LTP; con LFS es moderado y sostenido y se induce LTD. El cambio persiste después del protocolo.
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <strong>La lección.</strong> LTP y LTD no son estados independientes ni "todo o nada": son dos regímenes de un mismo mecanismo continuo gobernado por el calcio. La sinapsis integra la historia de actividad (potenciación acumulada, saturación, metaplasticidad) y el peso sináptico resultante es el punto de equilibrio entre quinasas y fosfatasas en ese momento.
+  </div>
+
+  <h2 id="s9">9. Ejemplos en el cerebro: hipocampo y cerebelo</h2>
+
+  <p>La LTP y la LTD no son fenómenos exclusivos de una región: se expresan en muchos circuitos, con mecanismos y roles adaptados a la función de cada uno.</p>
+
+  <h3>9.1 Hipocampo</h3>
+  <p>En el hipocampo (región CA1), la LTP de las sinapsis Schaffer-CA1 es el modelo clásico de plasticidad asociativa. Se induce con HFS y depende de NMDA y CaMKII. Se asocia con la <strong>memoria espacial</strong>: los ratones con LTP reducida muestran déficits en el laberinto de Morris. La LTD en la misma región, inducida con LFS, se asocia con el olvido adaptativo y el refinamiento de mapas cognitivos.</p>
+
+  <h3>9.2 Cerebelo</h3>
+  <p>En el cerebelo, la LTD de las sinapsis entre <strong>fibras paralelas y células de Purkinje</strong> es un mecanismo clave del <strong>aprendizaje motor</strong>. Se induce por la coincidencia de la actividad de la fibra paralela (estímulo condicionado) con la de la fibra trepadora (estímulo incondicionado), y depende de receptores AMPA y mGluR1 (no de NMDA, que las células de Purkinje prácticamente no expresan) y de la activación de PKC; el Ca²⁺ entra sobre todo por canales dependientes de voltaje. Es el sustrato celular de la adaptación de reflejos como el vestíbulo-ocular.</p>
+
+  <div class="note-box">
+    <strong>Contraste didáctico.</strong> En el hipocampo, el foco está en la <strong>LTP</strong> como sustrato de la memoria declarativa/espacial. En el cerebelo, el foco está en la <strong>LTD</strong> como sustrato del aprendizaje motor. Ambos circuitos usan plasticidad de largo plazo, pero con receptores, mensajeros y roles ecológicos distintos.
+  </div>
+
+  <h2 id="s10">10. Ejemplos resueltos</h2>
+
+  <div class="worked-example">
+    <div class="we-header">Ejemplo desarrollado 10.1</div>
+    <div class="we-title">Leer la curva bifásica: ¿LTP o LTD?</div>
+    <p>Una espina dendrítica recibe un protocolo que eleva el Ca²⁺ postsináptico a $[\mathrm{Ca}^{2+}]_i = 0.75$ (normalizado). Usando la curva bifásica de la Figura 3, ¿qué tipo de plasticidad se induce y de qué magnitud aproximada sobre el EPSP?</p>
+    <div class="step">
+      <span class="step-label">Paso 1 — Localizar el punto en la curva</span>
+      <div class="step-body">
+        <p>$0.75$ está claramente por encima del cruce por cero ($\approx 0.50$) y dentro del plateau de LTP ($> 0.7$).</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-label">Paso 2 — Estimar el cambio en el EPSP</span>
+      <div class="step-body">
+        <p>En el plateau, la curva predice $\Delta D_{\rm EPSP} \approx +75\%$.</p>
+        <div class="result">Se induce <strong>LTP</strong> de magnitud ≈ +75 % sobre la línea base: la sinapsis se refuerza y el EPSP postsináptico es ~1.75 veces mayor.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked-example">
+    <div class="we-header">Ejemplo desarrollado 10.2</div>
+    <div class="we-title">Comparar HFS y LFS usando la curva frecuencia-respuesta</div>
+    <p>Se aplican dos protocolos: HFS a 100 Hz y LFS a 1 Hz. Estima el cambio en el EPSP para cada uno usando la curva de la Figura 4.</p>
+    <div class="step">
+      <span class="step-label">Paso 1 — HFS (100 Hz)</span>
+      <div class="step-body">
+        <p>$100$ Hz está en la zona alta de la curva. $\Delta D_{\rm EPSP} \approx +45\%$.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-label">Paso 2 — LFS (1 Hz)</span>
+      <div class="step-body">
+        <p>$1$ Hz está en el mínimo de la curva. $\Delta D_{\rm EPSP} \approx -30\%$.</p>
+        <div class="result">HFS induce LTP (~+45 %); LFS induce LTD (~−30 %). Misma sinapsis, mismo receptor NMDA, mismo mensajero Ca²⁺: solo cambia el patrón temporal de estimulación.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked-example">
+    <div class="we-header">Ejemplo desarrollado 10.3</div>
+    <div class="we-title">Integración temporal: ¿por qué la duración importa?</div>
+    <p>Explica, en términos de la forma temporal del Ca²⁺, por qué un protocolo de 1 Hz durante 15 min induce LTD mientras que 100 Hz durante 1 s induce LTP, a pesar de que el número total de pulsos es similar (~900 vs ~100).</p>
+    <div class="step">
+      <span class="step-label">Razonamiento</span>
+      <div class="step-body">
+        <p>La <strong>amplitud</strong> del transitorio de Ca²⁺ por pulso es mucho mayor en HFS porque los pulsos se suman (facilitación temporal). En LFS, en cambio, el calcio vuelve casi a su nivel basal entre pulsos: cada transitorio es pequeño, pero se repite durante minutos, de modo que la señal es de <strong>baja amplitud y larga duración</strong>.</p>
+        <p>La plasticidad no depende del número de pulsos, sino de la <strong>forma temporal</strong> del calcio: alta amplitud → CaMKII → LTP; calcio sostenido de baja amplitud → calcineurina/PP1 → LTD.</p>
+        <div class="result">La misma "cantidad" de estimulación produce efectos opuestos si cambia su distribución temporal: la célula lee la <em>forma</em> del calcio, no solo su integral total.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="s11">11. Ejercicios propuestos</h2>
+
+  <div class="exercise-box">
+    <h4>Ejercicio 1 — Identificar el mecanismo común</h4>
+    <p>¿Cuál es el receptor y el mensajero que comparten la LTP y la LTD, y por qué se dice que el receptor es un "detector de coincidencia"?</p>
+    <div class="hint"><strong>Pista:</strong> piensa en las dos condiciones necesarias para que el canal se abra.</div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">Mostrar solución</button>
+    <div class="solution-content">
+      <p>El receptor <strong>NMDA</strong> y el mensajero <strong>Ca²⁺</strong>. El receptor NMDA es un detector de coincidencia porque requiere simultáneamente (1) glutamato liberado por la terminal presináptica y (2) despolarización postsináptica que expulse el Mg²⁺ del poro. Solo cuando ambas condiciones coinciden, el canal conduce Ca²⁺.</p>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h4>Ejercicio 2 — Leer la curva bifásica</h4>
+    <p>Usando la Figura 3, indica qué tipo de plasticidad se induce para $[\mathrm{Ca}^{2+}]_i = 0.30$ y para $[\mathrm{Ca}^{2+}]_i = 0.90$.</p>
+    <div class="hint"><strong>Pista:</strong> el mínimo de LTD está en ~0.35; el plateau de LTP en >0.7.</div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">Mostrar solución</button>
+    <div class="solution-content">
+      <p>$[\mathrm{Ca}^{2+}]_i = 0.30$: cerca del mínimo de la curva → <strong>LTD</strong> (≈ −40 %).<br>
+      $[\mathrm{Ca}^{2+}]_i = 0.90$: en el plateau de LTP → <strong>LTP</strong> (≈ +80 %).</p>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h4>Ejercicio 3 — Frecuencia y plasticidad</h4>
+    <p>¿Qué tipo de plasticidad esperas con un protocolo de 10 Hz? ¿Y con 50 Hz? Justifica con la curva frecuencia-respuesta.</p>
+    <div class="hint"><strong>Pista:</strong> la zona de transición está entre 5 y 20 Hz.</div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">Mostrar solución</button>
+    <div class="solution-content">
+      <p>10 Hz cae en la zona de transición: el cambio es pequeño o nulo (entre LTD débil y LTP incipiente).<br>
+      50 Hz ya está en la zona alta de la curva: <strong>LTP</strong> moderada (≈ +20–30 %).</p>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h4>Ejercicio 4 — Quinasas vs fosfatasas</h4>
+    <p>Explica la inhibición recíproca entre CaMKII y PP1 y por qué estabiliza el estado de la sinapsis.</p>
+    <div class="hint"><strong>Pista:</strong> si ambas vías estuvieran activas al mismo tiempo, ¿qué pasaría con los receptores AMPA?</div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">Mostrar solución</button>
+    <div class="solution-content">
+      <p>La PP1 puede desfosforilar e inactivar la CaMKII, y la actividad de la CaMKII (con vías asociadas como PKA e inhibidor-1) tiende a mantener a la PP1 inhibida. Si ambas estuvieran activas simultáneamente, los receptores AMPA se fosforilarían y desfosforilarían al mismo tiempo, sin cambio neto. Este antagonismo recíproco puede hacer que el sistema sea <strong>bistable</strong> (como propone el modelo de Lisman): en cada sinapsis gana una u otra vía, y el estado resultante (LTP o LTD) es estable hasta el próximo estímulo que invierta el equilibrio.</p>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h4>Ejercicio 5 — Comparación hipocampo/cerebelo</h4>
+    <p>Menciona una diferencia clave entre la LTD del hipocampo y la LTD del cerebelo.</p>
+    <div class="hint"><strong>Pista:</strong> fíjate en el receptor y en la enzima efectora en el cerebelo.</div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">Mostrar solución</button>
+    <div class="solution-content">
+      <p>En el hipocampo, la LTD depende de receptores NMDA y de calcineurina/PP1. En el cerebelo (sinapsis fibra paralela–célula de Purkinje), la LTD depende de receptores <strong>AMPA</strong> y <strong>mGluR1</strong> (no de NMDA) y de PKC, y se induce por la coincidencia de fibra paralela con fibra trepadora. Es el sustrato del aprendizaje motor.</p>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <h4>Ejercicio 6 — Metaplasticidad</h4>
+    <p>Si una sinapsis ya está potenciada (LTP), ¿es más fácil o más difícil inducir LTD sobre ella? ¿Por qué?</p>
+    <div class="hint"><strong>Pista:</strong> piensa en el punto de partida del peso sináptico y en la reversibilidad.</div>
+    <button class="solution-toggle" onclick="toggleSolution(this)">Mostrar solución</button>
+    <div class="solution-content">
+      <p>Sobre una sinapsis recién potenciada es posible revertir el refuerzo con LFS (<strong>despotenciación</strong>), porque el peso sináptico está por encima de la línea base y los mecanismos de depresión (desfosforilación y endocitosis de AMPA) pueden actuar sobre el excedente de receptores insertados por la LTP. La <strong>metaplasticidad</strong> es un fenómeno más general: el historial de actividad desplaza los umbrales para inducir LTP o LTD (en el modelo BCM, más actividad previa eleva el umbral de LTP y facilita la LTD).</p>
+    </div>
+  </div>
+
+  <h2 id="s12">12. Conclusiones</h2>
+
+  <ol>
+    <li><strong>LTP y LTD son las dos formas principales</strong> de plasticidad sináptica de largo plazo: la primera refuerza la sinapsis, la segunda la debilita. Su efecto se mide como un cambio en la amplitud del <strong>EPSP</strong>.</li>
+    <li><strong>Comparten mecanismos fundamentales:</strong> ambas requieren receptores NMDA y entrada de Ca²⁺ postsináptico; ambas dependen de la coincidencia entre actividad pre y postsináptica.</li>
+    <li><strong>La diferencia clave</strong> está en la magnitud y la dinámica del calcio: HFS produce un calcio alto y transitorio que activa CaMKII (LTP); LFS produce un calcio moderado y sostenido que activa calcineurina/PP1 (LTD).</li>
+    <li><strong>La curva bifásica</strong> (Figura 3) y la curva frecuencia-respuesta (Figura 4) resumen esta relación: el mismo mensajero, leído en su amplitud y duración, decide la dirección del cambio.</li>
+    <li><strong>No son procesos independientes:</strong> comparten sustrato (AMPA) y sus enzimas efectoras se inhiben mutuamente. El equilibrio entre ambas determina la fuerza neta de la sinapsis y la estabilidad de la red.</li>
+    <li><strong>Ambas participan en aprendizaje y memoria:</strong> la LTP se asocia con la formación de memorias (hipocampo), la LTD con el olvido adaptativo y el refinamiento de circuitos (hipocampo, cerebelo).</li>
+    <li><strong>La plasticidad es continua y dependiente de la historia:</strong> la metaplasticidad y la saturación muestran que el umbral para LTP/LTD cambia con el estado previo de la sinapsis.</li>
+  </ol>
+
+  <p>La LTP y la LTD son mucho más que dos fenómenos opuestos: son las dos caras de un mismo mecanismo de plasticidad, un sistema bistable en el que el calcio postsináptico actúa como la variable de control y el EPSP como la variable observable. Entender su lógica compartida —y sus diferencias en magnitud, dinámica y enzimas efectoras— es entender cómo el cerebro escribe, borra y reescribe sus memorias.</p>
+
+</main>
+<script>
+// ============================================================
+// UTILIDADES GENERALES
+// ============================================================
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const $id = (id) => document.getElementById(id);
+
+function toggleSolution(btn) {
+  const content = btn.nextElementSibling;
+  if (!content) return;
+  const open = content.classList.toggle('open');
+  btn.textContent = open ? 'Ocultar solución' : 'Mostrar solución';
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open && window.MathJax && window.MathJax.Hub) window.MathJax.Hub.Queue(['Typeset', window.MathJax.Hub, content]);
+}
+window.toggleSolution = toggleSolution;
+
+function initSolutions() {
+  document.querySelectorAll('.solution-toggle').forEach((btn, i) => {
+    const c = btn.nextElementSibling;
+    if (!c) return;
+    c.id = c.id || 'sol_' + (i + 1);
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', c.id);
+  });
+}
+
+// ---- Plotly: espera con tiempo límite y mensaje si no carga ----
+const PLOT_CFG = { responsive: true, displayModeBar: false };
+function whenPlotly(cb, tries) {
+  tries = tries || 0;
+  if (window.Plotly) { cb(); return; }
+  if (tries > 100) {
+    document.querySelectorAll('.plot-area').forEach(d => {
+      d.innerHTML = '<p class="plot-fallback">No se pudo cargar la librería de gráficos (Plotly). Revisa tu conexión y recarga la página.</p>';
+    });
+    return;
+  }
+  setTimeout(() => whenPlotly(cb, tries + 1), 100);
+}
+
+const FONT = { family: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', size: 12, color: '#2c3e50' };
+function baseLayout(extra) {
+  return Object.assign({
+    font: FONT, plot_bgcolor: '#fafafa', paper_bgcolor: '#fafafa',
+    hovermode: 'closest', showlegend: false,
+    margin: { l: window.innerWidth < 600 ? 50 : 62, r: 14, t: 14, b: 54 },
+    hoverlabel: { font: FONT }
+  }, extra);
+}
+function verdict(pl) {
+  if (pl < -3) return { label: 'LTD', color: '#c0392b' };
+  if (pl > 3) return { label: 'LTP', color: '#2980b9' };
+  return { label: 'Sin cambio', color: '#7f8c8d' };
+}
+function statsHTML(items) {
+  return items.map(([l, v, c]) =>
+    `<span class="stat-item"><span class="lbl">${l}:</span> <span class="val"${c ? ` style="color:${c}"` : ''}>${v}</span></span>`
+  ).join('');
+}
+function fmtPct(v, d) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d == null ? 1 : d) + ' %'; }
+
+// ============================================================
+// FIGURA 3: CURVA BIFÁSICA DE Ca²⁺
+// ============================================================
+function plasticityFromCa(ca) {
+  const ltd = -45 * Math.exp(-Math.pow((ca - 0.35) / 0.15, 2));
+  const ltp = 80 / (1 + Math.exp(-(ca - 0.58) / 0.06));
+  return ltd + ltp + 0.2;
+}
+
+function buildFig3() {
+  const xs = [], ys = [];
+  for (let i = 0; i <= 100; i++) { xs.push(i / 100); ys.push(plasticityFromCa(i / 100)); }
+  const ca0 = parseFloat($id('s_ca').value);
+
+  const traces = [
+    { x: xs, y: ys, type: 'scatter', mode: 'lines', line: { color: '#8e44ad', width: 3 },
+      hovertemplate: '[Ca²⁺] = %{x:.2f}<br>ΔEPSP = %{y:+.1f} %<extra></extra>' },
+    { x: [ca0], y: [plasticityFromCa(ca0)], type: 'scatter', mode: 'markers',
+      marker: { color: '#e67e22', size: 15, line: { color: 'white', width: 2 } }, hoverinfo: 'skip' }
+  ];
+  const layout = baseLayout({
+    xaxis: { title: { text: '[Ca²⁺]ᵢ (normalizado)' }, range: [0, 1], zeroline: false, gridcolor: '#e8e8e8' },
+    yaxis: { title: { text: 'ΔEPSP (%)' }, range: [-55, 95], zerolinecolor: '#8a8f94', zerolinewidth: 1.5, gridcolor: '#e8e8e8' },
+    shapes: [
+      { type: 'rect', x0: 0, x1: 0.5, y0: -55, y1: 0, fillcolor: 'rgba(192,57,43,0.10)', line: { width: 0 }, layer: 'below' },
+      { type: 'rect', x0: 0.5, x1: 1, y0: 0, y1: 95, fillcolor: 'rgba(41,128,185,0.10)', line: { width: 0 }, layer: 'below' }
+    ],
+    annotations: [
+      { x: 0.16, y: -49, text: '<b>LTD</b>', showarrow: false, font: { color: '#c0392b', size: 13 } },
+      { x: 0.86, y: 88, text: '<b>LTP</b>', showarrow: false, font: { color: '#2980b9', size: 13 } },
+      { x: 0.344, y: -43.2, text: 'mínimo de LTD', showarrow: true, arrowhead: 2, arrowcolor: '#c0392b',
+        ax: 62, ay: 6, font: { size: 11, color: '#7b241c' } },
+      { x: 0.5, y: 0, text: 'cruce por cero', showarrow: true, arrowhead: 2, arrowcolor: '#7f8c8d',
+        ax: 58, ay: 30, font: { size: 11, color: '#566573' } }
+    ]
+  });
+  const div = $id('plot_ca');
+  div.setAttribute('aria-label', 'Gráfico: cambio del EPSP según el calcio postsináptico; curva bifásica con LTD a calcio moderado y LTP a calcio alto');
+  Plotly.newPlot(div, traces, layout, PLOT_CFG).then(() => {
+    div.on('plotly_click', (ev) => {
+      const p = ev.points && ev.points[0];
+      if (!p || p.curveNumber !== 0) return;
+      $id('s_ca').value = p.x.toFixed(2);
+      updateFig3Stats();
+    });
+  });
+  updateFig3Stats();
+}
+
+function updateFig3Stats() {
+  const ca = parseFloat($id('s_ca').value);
+  $id('v_ca').textContent = ca.toFixed(2);
+  const pl = plasticityFromCa(ca);
+  const v = verdict(pl);
+  $id('s_ca').setAttribute('aria-valuetext', `calcio ${ca.toFixed(2)}: ${v.label}, ${fmtPct(pl)}`);
+  $id('stats_ca').innerHTML = statsHTML([
+    ['[Ca²⁺]', ca.toFixed(2)], ['ΔEPSP', fmtPct(pl)], ['Resultado', v.label, v.color]
+  ]);
+  const div = $id('plot_ca');
+  if (div && div.data && div.data.length >= 2) Plotly.restyle(div, { x: [[ca]], y: [[pl]] }, [1]);
+}
+
+// ============================================================
+// FIGURA 4: CURVA FRECUENCIA-RESPUESTA
+// (calibrada para que 1 Hz ≈ −30 %, 50 Hz ≈ +26 %, 100 Hz ≈ +44 %)
+// ============================================================
+function plasticityFromFreq(f) {
+  const lf = Math.log10(f);
+  const ltd = -30 * Math.exp(-Math.pow(lf / 0.4, 2));
+  const ltp = 48 / (1 + Math.exp(-(lf - 1.68) / 0.13));
+  return ltd + ltp;
+}
+
+function buildFig4() {
+  const xs = [], ys = [];
+  for (let i = 0; i <= 300; i++) {
+    const f = Math.pow(10, -0.3 + i * 2.6 / 300);
+    xs.push(f); ys.push(plasticityFromFreq(f));
+  }
+  const f0 = Math.pow(10, parseFloat($id('s_freq').value));
+  const traces = [
+    { x: xs, y: ys, type: 'scatter', mode: 'lines', line: { color: '#8e44ad', width: 3 },
+      hovertemplate: '%{x:.1f} Hz<br>ΔEPSP = %{y:+.1f} %<extra></extra>' },
+    { x: [f0], y: [plasticityFromFreq(f0)], type: 'scatter', mode: 'markers',
+      marker: { color: '#e67e22', size: 15, line: { color: 'white', width: 2 } }, hoverinfo: 'skip' }
+  ];
+  const zone = (x0, x1, c) => ({ type: 'rect', x0, x1, y0: -40, y1: 60, fillcolor: c, line: { width: 0 }, layer: 'below' });
+  const layout = baseLayout({
+    xaxis: { title: { text: 'Frecuencia de estimulación (Hz)' }, type: 'log', range: [-0.3, 2.3],
+      tickvals: [0.5, 1, 2, 5, 10, 20, 50, 100, 200], ticktext: ['0.5', '1', '2', '5', '10', '20', '50', '100', '200'],
+      gridcolor: '#e8e8e8' },
+    yaxis: { title: { text: 'ΔEPSP (%)' }, range: [-40, 60], zerolinecolor: '#8a8f94', zerolinewidth: 1.5, gridcolor: '#e8e8e8' },
+    shapes: [
+      zone(0.5, 5, 'rgba(192,57,43,0.08)'),
+      zone(5, 20, 'rgba(127,140,141,0.08)'),
+      zone(20, 200, 'rgba(41,128,185,0.08)')
+    ],
+    // En ejes logarítmicos las anotaciones usan log10 del valor
+    annotations: [
+      { x: Math.log10(1.6), y: 54, text: '<b>LTD</b>', showarrow: false, font: { color: '#c0392b', size: 13 } },
+      { x: Math.log10(10), y: 54, text: '<b>sin cambio</b>', showarrow: false, font: { color: '#7f8c8d', size: 12 } },
+      { x: Math.log10(63), y: 54, text: '<b>LTP</b>', showarrow: false, font: { color: '#2980b9', size: 13 } }
+    ]
+  });
+  const div = $id('plot_freq');
+  div.setAttribute('aria-label', 'Gráfico: cambio del EPSP según la frecuencia de estimulación; LTD a baja frecuencia, sin cambio a frecuencias intermedias y LTP a alta frecuencia');
+  Plotly.newPlot(div, traces, layout, PLOT_CFG).then(() => {
+    div.on('plotly_click', (ev) => {
+      const p = ev.points && ev.points[0];
+      if (!p || p.curveNumber !== 0) return;
+      const lf = Math.round(Math.log10(p.x) / 0.02) * 0.02;
+      $id('s_freq').value = Math.min(2.3, Math.max(-0.3, lf)).toFixed(2);
+      updateFig4Stats();
+    });
+  });
+  updateFig4Stats();
+}
+
+function updateFig4Stats() {
+  const lf = parseFloat($id('s_freq').value);
+  const f = Math.pow(10, lf);
+  const ftxt = f < 10 ? f.toFixed(1) + ' Hz' : Math.round(f) + ' Hz';
+  $id('v_freq').textContent = ftxt;
+  const pl = plasticityFromFreq(f);
+  const v = verdict(pl);
+  $id('s_freq').setAttribute('aria-valuetext', `${ftxt}: ${v.label}, ${fmtPct(pl)}`);
+  $id('stats_freq').innerHTML = statsHTML([
+    ['Frecuencia', ftxt], ['ΔEPSP', fmtPct(pl)], ['Resultado', v.label, v.color]
+  ]);
+  const div = $id('plot_freq');
+  if (div && div.data && div.data.length >= 2) Plotly.restyle(div, { x: [[f]], y: [[pl]] }, [1]);
+}
+
+// ============================================================
+// FIGURA 5: SIMULADOR TEMPORAL (con reproducción)
+// ============================================================
+function simulatePlasticity(protocol) {
+  const dt = 0.05, tBefore = 5, tAfter = 30;
+  let pulseTimes = [], caAmp = 0, caDecay = 1, targetPlasticity = 0, tau = 1;
+
+  if (protocol === 'HFS') {
+    for (let i = 0; i < 100; i++) pulseTimes.push(tBefore + i * 0.01);
+    caAmp = 0.85; caDecay = 0.2; targetPlasticity = 45; tau = 5;
+  } else if (protocol === 'LFS') {
+    for (let i = 0; i < 15; i++) pulseTimes.push(tBefore + i * 1.0);
+    caAmp = 0.30; caDecay = 1.5; targetPlasticity = -25; tau = 8;
+  }
+
+  const tArr = [], stimArr = [], caArr = [], epspArr = [];
+  const tTotal = tBefore + tAfter;
+  const inductionEnd = pulseTimes.length > 0 ? pulseTimes[pulseTimes.length - 1] + 0.5 : tBefore;
+
+  for (let time = 0; time <= tTotal + 1e-9; time += dt) {
+    tArr.push(time);
+    stimArr.push(pulseTimes.some(pt => Math.abs(pt - time) < dt / 2) ? 1 : 0);
+    let ca = 0;
+    for (const pt of pulseTimes) if (pt <= time) ca += caAmp * Math.exp(-(time - pt) / caDecay);
+    caArr.push(ca);
+    let epsp = 100;
+    if (time > tBefore) epsp = 100 + targetPlasticity * (1 - Math.exp(-(time - tBefore) / tau));
+    epspArr.push(epsp);
+  }
+  return { tArr, stimArr, caArr, epspArr, tBefore, tTotal, inductionEnd, target: targetPlasticity };
+}
+
+const SIM = { data: null, playing: false, raf: 0, protocol: 'HFS' };
+const SIM_META = {
+  HFS: { label: 'LTP', color: '#2980b9' },
+  LFS: { label: 'LTD', color: '#c0392b' },
+  BASE: { label: 'Basal', color: '#7f8c8d' }
+};
+
+function buildFig5() {
+  stopSim(false);
+  const protocol = $id('sel_protocol').value;
+  SIM.protocol = protocol;
+  const data = simulatePlasticity(protocol);
+  const caMax = Math.max(...data.caArr, 0.001);
+  data.caNorm = data.caArr.map(c => c / caMax);
+  SIM.data = data;
+
+  const traces = [
+    { x: data.tArr, y: data.epspArr, type: 'scatter', mode: 'lines', line: { color: '#2980b9', width: 3 },
+      name: 'Peso sináptico', yaxis: 'y', hovertemplate: 't = %{x:.1f} s<br>peso = %{y:.1f} %<extra></extra>' },
+    { x: data.tArr, y: data.stimArr, type: 'bar', marker: { color: 'rgba(142,68,173,0.7)' },
+      name: 'Estímulo', yaxis: 'y2', hoverinfo: 'skip' },
+    { x: data.tArr, y: data.caNorm, type: 'scatter', mode: 'lines', line: { color: '#e67e22', width: 1.8 },
+      fill: 'tozeroy', fillcolor: 'rgba(230,126,34,0.15)', name: 'Ca²⁺ (norm.)', yaxis: 'y2',
+      hovertemplate: 't = %{x:.1f} s<br>Ca²⁺ = %{y:.2f}<extra></extra>' }
+  ];
+  const vline = (x) => ({ type: 'line', x0: x, x1: x, y0: 0, y1: 1, yref: 'paper', line: { color: '#999', width: 1.5, dash: 'dash' } });
+  const layout = baseLayout({
+    showlegend: true,
+    legend: { orientation: 'h', x: 0, y: 1.12, xanchor: 'left', font: { size: window.innerWidth < 600 ? 10 : 12 } },
+    margin: { l: window.innerWidth < 600 ? 50 : 62, r: 14, t: 34, b: 54 },
+    xaxis: { title: { text: 'Tiempo (s)' }, range: [0, data.tTotal], gridcolor: '#e8e8e8' },
+    yaxis: { title: { text: window.innerWidth < 600 ? 'Peso (% basal)' : 'Peso sináptico (% basal)' }, domain: [0, 0.55], range: [60, 160], gridcolor: '#e8e8e8' },
+    yaxis2: { title: { text: window.innerWidth < 600 ? 'Estím. · Ca²⁺' : 'Estímulo · Ca²⁺' }, domain: [0.64, 1], range: [0, 1.6], showgrid: false },
+    shapes: [
+      vline(data.tBefore), vline(data.inductionEnd),
+      // velo que oculta el futuro durante la reproducción (índice 2)
+      { type: 'rect', x0: data.tTotal, x1: data.tTotal + 1, y0: 0, y1: 1, yref: 'paper',
+        fillcolor: 'rgba(250,250,250,0.9)', line: { width: 0 }, layer: 'above' }
+    ],
+    bargap: 0
+  });
+  const div = $id('plot_sim');
+  div.setAttribute('aria-label', 'Simulación temporal: estímulo presináptico, calcio postsináptico y evolución del peso sináptico');
+  Plotly.newPlot(div, traces, layout, PLOT_CFG).then(() => setSimCursor(1));
+}
+
+function setSimCursor(frac) {
+  const d = SIM.data;
+  if (!d) return;
+  const last = d.tArr.length - 1;
+  const idx = Math.min(last, Math.max(0, Math.round(frac * last)));
+  const div = $id('plot_sim');
+  if (div && div.layout && div.layout.shapes && div.layout.shapes.length >= 3) {
+    Plotly.relayout(div, { 'shapes[2].x0': d.tArr[idx] });
+  }
+  drawEpspCompare(100, d.epspArr[idx]);
+  updateFig5Stats(idx);
+}
+
+function drawEpspCompare(before, after) {
+  const svg = $id('epsp_svg');
+  if (!svg) return;
+  const A0 = 38;
+  const A1 = A0 * after / before;
+  const diff = after - before;
+  const col = Math.abs(diff) < 0.5 ? '#7f8c8d' : diff > 0 ? '#2980b9' : '#c0392b';
+  const bump = (base, A) =>
+    `M 12 ${base} L 36 ${base} C 52 ${base}, 56 ${base - A}, 76 ${base - A} C 100 ${base - A}, 108 ${base}, 150 ${base} L 168 ${base}`;
+  svg.innerHTML =
+    `<text x="12" y="16" font-size="11" fill="#7f8c8d" font-weight="600">antes (100 %)</text>` +
+    `<path d="${bump(78, A0)}" stroke="#95a5a6" stroke-width="2.4" fill="none" stroke-linecap="round"/>` +
+    `<text x="12" y="116" font-size="11" fill="${col}" font-weight="700">después (${Math.round(after)} %)</text>` +
+    `<line x1="12" x2="168" y1="${180 - A0}" y2="${180 - A0}" stroke="#b0b7bd" stroke-width="1" stroke-dasharray="3 3"/>` +
+    `<path d="${bump(180, A1)}" stroke="${col}" stroke-width="2.8" fill="none" stroke-linecap="round"/>` +
+    `<text x="168" y="${180 - A0 - 4}" font-size="8" fill="#95a5a6" text-anchor="end">nivel previo</text>`;
+  const dl = $id('epsp_delta');
+  if (dl) {
+    dl.style.color = col;
+    dl.textContent = Math.abs(diff) < 0.5 ? 'ΔEPSP 0 %' : 'ΔEPSP ' + fmtPct(diff, 0);
+  }
+}
+
+function updateFig5Stats(idx) {
+  const d = SIM.data;
+  if (!d) return;
+  const meta = SIM_META[SIM.protocol];
+  const i = idx == null ? d.tArr.length - 1 : idx;
+  $id('stats_sim').innerHTML = statsHTML([
+    ['Protocolo', SIM.protocol],
+    ['t', d.tArr[i].toFixed(1) + ' s'],
+    ['Ca²⁺ (norm.)', d.caNorm[i].toFixed(2)],
+    ['Peso', d.epspArr[i].toFixed(0) + ' %'],
+    ['Resultado final', meta.label, meta.color]
+  ]);
+}
+
+function playSim() {
+  if (SIM.playing) { stopSim(true); return; }
+  if (!SIM.data) return;
+  SIM.playing = true;
+  $id('btn_sim_play').textContent = '■ Detener';
+  const dur = REDUCED ? 1500 : 8000;
+  const start = performance.now();
+  const frame = (now) => {
+    if (!SIM.playing) return;
+    const f = Math.min(1, (now - start) / dur);
+    setSimCursor(f);
+    if (f < 1) SIM.raf = requestAnimationFrame(frame);
+    else { SIM.playing = false; $id('btn_sim_play').textContent = '▶ Reproducir'; }
+  };
+  setSimCursor(0);
+  SIM.raf = requestAnimationFrame(frame);
+}
+
+function stopSim(showFull) {
+  cancelAnimationFrame(SIM.raf);
+  const was = SIM.playing;
+  SIM.playing = false;
+  const b = $id('btn_sim_play');
+  if (b) b.textContent = '▶ Reproducir';
+  if (was && showFull && SIM.data) setSimCursor(1);
+}
+
+// ============================================================
+// NAVEGACIÓN: progreso de lectura, índice lateral, volver arriba
+// ============================================================
+function initChrome() {
+  const bar = $id('read-progress');
+  const toTop = $id('to-top');
+  const heads = Array.from(document.querySelectorAll('main h2[id]'));
+
+  const nav = document.createElement('nav');
+  nav.className = 'side-toc';
+  nav.setAttribute('aria-label', 'Secciones de la página');
+  nav.innerHTML = '<div class="st-title">Secciones</div>';
+  const ol = document.createElement('ol');
+  const links = new Map();
+  heads.forEach(h => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    a.title = h.textContent;
+    li.appendChild(a);
+    ol.appendChild(li);
+    links.set(h.id, a);
+  });
+  nav.appendChild(ol);
+  document.body.appendChild(nav);
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const de = document.documentElement;
+    const max = de.scrollHeight - de.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (de.scrollTop / max) * 100 : 0) + '%';
+    if (toTop) toTop.classList.toggle('show', de.scrollTop > 700);
+    let current = null;
+    const line = window.innerHeight * 0.28;
+    for (const h of heads) {
+      if (h.getBoundingClientRect().top <= line) current = h.id; else break;
+    }
+    links.forEach((a, id) => a.classList.toggle('active', id === current));
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }));
+  update();
+}
+
+// ============================================================
+// INICIALIZACIÓN
+// ============================================================
+function attachHandlers() {
+  $id('s_ca').addEventListener('input', updateFig3Stats);
+  $id('s_freq').addEventListener('input', updateFig4Stats);
+  $id('sel_protocol').addEventListener('change', buildFig5);
+  $id('btn_sim_play').addEventListener('click', playSim);
+}
+
+function initAll() {
+  initSolutions();
+  initChrome();
+  attachHandlers();
+  whenPlotly(() => { buildFig3(); buildFig4(); buildFig5(); });
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
+else initAll();
+
+// ============================================================
+// FIGURA 1 ANIMADA (v2)
+// - Coreografía completa: potencial de acción → Ca²⁺ presináptico →
+//   fusión vesicular → difusión y unión de glutamato → apertura de AMPA
+//   → despolarización (medidor de Vm) → expulsión de Mg²⁺ → entrada de Ca²⁺
+// - Flujos continuos de iones (bucles "ambientales") mientras el estado los requiere
+// - Botones bloqueados durante cada transición (sin estados a medias)
+// - Control de velocidad, puntos de paso clicables, pausa que completa el paso
+// ============================================================
+(function () {
+  const svg = document.getElementById('fig1_svg');
+  if (!svg) return;
+
+  if (typeof gsap === 'undefined') {
+    console.warn('GSAP no cargó; la Figura 1 queda estática.');
+    svg.style.visibility = 'visible';
+    return;
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const $$ = (sel) => Array.from(svg.querySelectorAll(sel));
+
+  const el = {
+    vesicle: $('f1_vesicle'),
+    ap: $('f1_ap'),
+    apLabel: $('f1_aplabel'),
+    vgcc: $$('.vgcc'),
+    preCa: $$('.pca'),
+    ripple: $('f1_ripple'),
+    glu: $$('#f1_glu_particles .glu'),
+    halos: $$('.halo'),
+    pores: $$('.ampa-pore'),
+    nmdaPore: $('f1_nmda_pore'),
+    na: $$('#f1_na_particles .na'),
+    ca: $$('#f1_ca_particles .ca'),
+    mg: $('f1_mg'),
+    vmText: $('f1_vm_text'),
+    vmBar: $('f1_vm_bar'),
+    epsp: $('f1_epsp'),
+    epspPath: $('f1_epsp_path'),
+    cloud: $('f1_cacloud'),
+    caLabel: $('f1_ca_label'),
+    branch: $('f1_branch'),
+    branchBoxes: $$('#f1_branch > .br'),
+  };
+
+  // ---- Geometría (coordenadas absolutas del SVG, salvo Mg²⁺: locales al grupo NMDA) ----
+  const VESICLE_HOME = { x: 450, y: 90 };
+  const VESICLE_DOCK_Y = 160;
+  const CLOUD_ORIGIN = '448 365';
+
+  const GLU_TARGETS = [
+    { x: 218, y: 211 }, { x: 250, y: 211 },   // AMPA izquierda
+    { x: 434, y: 201 }, { x: 462, y: 201 },   // NMDA
+    { x: 648, y: 211 }, { x: 680, y: 211 },   // AMPA derecha
+  ];
+  const NA_CHANNELS = [
+    { x: 234, yStart: 216, yEnd: 335 },
+    { x: 664, yStart: 216, yEnd: 335 },
+  ];
+  const CA_CHANNEL = { x: 448, yStart: 206, yEnd: 362 };
+  const MG_REST = { x: 28, y: 35 };
+  const MG_OUT = { x: 54, y: -16 };
+
+  const VM_REST = -70, VM_AMPA = -58, VM_UNBLOCK = -40;
+
+  const STEPS = [
+    'Paso 0 de 5 · estado basal',
+    'Paso 1 de 5 · llega el potencial de acción',
+    'Paso 2 de 5 · liberación de glutamato',
+    'Paso 3 de 5 · despolarización postsináptica',
+    'Paso 4 de 5 · el Mg²⁺ abandona el poro NMDA',
+    'Paso 5 de 5 · entrada de Ca²⁺ y decisión LTP/LTD'
+  ];
+  const CAPTIONS = [
+    'Estado basal: el receptor NMDA está bloqueado por Mg²⁺ y el potencial de membrana está en reposo (≈ −70 mV). Sin actividad, no hay flujo iónico.',
+    'Llega el potencial de acción: la onda despolariza el terminal, se abren los canales de Ca²⁺ dependientes de voltaje y el Ca²⁺ presináptico acerca la vesícula a la zona activa.',
+    'La vesícula se fusiona con la membrana (exocitosis) y libera glutamato, que difunde por la hendidura y se une a los receptores AMPA y NMDA.',
+    'El glutamato abre los AMPA: entra Na⁺ y la membrana se despolariza. Esa corriente es el EPSP, y el medidor de Vm empieza a subir.',
+    'Detector de coincidencia: con glutamato unido y la membrana despolarizada (≈ −40 mV), el Mg²⁺ es expulsado del poro NMDA, que queda desbloqueado.',
+    'Entra Ca²⁺ por el NMDA. Su amplitud y duración deciden: Ca²⁺ alto y transitorio → CaMKII → LTP; moderado y sostenido → PP1 → LTD.'
+  ];
+
+  // ---- Potencial de membrana (valor animable + render) ----
+  const vm = { v: VM_REST };
+  function renderVm() {
+    el.vmText.textContent = '−' + Math.abs(Math.round(vm.v)) + ' mV';
+    el.vmBar.setAttribute('width', Math.max(0, ((vm.v - VM_REST) / 40) * 116).toFixed(1));
+  }
+
+  // ============================================================
+  // Animaciones ambientales (bucles que persisten mientras el estado las requiere)
+  // ============================================================
+  const amb = {};
+  function killAmb(k) { if (amb[k]) { amb[k].forEach(t => t.kill()); delete amb[k]; } }
+  function killAllAmb() { Object.keys(amb).forEach(killAmb); }
+
+  const AMB = {
+    vesicle() {
+      return [gsap.to(el.vesicle, { y: VESICLE_HOME.y + 4, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: -1 })];
+    },
+    mg() {
+      return [gsap.to(el.mg, { x: MG_REST.x + 1.5, y: MG_REST.y - 1.2, duration: 0.09, ease: 'sine.inOut', yoyo: true, repeat: -1 })];
+    },
+    glu() {
+      return el.glu.map((p, i) => gsap.to(p, {
+        attr: { cy: GLU_TARGETS[i].y + 2.5 }, duration: 0.8 + i * 0.07,
+        ease: 'sine.inOut', yoyo: true, repeat: -1
+      }));
+    },
+    na() {
+      return el.na.map((p, i) => {
+        const ch = NA_CHANNELS[i % 2];
+        const jit = ((i * 37) % 11) - 5;
+        const tl = gsap.timeline({ repeat: -1, delay: (i >> 1) * 0.38 + (i % 2) * 0.17 });
+        tl.set(p, { attr: { cx: ch.x + jit * 0.3, cy: ch.yStart }, opacity: 0 }, 0)
+          .to(p, { opacity: 1, duration: 0.15 }, 0)
+          .to(p, { attr: { cx: ch.x + jit * 3, cy: ch.yEnd }, duration: 1.2, ease: 'power1.in' }, 0)
+          .to(p, { opacity: 0, duration: 0.3 }, 0.9);
+        return tl;
+      });
+    },
+    ca() {
+      return el.ca.map((p, i) => {
+        const jit = ((i * 53) % 13) - 6;
+        const tl = gsap.timeline({ repeat: -1, delay: i * 0.2 });
+        tl.set(p, { attr: { cx: CA_CHANNEL.x + jit * 0.4, cy: CA_CHANNEL.yStart }, opacity: 0 }, 0)
+          .to(p, { opacity: 1, duration: 0.2 }, 0)
+          .to(p, { attr: { cx: CA_CHANNEL.x + jit * 5, cy: CA_CHANNEL.yEnd }, duration: 1.5, ease: 'power1.in' }, 0)
+          .to(p, { opacity: 0, duration: 0.4 }, 1.1);
+        return tl;
+      });
+    },
+    cloud() {
+      return [gsap.to(el.cloud, { scale: 1.08, svgOrigin: CLOUD_ORIGIN, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: -1 })];
+    }
+  };
+  const REQ = (n) => ({ vesicle: n === 0, mg: n < 4, glu: n >= 2, na: n >= 3, ca: n >= 5, cloud: n >= 5 });
+  function syncAmb(n) {
+    const r = REQ(n);
+    Object.keys(AMB).forEach(k => {
+      if (r[k]) { if (!amb[k]) amb[k] = AMB[k](); } else killAmb(k);
+    });
+  }
+  function ensureAmb(k) { if (!amb[k]) amb[k] = AMB[k](); }
+
+  // ============================================================
+  // Estado
+  // ============================================================
+  let currentStep = 0, busy = false, playing = false;
+  let activeTimeline = null, playCall = null, lastShown = -1;
+
+  // ============================================================
+  // applyStateInstant(n): coloca todo en el estado n sin animar
+  // ============================================================
+  function applyStateInstant(n) {
+    if (activeTimeline) { activeTimeline.kill(); activeTimeline = null; }
+    if (playCall) { playCall.kill(); playCall = null; }
+    killAllAmb();
+    busy = false;
+    currentStep = n;
+
+    gsap.set(el.vesicle, { x: VESICLE_HOME.x, y: n >= 1 ? VESICLE_DOCK_Y : VESICLE_HOME.y, scaleX: 1, scaleY: 1, opacity: n >= 2 ? 0 : 1 });
+    gsap.set(el.ap, { attr: { x: 40 }, opacity: 0 });
+    gsap.set(el.apLabel, { opacity: n === 1 ? 1 : 0 });
+    gsap.set(el.vgcc, { fill: '#fdba74' });
+    gsap.set(el.preCa, { opacity: 0 });
+    gsap.set(el.ripple, { attr: { r: 4 }, opacity: 0 });
+
+    el.glu.forEach((p, i) => {
+      gsap.set(p, n >= 2
+        ? { attr: { cx: GLU_TARGETS[i].x, cy: GLU_TARGETS[i].y, r: 4 }, opacity: 0.9 }
+        : { attr: { cx: 450, cy: 188, r: 4 }, opacity: 0 });
+    });
+    gsap.set(el.halos, { opacity: n >= 2 ? 0.7 : 0 });
+    gsap.set(el.pores, { opacity: n >= 3 ? 1 : 0 });
+    gsap.set(el.nmdaPore, { opacity: n >= 4 ? 1 : 0 });
+    gsap.set(el.na, { opacity: 0 });
+    gsap.set(el.ca, { opacity: 0 });
+
+    vm.v = n >= 4 ? VM_UNBLOCK : n >= 3 ? VM_AMPA : VM_REST;
+    renderVm();
+    gsap.set(el.vmBar, { fill: n >= 4 ? '#f59e0b' : '#059669' });
+
+    gsap.set(el.epsp, { opacity: n >= 3 ? 1 : 0 });
+    gsap.set(el.epspPath, { strokeDasharray: n >= 3 ? '500 500' : '0 500' });
+
+    gsap.set(el.mg, n >= 4
+      ? { x: MG_OUT.x, y: MG_OUT.y, opacity: 0 }
+      : { x: MG_REST.x, y: MG_REST.y, opacity: 1 });
+
+    gsap.set(el.cloud, n >= 5
+      ? { opacity: 1, scale: 1, svgOrigin: CLOUD_ORIGIN }
+      : { opacity: 0, scale: 0.3, svgOrigin: CLOUD_ORIGIN });
+    gsap.set(el.caLabel, { opacity: n >= 5 ? 1 : 0 });
+
+    gsap.set(el.branch, { opacity: n >= 5 ? 1 : 0 });
+    gsap.set(el.branchBoxes, { opacity: n >= 5 ? 1 : 0, y: n >= 5 ? 0 : 16 });
+
+    syncAmb(n);
+  }
+
+  // ============================================================
+  // animateStep(from, onComplete): anima solo la transición from → from+1
+  // ============================================================
+  function animateStep(from, onComplete) {
+    const tl = gsap.timeline({ onComplete });
+
+    if (from === 0) {
+      // 0 → 1: potencial de acción, apertura de VGCC, Ca²⁺ presináptico, vesícula al dock
+      killAmb('vesicle');
+      tl.to(el.apLabel, { opacity: 1, duration: 0.3 }, 0);
+      tl.set(el.ap, { attr: { x: 40 }, opacity: 1 }, 0);
+      tl.to(el.ap, { attr: { x: 780 }, duration: 1.6, ease: 'none' }, 0);
+      tl.to(el.ap, { opacity: 0, duration: 0.3 }, 1.35);
+
+      el.vgcc.forEach((v, i) => {
+        tl.to(v, { fill: '#f97316', duration: 0.15 }, 0.7 + i * 0.1);
+        tl.to(v, { fill: '#fdba74', duration: 0.4 }, 1.55 + i * 0.1);
+      });
+      el.preCa.forEach((p, i) => {
+        const side = i < 3 ? 0 : 1;
+        const k = i % 3;
+        const vx = side ? 506 : 394;
+        const t0 = 0.75 + k * 0.12 + side * 0.1;
+        tl.set(p, { attr: { cx: vx + (k - 1) * 3, cy: 182 }, opacity: 0 }, t0 - 0.01);
+        tl.to(p, { opacity: 1, duration: 0.1 }, t0);
+        tl.to(p, { attr: { cx: vx + (k - 1) * 11, cy: 150 }, duration: 0.55, ease: 'power1.out' }, t0);
+        tl.to(p, { opacity: 0, duration: 0.2 }, t0 + 0.4);
+      });
+      tl.to(el.vesicle, { y: VESICLE_DOCK_Y, duration: 0.95, ease: 'power2.inOut' }, 0.95);
+    }
+    else if (from === 1) {
+      // 1 → 2: fusión + liberación, difusión y unión de glutamato
+      tl.to(el.apLabel, { opacity: 0, duration: 0.3 }, 0);
+      tl.to(el.vesicle, { scaleX: 1.5, scaleY: 0.45, y: VESICLE_DOCK_Y + 16, duration: 0.35, ease: 'power2.in' }, 0);
+      tl.to(el.vesicle, { opacity: 0, duration: 0.2 }, 0.25);
+      tl.set(el.ripple, { attr: { r: 4 }, opacity: 0.9 }, 0.3);
+      tl.to(el.ripple, { attr: { r: 44 }, opacity: 0, duration: 0.8, ease: 'power2.out' }, 0.3);
+
+      GLU_TARGETS.forEach((t, i) => {
+        const p = el.glu[i];
+        const bx = 450 + (i - 2.5) * 22;
+        const by = 196 + (i % 2 ? 7 : -1);
+        tl.set(p, { attr: { cx: 450, cy: 188, r: 4 }, opacity: 0 }, 0.29 + i * 0.03);
+        tl.to(p, { attr: { cx: bx, cy: by }, opacity: 0.95, duration: 0.3, ease: 'power2.out' }, 0.3 + i * 0.03);
+        tl.to(p, { attr: { cx: t.x, cy: t.y }, duration: 0.75, ease: 'power1.inOut' }, 0.7 + i * 0.05);
+        tl.to(p, { attr: { r: 6.5 }, duration: 0.12, yoyo: true, repeat: 1 }, 1.45 + i * 0.05);
+      });
+      tl.to(el.halos, { opacity: 0.7, duration: 0.6, stagger: 0.15 }, 1.4);
+    }
+    else if (from === 2) {
+      // 2 → 3: AMPA se abren, fluye Na⁺, la membrana se despolariza (EPSP)
+      tl.to(el.pores, { opacity: 1, duration: 0.5 }, 0);
+      tl.call(() => ensureAmb('na'), null, 0.25);
+      tl.to(vm, { v: VM_AMPA, duration: 1.4, ease: 'power2.out', onUpdate: renderVm }, 0.3);
+      tl.to(el.epsp, { opacity: 1, duration: 0.2 }, 0.4);
+      tl.to(el.epspPath, { strokeDasharray: '500 500', duration: 1.5, ease: 'power1.out' }, 0.5);
+    }
+    else if (from === 3) {
+      // 3 → 4: mayor despolarización; el Mg²⁺ tiembla y sale disparado del poro
+      killAmb('mg');
+      tl.set(el.mg, { x: MG_REST.x, y: MG_REST.y, opacity: 1 }, 0);
+      tl.to(vm, { v: VM_UNBLOCK, duration: 1.4, ease: 'power1.inOut', onUpdate: renderVm }, 0);
+      tl.to(el.vmBar, { fill: '#f59e0b', duration: 1.4 }, 0);
+      tl.to(el.mg, { x: '+=2.5', duration: 0.07, repeat: 9, yoyo: true, ease: 'none' }, 0.5);
+      tl.to(el.mg, { x: MG_OUT.x, y: MG_OUT.y, duration: 0.8, ease: 'power3.out' }, 1.2);
+      tl.to(el.mg, { opacity: 0, duration: 0.35 }, 1.7);
+      tl.to(el.nmdaPore, { opacity: 1, duration: 0.5 }, 1.5);
+    }
+    else if (from === 4) {
+      // 4 → 5: entra Ca²⁺, crece la nube intracelular y aparece la bifurcación
+      tl.call(() => ensureAmb('ca'), null, 0.1);
+      tl.to(el.cloud, { opacity: 1, scale: 1, svgOrigin: CLOUD_ORIGIN, duration: 1.4, ease: 'power2.out' }, 0.5);
+      tl.to(el.caLabel, { opacity: 1, duration: 0.6 }, 1.0);
+      tl.set(el.branch, { opacity: 1 }, 1.7);
+      tl.to(el.branchBoxes, { opacity: 1, y: 0, duration: 0.6, stagger: 0.2, ease: 'power2.out' }, 1.7);
+    }
+
+    return tl;
+  }
+
+  // ============================================================
+  // UI
+  // ============================================================
+  const dotsWrap = $('f1_dots');
+  const dots = [];
+  for (let i = 0; i <= 5; i++) {
+    const d = document.createElement('div');
+    d.className = 'fig1-dot';
+    d.style.cursor = 'pointer';
+    d.title = STEPS[i];
+    d.addEventListener('click', () => {
+      if (busy || playing) return;
+      applyStateInstant(i);
+      updateUI();
+    });
+    dotsWrap.appendChild(d);
+    dots.push(d);
+  }
+
+  function updateUI() {
+    const shown = busy ? currentStep + 1 : currentStep;
+    $('f1_step_label').textContent = STEPS[shown];
+    const cap = $('f1_caption');
+    if (shown !== lastShown) {
+      cap.textContent = CAPTIONS[shown];
+      gsap.fromTo(cap, { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: 0.4, overwrite: true });
+      lastShown = shown;
+    }
+    $('f1_prev').disabled = currentStep === 0 || busy;
+    $('f1_next').disabled = currentStep === 5 || busy;
+    $('f1_progress_fill').style.width = (shown / 5) * 100 + '%';
+    $('f1_play').textContent = playing ? '⏸ Detener' : '▶ Reproducir secuencia';
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === shown);
+      d.classList.toggle('done', i < shown);
+    });
+  }
+
+  function runTransition(from, then) {
+    busy = true;
+    updateUI();
+    activeTimeline = animateStep(from, () => {
+      activeTimeline = null;
+      busy = false;
+      currentStep = from + 1;
+      syncAmb(currentStep);
+      updateUI();
+      if (then) then();
+    });
+  }
+
+  // ============================================================
+  // Botones
+  // ============================================================
+  $('f1_next').addEventListener('click', () => {
+    if (busy || playing || currentStep >= 5) return;
+    runTransition(currentStep);
+  });
+
+  $('f1_prev').addEventListener('click', () => {
+    if (busy || playing || currentStep <= 0) return;
+    applyStateInstant(currentStep - 1);
+    updateUI();
+  });
+
+  $('f1_reset').addEventListener('click', () => {
+    playing = false;
+    applyStateInstant(0);
+    updateUI();
+  });
+
+  function playStep() {
+    if (!playing) return;
+    if (currentStep >= 5) { playing = false; updateUI(); return; }
+    runTransition(currentStep, () => {
+      if (!playing) return;
+      if (currentStep >= 5) { playing = false; updateUI(); return; }
+      playCall = gsap.delayedCall(0.9, playStep);
+    });
+  }
+
+  $('f1_play').addEventListener('click', () => {
+    if (playing) {
+      // Detener: termina el paso en curso y se queda ahí
+      playing = false;
+      if (playCall) { playCall.kill(); playCall = null; }
+      if (activeTimeline) activeTimeline.progress(1, false);
+      updateUI();
+      return;
+    }
+    playing = true;
+    applyStateInstant(0);
+    updateUI();
+    playStep();
+  });
+
+  $('f1_speed').addEventListener('change', (e) => {
+    gsap.globalTimeline.timeScale(parseFloat(e.target.value));
+  });
+
+  // ---- Init ----
+  applyStateInstant(0);
+  updateUI();
+  gsap.set(svg, { visibility: 'visible' });
+})();
+</script>
+</body>
+</html>
