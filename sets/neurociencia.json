@@ -894,8 +894,8 @@
     },
     {
       "id": 50,
-      "elo": 1039.2556460817618,
       "tema": "Neurofisiología",
+      "elo": 1039.2556460817618,
       "q": "La plasticidad sináptica de largo plazo (LTP) se asocia con:",
       "opts": [
         "Disminución de la eficacia sináptica",
@@ -903,11 +903,15 @@
         "Bloqueo de receptores AMPA",
         "Muerte neuronal"
       ],
-      "a": 1,
       "sol": "La LTP es un aumento duradero de la fuerza sináptica, dependiente de receptores NMDA y Ca2+.",
+      "a": 1,
       "teoria": {
         "titulo": "Potenciación de largo plazo (LTP)",
         "texto": "Para entender la LTP, partamos de su inducción en el hipocampo. La LTP es un aumento duradero de la eficacia sináptica que se produce tras estimulación de alta frecuencia.\n\nMecanismo clásico (dependiente de NMDA):\n\n1. La estimulación fuerte despolariza la membrana postsináptica.\n2. Se libera el bloqueo de Mg2+ de los receptores NMDA.\n3. Entra Ca2+ a la neurona postsináptica.\n4. El Ca2+ activa quinasas (CaMKII, PKC) que aumentan la inserción de receptores AMPA y la eficacia sináptica.\n\nLa LTP se considera un sustrato celular del aprendizaje y la memoria, y se estudia en rebanadas de hipocampo.\n\n<em>Ejemplo adicional:</em> la LTP puede durar horas o días in vitro, y se han descrito mecanismos de mantenimiento que requieren síntesis de proteínas."
+      },
+      "link": {
+        "url": "interactivos/ltp-ltd.html",
+        "texto": "🔗 Abrir recurso"
       }
     },
     {
@@ -4368,8 +4372,8 @@
     },
     {
       "id": 243,
-      "elo": 1350,
       "tema": "Plasticidad y desarrollo",
+      "elo": 1350,
       "q": "La LTP en el hipocampo requiere la activación de:",
       "opts": [
         "Receptores GABA-A y entrada de cloruro postsináptico",
@@ -4377,11 +4381,15 @@
         "Receptores metabotrópicos de dopamina D1 y D2",
         "Receptores NMDA y entrada de calcio postsináptico"
       ],
-      "a": 3,
       "sol": "La LTP clásica requiere receptores NMDA y entrada de Ca2+ postsináptico, que activa quinasas como CaMKII.",
+      "a": 3,
       "teoria": {
         "titulo": "LTP dependiente de NMDA",
         "texto": "La potenciación de largo plazo (LTP) es el aumento duradero de la eficacia sináptica que se produce tras una estimulación de alta frecuencia. En el hipocampo, su forma más estudiada depende de los receptores NMDA de glutamato.\n\nEl proceso comienza cuando el glutamato liberado por el terminal presináptico se une a los receptores AMPA, despolarizando la membrana postsináptica. A voltajes de reposo, los receptores NMDA están bloqueados por Mg2+, pero cuando la despolarización es suficiente, el Mg2+ se libera y el canal se abre. Entonces entra Ca2+ a la neurona postsináptica.\n\nEl Ca2+ es la señal clave: activa quinasas como CaMKII y PKC, que a su vez aumentan la inserción de receptores AMPA en la membrana postsináptica y modifican la eficacia sináptica. También puede activar vías que regulan la transcripción génica y la síntesis de proteínas, lo que contribuye al mantenimiento de la LTP a largo plazo.\n\n<em>Ejemplo adicional:</em> el bloqueo de los receptores NMDA con APV impide la inducción de LTP, lo que demuestra su papel esencial. La LTP se considera un sustrato celular del aprendizaje y la memoria."
+      },
+      "link": {
+        "url": "interactivos/ltp-ltd.html",
+        "texto": "🔗 Abrir recurso"
       }
     },
     {
@@ -5286,8 +5294,8 @@
     },
     {
       "id": 294,
-      "elo": 1601.9630956484111,
       "tema": "Plasticidad y desarrollo",
+      "elo": 1601.9630956484111,
       "q": "La LTP y la LTD comparten:",
       "opts": [
         "El requerimiento de receptores NMDA y entrada de Ca2+",
@@ -5295,11 +5303,15 @@
         "La independencia de la actividad sináptica previa",
         "La mediación exclusiva por receptores AMPA"
       ],
-      "a": 0,
       "sol": "Ambas requieren receptores NMDA y Ca2+, pero difieren en la magnitud y cinética de la entrada de Ca2+.",
+      "a": 0,
       "teoria": {
         "titulo": "LTP y LTD: similitudes y diferencias",
         "texto": "La potenciación de largo plazo (LTP) y la depresión de largo plazo (LTD) son las dos formas principales de plasticidad sináptica de largo plazo. Aunque tienen efectos opuestos —una fortalece la sinapsis, la otra la debilita—, comparten mecanismos fundamentales.\n\nAmbas requieren la activación de receptores NMDA y la entrada de calcio a la neurona postsináptica. La diferencia clave está en la magnitud y la dinámica de esa entrada. La LTP se induce con estimulación de alta frecuencia, que produce una entrada masiva de calcio y activa quinasas como CaMKII. La LTD se induce con estimulación de baja frecuencia, que produce una entrada moderada y sostenida de calcio y activa fosfatasas como calcineurina y PP1.\n\nAmbas también comparten la dependencia de la actividad sináptica previa: no son procesos pasivos, sino que dependen de la coincidencia entre actividad pre y postsináptica. Y ambas participan en el aprendizaje y la memoria, aunque en direcciones distintas: la LTP se asocia con la formación de memorias, la LTD con el olvido adaptativo y el refinamiento de circuitos.\n\nEs importante no simplificar esta relación. La LTP y la LTD no son procesos independientes, sino que interactúan y se regulan mutuamente. El equilibrio entre ambas determina la fuerza neta de la sinapsis y la estabilidad de la red.\n\n<em>Ejemplo adicional:</em> en el cerebelo, la LTD de las sinapsis paralelas-fibras trepadoras es un mecanismo clave del aprendizaje motor, mientras que en el hipocampo, la LTP es fundamental para la memoria espacial."
+      },
+      "link": {
+        "url": "interactivos/ltp-ltd.html",
+        "texto": "🔗 Abrir recurso"
       }
     },
     {
