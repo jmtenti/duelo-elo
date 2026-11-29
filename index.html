@@ -268,6 +268,21 @@ main{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
 }
 .teoria-title{font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
 .teoria-body strong{color:#e9eff7;font-weight:700}
+
+.feedback.show.has-lesson{max-height:none;background:#111d2c;border-color:#38506a}
+.feedback.has-lesson .title{color:#f4c88b;font-size:14px}
+.lesson{margin:16px 0 4px;padding:clamp(14px,3vw,22px);border:1px solid #375872;border-radius:16px;background:#132536;color:#e9eff7;overflow-wrap:anywhere}
+.lesson h3{margin:0 0 8px;font-size:clamp(18px,2.3vw,23px);line-height:1.25;color:#f4f8fc}
+.lesson p{margin:0;line-height:1.55}
+.lesson .lesson-example{margin:14px 0;padding:10px 14px;border-left:3px solid #6adcc4;background:#112e33;border-radius:0 8px 8px 0}
+.lesson-example strong{color:#aff6e8}
+.lesson-label{display:block;margin:0 0 4px;font-size:12px;font-weight:700;color:#a5e5dc}
+.lesson .recall{margin-top:12px;border-top:1px solid #385066;padding-top:12px}
+.lesson .recall .lesson-label{color:#f4cb90}
+.lesson details{margin-top:6px}
+.lesson summary{width:fit-content;cursor:pointer;color:#a8d6ff;padding:6px 2px;font-weight:650}
+.lesson summary:focus-visible{outline:2px solid #8ad5ff;outline-offset:3px}
+.lesson details[open] p{padding:7px 12px;border-radius:6px;background:#1e394d}
 .feedback .elo-line{
   margin-top:14px;font-size:12.5px;color:var(--muted);
   display:flex;flex-wrap:wrap;gap:14px;align-items:center;
@@ -1538,6 +1553,17 @@ function mdLite(src){
    SECCIÓN 19 · RONDA
    ═══════════════════════════════════════════════════════════════ */
 
+function quickLesson(t){
+  return '<section class="lesson" aria-labelledby="lesson-heading">' +
+    '<h3 id="lesson-heading" tabindex="-1">' + mdLite(t.titulo) + '</h3>' +
+    '<p>' + mdLite(t.texto) + '</p>' +
+    '<div class="lesson-example"><span class="lesson-label">En la práctica</span><p>' +
+      mdLite(t.ejemplo) + '</p></div>' +
+    '<div class="recall"><span class="lesson-label">Ahora probá vos</span><p>' +
+      mdLite(t.reto) + '</p><details><summary>Ver respuesta</summary><p>' +
+      mdLite(t.respuesta) + '</p></details></div></section>';
+}
+
 function normalizeAnswer(value){
   return value.trim().toLowerCase().replace(/[‘’]/g, "'")
     .replace(/[.,!?]+$/g, '').trim().replace(/\s+/g, ' ');
@@ -1804,14 +1830,18 @@ function responder(acierto, q, indice, indiceCorrecto){
   const signoP = (current.elo - pEloAntes) >= 0 ? '+' : '';
   fb.className = 'feedback show ' + (acierto ? 'win' : 'lose');
 
+  const lesson = !acierto && current.teoria?.reto && current.teoria?.respuesta;
+  if(lesson) fb.classList.add('has-lesson');
   const color = colorDe(temaActual);
   let html =
     '<div class="title">' +
-      (acierto ? '✅ ¡Victoria! Le ganaste al problema.' : '❌ Derrota. El problema te ganó.') +
+      (acierto ? '✅ ¡Victoria! Le ganaste al problema.' : (lesson ? 'Revisemos la respuesta' : '❌ Derrota. El problema te ganó.')) +
     '</div>' +
     '<div class="sol">' + mdLite(current.sol) + '</div>';
 
-  if(!acierto && current.teoria){
+  if(lesson){
+    html += quickLesson(current.teoria);
+  } else if(!acierto && current.teoria){
     const t = (typeof current.teoria === 'string')
       ? { titulo: 'Teoría', texto: current.teoria } : current.teoria;
     html +=
@@ -1854,7 +1884,7 @@ function responder(acierto, q, indice, indiceCorrecto){
   drawRadar(temaActual);
   renderLegend(temaActual);
   document.getElementById('nextBtn').hidden = false;
-  document.getElementById('nextBtn').focus();
+  document.getElementById(lesson ? 'lesson-heading' : 'nextBtn').focus();
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -2132,7 +2162,7 @@ function showToast(msg, isError = false){
 
 document.addEventListener('keydown', (e) => {
   /* Si no hay app (login screen), no procesar teclas de juego */
-  if(!state || !current || e.target.closest?.('input, select, textarea')) return;
+  if(!state || !current || e.target.closest?.('input, select, textarea, .lesson summary, #problemText button')) return;
   if(!answered && ['1','2','3','4','5','6','7','8'].includes(e.key)){
     const i = parseInt(e.key) - 1;
     const botones = [...document.querySelectorAll('.opt')];
