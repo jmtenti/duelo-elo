@@ -13,7 +13,8 @@
     "Vocabulario en contexto",
     "Lectura",
     "Escritura y precisión",
-    "Palabras y expresiones"
+    "Palabras y expresiones",
+    "Fonética"
   ],
   "problemas": [
     {
@@ -27,7 +28,11 @@
         "You're welcome."
       ],
       "a": 0,
-      "sol": "Se usa al conocer a alguien. «You're welcome» responde a un agradecimiento."
+      "sol": "Se usa al conocer a alguien. «You're welcome» responde a un agradecimiento.",
+      "teoria": {
+        "titulo": "Primer encuentro",
+        "texto": "Al saludar, pensá qué relación tenés con la persona. «Nice to meet you» acompaña una presentación. Si ya conocés a alguien y volvés a verlo, podés decir «Nice to see you again».\n\n**Para practicar:** Completá el diálogo en voz alta: «Hi, I'm Kim». — «Nice to meet you, Kim»."
+      }
     },
     {
       "id": 2,
@@ -40,7 +45,11 @@
       ],
       "a": 0,
       "sol": "My name is Ana. — El posesivo my acompaña a name. El verbo is une el sujeto con el nombre.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Presentarse",
+        "texto": "En «My name is Ana», my indica de quién es el nombre, name es el sujeto e is lo une con Ana. Podés cambiar a la persona que habla sin cambiar ese orden.\n\n**Para practicar:** «Her name is Luz» presenta a otra persona. Para presentarte también sirve «I'm Ana»."
+      }
     },
     {
       "id": 3,
@@ -53,7 +62,11 @@
       ],
       "a": 0,
       "sol": "morning — Good morning se usa al saludar por la mañana.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Saludos según el momento",
+        "texto": "Morning es la parte del día anterior al mediodía. Good morning sirve tanto al conocer a alguien como al entrar a una clase. Good evening saluda por la tarde-noche y good night suele despedir.\n\n**Para practicar:** Imaginá que entrás al aula a las nueve: «Good morning!» Al irte a dormir: «Good night!»."
+      }
     },
     {
       "id": 4,
@@ -66,7 +79,11 @@
         "Yes, I do."
       ],
       "a": 0,
-      "sol": "To go indica que te llevás el pedido. Here you go se dice al entregar algo."
+      "sol": "To go indica que te llevás el pedido. Here you go se dice al entregar algo.",
+      "teoria": {
+        "titulo": "Pedir para llevar",
+        "texto": "En un mostrador suelen omitirse palabras que el contexto ya aporta. «For here or to go?» pregunta dónde vas a consumir el pedido. Podés contestar repitiendo solo la alternativa elegida.\n\n**Para practicar:** «A coffee to go, please» pide un café para llevar. «For here, please» indica que te quedás."
+      }
     },
     {
       "id": 5,
@@ -82,7 +99,11 @@
       "tipo": "ordenar",
       "acepta": [
         "Could we please have the bill"
-      ]
+      ],
+      "teoria": {
+        "titulo": "Una petición cortés",
+        "texto": "Could abre una pregunta cortés. Después van la persona que hará la acción y el verbo sin to. En «Could we have…?» pedís recibir algo. En «Could you bring…?» pedís que alguien lo traiga.\n\n**Para practicar:** Probá con agua: «Could we have some water, please?»."
+      }
     },
     {
       "id": 6,
@@ -95,7 +116,11 @@
       ],
       "a": 0,
       "sol": "repeat — Después de could you va el verbo en su forma base.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Pedir que repitan",
+        "texto": "Could ya cumple la función de auxiliar. El verbo siguiente nombra la acción en su forma base, aun cuando se pida algo con mucha cortesía. Repeated serviría para narrar algo que ya ocurrió.\n\n**Para practicar:** Cambiá la acción y conservá el molde: «Could you speak more slowly?»."
+      }
     },
     {
       "id": 7,
@@ -108,7 +133,11 @@
         "Actually, please keep it closed."
       ],
       "a": 0,
-      "sol": "Do you mind pregunta si te molesta. Not at all expresa que puede abrirla."
+      "sol": "Do you mind pregunta si te molesta. Not at all expresa que puede abrirla.",
+      "teoria": {
+        "titulo": "Dar permiso con mind",
+        "texto": "En «Do you mind if…?», mind significa que algo te molesta. Para responder, pensá si te molesta lo que la otra persona quiere hacer. Una frase adicional aclara tu intención.\n\n**Para practicar:** «Not at all. Go ahead» da permiso. «Actually, I'd prefer to keep it closed» pide dejar la ventana cerrada."
+      }
     },
     {
       "id": 8,
@@ -121,7 +150,11 @@
       ],
       "a": 0,
       "sol": "Could you tell me where the station is? — Dentro de la pregunta indirecta se conserva el orden the station is.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Preguntas dentro de preguntas",
+        "texto": "En una pregunta directa se invierte el orden: «Where is the bank?». Si ya abriste con «Could you tell me…?», la parte que empieza con where sigue el orden de una afirmación: the bank is.\n\n**Para practicar:** Transformá «Where is the exit?» en «Could you tell me where the exit is?»."
+      }
     },
     {
       "id": 9,
@@ -134,7 +167,11 @@
       ],
       "a": 0,
       "sol": "works — Friday es singular. That works for me expresa que un plan te viene bien.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Acordar un horario",
+        "texto": "Work for someone también significa que algo le resulta conveniente. El sujeto es la propuesta de horario. Con un solo día se agrega -s al verbo y con dos días en plural se usa work.\n\n**Para practicar:** «Monday works for me» y «Both days work for me» expresan disponibilidad."
+      }
     },
     {
       "id": 10,
@@ -147,7 +184,11 @@
         "Help yourself."
       ],
       "a": 0,
-      "sol": "Take a rain check propone aceptar la invitación en otra ocasión."
+      "sol": "Take a rain check propone aceptar la invitación en otra ocasión.",
+      "teoria": {
+        "titulo": "Posponer una invitación",
+        "texto": "Take a rain check es una expresión fija que permite decir que hoy no podés y dejar abierta otra oportunidad. La palabra check en esta frase no se interpreta como una cuenta que hay que pagar.\n\n**Para practicar:** «I can't tonight. Can I take a rain check?» Una manera explícita de retomar el plan es proponer otro día."
+      }
     },
     {
       "id": 11,
@@ -160,7 +201,11 @@
       ],
       "a": 0,
       "sol": "Sorry to interrupt but could I add something? — Sorry to interrupt introduce con cortesía una intervención.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Interrumpir con cortesía",
+        "texto": "«Sorry to» seguido de un verbo reconoce la molestia que puede causar una acción. Podés añadir una pregunta con could para pedir el turno de palabra. I va antes de add porque could ya abrió la pregunta.\n\n**Para practicar:** «Sorry to interrupt, but could I ask a question?» combina la disculpa con una petición concreta."
+      }
     },
     {
       "id": 12,
@@ -173,7 +218,11 @@
         "Votar inmediatamente."
       ],
       "a": 0,
-      "sol": "Play it by ear significa adaptar la decisión a cómo se desarrollen las cosas."
+      "sol": "Play it by ear significa adaptar la decisión a cómo se desarrollen las cosas.",
+      "teoria": {
+        "titulo": "Decidir sobre la marcha",
+        "texto": "Play it by ear describe un plan flexible. La idea figurada viene de tocar música de oído: se adapta lo que se hace a lo que se escucha o sucede.\n\n**Para practicar:** «If it rains, we'll play it by ear» deja la decisión para cuando se sepa qué tiempo hace."
+      }
     },
     {
       "id": 13,
@@ -186,7 +235,11 @@
       ],
       "a": 0,
       "sol": "am — I se combina con am en presente.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "El presente de be",
+        "texto": "Be tiene tres formas frecuentes en presente: I am, he/she/it is, we/you/they are. Elegí primero el sujeto y después la forma verbal. From introduce el lugar de origen.\n\n**Para practicar:** «I am from Lima» cambia a «We are from Lima» al hablar por dos personas."
+      }
     },
     {
       "id": 14,
@@ -199,7 +252,11 @@
       ],
       "a": 0,
       "sol": "Do you live here? — Para preguntar en presente simple con you se usa do seguido del sujeto y el verbo base.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Preguntas con do",
+        "texto": "Partí de la afirmación «You live here». Para preguntar en presente simple sobre el verbo live, colocá do delante del sujeto y mantené live en su forma base.\n\n**Para practicar:** «They study here» se transforma en «Do they study here?»."
+      }
     },
     {
       "id": 15,
@@ -212,7 +269,11 @@
       ],
       "a": 0,
       "sol": "walks — En presente simple, la tercera persona singular agrega -s.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Concordancia en presente",
+        "texto": "My sister se puede sustituir por she. Con he, she o it el verbo de una afirmación en presente simple suele terminar en -s. Una expresión como every day indica un hábito.\n\n**Para practicar:** Compará «My sisters walk» con «My sister walks». Al cambiar el número del sujeto cambia el verbo."
+      }
     },
     {
       "id": 16,
@@ -225,7 +286,11 @@
         "They cooked dinner yesterday."
       ],
       "a": 0,
-      "sol": "Are cooking combina be con la forma en -ing para mostrar una acción en desarrollo."
+      "sol": "Are cooking combina be con la forma en -ing para mostrar una acción en desarrollo.",
+      "teoria": {
+        "titulo": "Lo habitual y lo que está ocurriendo",
+        "texto": "Para mostrar una acción en desarrollo, combiná am, is o are con el verbo en -ing. El presente simple describe bien un hábito, incluso si la actividad es la misma.\n\n**Para practicar:** «He cooks on Fridays» describe su rutina. «Look, he's cooking!» invita a observarlo ahora."
+      }
     },
     {
       "id": 17,
@@ -238,7 +303,11 @@
       ],
       "a": 0,
       "sol": "went — Went es el pasado simple de go. Gone es el participio.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "El pasado irregular",
+        "texto": "Yesterday sitúa la acción en un período terminado. Algunos verbos forman el pasado cambiando de raíz. Aprendé go, went y gone dentro de frases para distinguir cuándo usar cada forma.\n\n**Para practicar:** «I went home at six» narra una acción. «I have gone there before» combina have con el participio."
+      }
     },
     {
       "id": 18,
@@ -251,7 +320,11 @@
       ],
       "a": 0,
       "sol": "I did not buy that book. — Did ya lleva la marca de pasado. Buy queda en forma base.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Negar en pasado",
+        "texto": "En una negación del pasado simple, did lleva la marca de pasado y not aporta la negación. El verbo principal vuelve a su forma base, incluso cuando su pasado es irregular.\n\n**Para practicar:** De «She saw him» obtenés «She did not see him». La contracción de did not es didn't."
+      }
     },
     {
       "id": 19,
@@ -264,7 +337,11 @@
       ],
       "a": 0,
       "sol": "since — Since introduce el punto de inicio. For introduce una duración.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Punto de inicio o duración",
+        "texto": "Dibujá una línea desde el inicio de una situación hasta hoy. Si señalás el primer punto, usá since. Si medís la longitud del intervalo, usá for.\n\n**Para practicar:** «Since Monday» responde «¿desde cuándo?». «For three days» responde «¿durante cuánto tiempo?»."
+      }
     },
     {
       "id": 20,
@@ -277,7 +354,11 @@
         "The train will leave after I arrive."
       ],
       "a": 0,
-      "sol": "Had left ubica la partida antes de otro momento pasado."
+      "sol": "Had left ubica la partida antes de otro momento pasado.",
+      "teoria": {
+        "titulo": "Dos momentos en el pasado",
+        "texto": "Elegí un momento pasado como referencia, por ejemplo tu llegada. Had seguido del participio permite mirar hacia atrás desde ahí y explicar qué ya había sucedido.\n\n**Para practicar:** En «When we arrived, the film had started», primero empezó la película y después llegamos."
+      }
     },
     {
       "id": 21,
@@ -290,7 +371,11 @@
       ],
       "a": 0,
       "sol": "The bridge was built in May. — La pasiva combina be con el participio. El participio de build es built.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "La voz pasiva",
+        "texto": "Si el foco es el objeto que recibe la acción, empezá por ese objeto. Elegí la forma de be según su número y el tiempo del relato, y agregá el participio del verbo principal.\n\n**Para practicar:** «They built two bridges» pasa a «Two bridges were built». En singular se usa was."
+      }
     },
     {
       "id": 22,
@@ -303,7 +388,11 @@
       ],
       "a": 0,
       "sol": "had left — La condición irreal en el pasado se expresa con if más pasado perfecto.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Imaginar otro pasado",
+        "texto": "Para pensar una alternativa a un hecho pasado, usá if + had + participio para la condición. La consecuencia imaginada suele llevar would have + participio.\n\n**Para practicar:** «If I had set an alarm, I would have arrived on time» imagina dos hechos distintos de lo que ocurrió."
+      }
     },
     {
       "id": 23,
@@ -316,7 +405,11 @@
       ],
       "a": 0,
       "sol": "hadn't — Wish con pasado perfecto negativo expresa arrepentimiento por algo que sí ocurrió.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Lamentar algo que ya pasó",
+        "texto": "Después de wish, el pasado perfecto permite expresar cómo querrías que hubiera sido el pasado. Si el hecho real fue afirmativo, formular el deseo en negativo invierte ese hecho.\n\n**Para practicar:** «I sent the email. I wish I hadn't sent it» combina el hecho real y el arrepentimiento."
+      }
     },
     {
       "id": 24,
@@ -329,7 +422,11 @@
       ],
       "a": 0,
       "sol": "Rarely have we seen such patience. — Al anteponer rarely en este registro se invierten el auxiliar y el sujeto.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Inversión con rarely",
+        "texto": "En registros formales se puede destacar un adverbio de frecuencia negativa o baja poniéndolo al comienzo. Entonces el auxiliar se coloca antes del sujeto. El participio conserva su lugar.\n\n**Para practicar:** «We have rarely seen snow» se reorganiza como «Rarely have we seen snow»."
+      }
     },
     {
       "id": 25,
@@ -342,7 +439,11 @@
       ],
       "a": 0,
       "sol": "Tuesday — La secuencia comienza Monday, Tuesday, Wednesday.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Los días de la semana",
+        "texto": "Monday, Tuesday y Wednesday forman una secuencia. Tuesday y Thursday pueden confundirse por la escritura: ubicá Wednesday entre ambas y asociá cada día con una actividad.\n\n**Para practicar:** Si la clase es «the day after Monday», anotala el martes. En inglés los días se escriben con mayúscula inicial."
+      }
     },
     {
       "id": 26,
@@ -355,7 +456,11 @@
         "Que está por abrir."
       ],
       "a": 0,
-      "sol": "Closed indica que el local está cerrado. Close también puede significar cerca, según el contexto."
+      "sol": "Closed indica que el local está cerrado. Close también puede significar cerca, según el contexto.",
+      "teoria": {
+        "titulo": "Closed en un cartel",
+        "texto": "En un cartel, open y closed describen estados opuestos de un local. La d final importa: close también puede expresar cercanía en una frase como «close to home».\n\n**Para practicar:** «The shop is close to the station, but it's closed today»: el negocio está cerca, pero hoy está cerrado."
+      }
     },
     {
       "id": 27,
@@ -368,7 +473,11 @@
       ],
       "a": 0,
       "sol": "borrow — Borrow describe la acción de quien recibe algo prestado.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Borrow y lend",
+        "texto": "Seguí el recorrido del objeto. El sujeto de borrow recibe algo temporalmente. El sujeto de lend lo entrega por un tiempo. La misma operación se describe desde dos puntos de vista.\n\n**Para practicar:** «Can I borrow your bike?» y «Can you lend me your bike?» hacen el mismo pedido."
+      }
     },
     {
       "id": 28,
@@ -381,7 +490,11 @@
       ],
       "a": 0,
       "sol": "I am hungry. — En inglés se usa be seguido del adjetivo hungry.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Estados con be",
+        "texto": "En español decimos «tener hambre», pero hungry es un adjetivo, como tired o thirsty. En inglés se une ese estado a la persona con la forma de be que corresponda.\n\n**Para practicar:** «I'm thirsty» expresa que tengo sed. Con dos personas dirías «We're thirsty»."
+      }
     },
     {
       "id": 29,
@@ -394,7 +507,11 @@
       ],
       "a": 0,
       "sol": "cheaper — Cheap forma su comparativo con -er. Than introduce el segundo término.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Comparar dos cosas",
+        "texto": "Muchos adjetivos cortos reciben -er cuando comparan dos elementos. Than introduce el segundo elemento. La terminación -est suele señalar un extremo dentro de un grupo.\n\n**Para practicar:** «This route is shorter than that one» compara dos rutas. «The shortest route» identifica la más corta."
+      }
     },
     {
       "id": 30,
@@ -407,7 +524,11 @@
         "Una taza."
       ],
       "a": 0,
-      "sol": "A pinch es una cantidad pequeña que se puede tomar entre los dedos."
+      "sol": "A pinch es una cantidad pequeña que se puede tomar entre los dedos.",
+      "teoria": {
+        "titulo": "Cantidades en recetas",
+        "texto": "A pinch es lo que podés tomar entre los dedos. A teaspoon es una cucharadita y a tablespoon, una cucharada. La estructura «cantidad + of + ingrediente» permite cambiar cualquiera de las dos partes.\n\n**Para practicar:** En «a pinch of pepper» cambia el condimento y se mantiene la cantidad."
+      }
     },
     {
       "id": 31,
@@ -420,7 +541,11 @@
       ],
       "a": 0,
       "sol": "make — La combinación habitual es make a decision.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Combinaciones con make y do",
+        "texto": "Ciertos sustantivos se aprenden mejor junto a su verbo habitual. Decision forma la combinación make a decision. Para una tarea se dice, por ejemplo, do homework.\n\n**Para practicar:** Practicá el bloque entero en otro tiempo: «We made a decision yesterday»."
+      }
     },
     {
       "id": 32,
@@ -433,7 +558,11 @@
       ],
       "a": 0,
       "sol": "We have run out of milk. — Run out of significa quedarse sin algo. Después de have se usa el participio run.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Quedarse sin algo",
+        "texto": "Run out of introduce el recurso que se agotó. Si interesa la consecuencia presente, usá have o has con el participio run. La secuencia verbal es run, ran, run.\n\n**Para practicar:** «We've run out of paper» explica por qué ahora no se puede imprimir."
+      }
     },
     {
       "id": 33,
@@ -446,7 +575,11 @@
         "Es un límite obligatorio."
       ],
       "a": 0,
-      "sol": "Rough describe aquí una estimación preliminar que puede cambiar."
+      "sol": "Rough describe aquí una estimación preliminar que puede cambiar.",
+      "teoria": {
+        "titulo": "Estimaciones aproximadas",
+        "texto": "Rough puede describir una superficie áspera o una cifra calculada sin precisión fina. El sustantivo estimate activa el segundo sentido. Podés comprobarlo sustituyendo rough por approximate.\n\n**Para practicar:** «A rough estimate of two hours» deja margen para que el tiempo real sea algo mayor o menor."
+      }
     },
     {
       "id": 34,
@@ -459,7 +592,11 @@
       ],
       "a": 0,
       "sol": "down — Cut down on significa reducir el consumo. Cut out sugar indicaría eliminarlo.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Reducir el consumo",
+        "texto": "Aprendé cut down on como un bloque que recibe aquello que se reduce. Si en cambio alguien dice cut out, la idea suele ser eliminarlo por completo.\n\n**Para practicar:** «I cut down on coffee» permite seguir tomando café. «I cut out coffee» indica que lo dejé."
+      }
     },
     {
       "id": 35,
@@ -472,7 +609,11 @@
         "Se duplicó."
       ],
       "a": 0,
-      "sol": "To waive a fee significa renunciar a cobrar ese cargo."
+      "sol": "To waive a fee significa renunciar a cobrar ese cargo.",
+      "teoria": {
+        "titulo": "Eximir de un cargo",
+        "texto": "El sujeto de waive puede ser la institución con autoridad para renunciar al cobro. En la pasiva se empieza por el importe y se puede omitir quién tomó la decisión.\n\n**Para practicar:** «The hotel waived the fee» explica lo mismo que «The fee was waived»."
+      }
     },
     {
       "id": 36,
@@ -485,7 +626,11 @@
       ],
       "a": 0,
       "sol": "effect — El verbo effect significa producir o llevar a cabo. Affect significa influir en algo.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Affect y effect como verbos",
+        "texto": "Affect suele significar influir en algo que ya existe. Effect, usado como verbo, significa lograr o producir un resultado y aparece en expresiones formales como effect change.\n\n**Para practicar:** «The weather affects sales» habla de una influencia. «The reform effected a change» dice que se produjo un cambio."
+      }
     },
     {
       "id": 37,
@@ -498,7 +643,11 @@
         "Solo los fines de semana."
       ],
       "a": 0,
-      "sol": "Tuesday está dentro del intervalo de Monday a Friday."
+      "sol": "Tuesday está dentro del intervalo de Monday a Friday.",
+      "teoria": {
+        "titulo": "Leer un intervalo",
+        "texto": "En horarios, «Monday to Friday» abarca los dos extremos y los días intermedios. Dibujá o nombrá los días en orden para decidir si una fecha entra en el horario.\n\n**Para practicar:** «Wednesday to Saturday» incluye el viernes. El domingo queda fuera de ese intervalo."
+      }
     },
     {
       "id": 38,
@@ -511,7 +660,11 @@
       ],
       "a": 0,
       "sol": "six — Gate six es la puerta seis.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Reconocer un número de puerta",
+        "texto": "En estaciones y aeropuertos, el número después de gate identifica la puerta. Es un número cardinal: gate six. Para expresar la posición en una fila usarías un ordinal: the sixth gate.\n\n**Para practicar:** En «Flight nine leaves from gate two», nine identifica el vuelo y two la puerta."
+      }
     },
     {
       "id": 39,
@@ -524,7 +677,11 @@
         "En la puerta de salida."
       ],
       "a": 0,
-      "sol": "At reception indica el lugar y before you go indica cuándo."
+      "sol": "At reception indica el lugar y before you go indica cuándo.",
+      "teoria": {
+        "titulo": "Leer instrucciones en orden",
+        "texto": "Una instrucción suele comenzar con el verbo en forma base. Buscá después el objeto, el lugar y la referencia temporal. Before relaciona dos acciones y marca cuál se realiza primero.\n\n**Para practicar:** En «Wash your hands before lunch», primero te lavás las manos y después almorzás."
+      }
     },
     {
       "id": 40,
@@ -537,7 +694,11 @@
       ],
       "a": 0,
       "sol": "walks — Walks home quiere decir que vuelve caminando. El colectivo corresponde al viaje de ida.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Reconstruir un trayecto",
+        "texto": "Separá el destino y el medio de transporte de cada tramo. En walks home, home indica el destino y walks aporta el modo. But introduce un contraste con el viaje anterior.\n\n**Para practicar:** En «He cycles to school but takes the bus home», vuelve en colectivo aunque sale en bicicleta."
+      }
     },
     {
       "id": 41,
@@ -550,7 +711,11 @@
         "£10"
       ],
       "a": 0,
-      "sol": "El más barato queda gratis, así que solo pagás el de seis libras."
+      "sol": "El más barato queda gratis, así que solo pagás el de seis libras.",
+      "teoria": {
+        "titulo": "Interpretar una promoción",
+        "texto": "En una oferta con dos productos, primero identificá cuál recibe el descuento. Cheaper compara los dos precios. Free indica que el precio de ese producto se reduce a cero.\n\n**Para practicar:** Con artículos de £3 y £9, «the cheaper one free» descuenta £3 y deja £9 para pagar."
+      }
     },
     {
       "id": 42,
@@ -563,7 +728,11 @@
       ],
       "a": 0,
       "sol": "put off — Put off es un verbo compuesto que significa posponer.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Reconocer put off",
+        "texto": "Put off es un verbo de dos palabras. Juntas pueden significar posponer una actividad. En una pasiva aparece después de be y until suele introducir la nueva fecha.\n\n**Para practicar:** «They put off the trip until June» puede reformularse como «The trip was postponed until June»."
+      }
     },
     {
       "id": 43,
@@ -576,7 +745,11 @@
         "Que el barco se llene."
       ],
       "a": 0,
-      "sol": "Unless introduce una excepción. Picks up indica aquí que el viento se intensifica."
+      "sol": "Unless introduce una excepción. Picks up indica aquí que el viento se intensifica.",
+      "teoria": {
+        "titulo": "Interpretar unless",
+        "texto": "Para entender «X unless Y», leé X como el desenlace previsto e Y como la excepción. Una paráfrasis habitual de unless es if … not, ajustando el resto de la oración.\n\n**Para practicar:** «We'll walk unless it rains» permite prever una caminata si no llueve."
+      }
     },
     {
       "id": 44,
@@ -589,7 +762,11 @@
       ],
       "a": 0,
       "sol": "Although — Although equivale aquí a «aunque» y contrapone tamaño y luminosidad.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Conceder un punto con although",
+        "texto": "Although introduce un hecho que podría hacer esperar una conclusión distinta. La otra parte de la frase dice qué ocurrió o qué cualidad también estaba presente.\n\n**Para practicar:** «Although the test was long, it was easy» concede la duración, pero la afirmación principal se refiere a la facilidad."
+      }
     },
     {
       "id": 45,
@@ -602,7 +779,11 @@
         "Podés cancelar después del evento."
       ],
       "a": 0,
-      "sol": "Provided that establece una condición. Un día equivale a 24 horas y se exigen 48."
+      "sol": "Provided that establece una condición. Un día equivale a 24 horas y se exigen 48.",
+      "teoria": {
+        "titulo": "Reconocer una condición mínima",
+        "texto": "Provided that introduce un requisito. In advance mide cuánto tiempo antes del evento hay que actuar. Compará el margen real con el mínimo exigido.\n\n**Para practicar:** Si la función es el viernes a las 20 y se exigen 48 horas, el miércoles a las 20 se cumple justo el plazo."
+      }
     },
     {
       "id": 46,
@@ -615,7 +796,11 @@
         "Quiere implementarlo de inmediato."
       ],
       "a": 0,
-      "sol": "Roll it out significa extender la implementación. Just yet indica que todavía es pronto."
+      "sol": "Roll it out significa extender la implementación. Just yet indica que todavía es pronto.",
+      "teoria": {
+        "titulo": "Leer una opinión con reservas",
+        "texto": "Un hablante puede reconocer un resultado sin recomendar la acción siguiente. Localizá el verbo de cada parte. Fail evalúa un ensayo y roll out describe extenderlo a mayor escala.\n\n**Para practicar:** «Promising, but too early to expand» sigue la misma lógica. Just yet deja abierta una decisión futura."
+      }
     },
     {
       "id": 47,
@@ -628,7 +813,11 @@
       ],
       "a": 0,
       "sol": "albeit — Albeit introduce una concesión breve. La propuesta es viable, aunque costosa.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Una concesión breve",
+        "texto": "Albeit se usa mucho en escritura formal y puede introducir un adjetivo sin repetir el sujeto ni el verbo. Para interpretarlo, expandí la expresión con although.\n\n**Para practicar:** «Useful, albeit expensive» equivale a «useful, although it is expensive»."
+      }
     },
     {
       "id": 48,
@@ -641,7 +830,11 @@
         "Descartaron cualquier relación."
       ],
       "a": 0,
-      "sol": "Stop short of claiming indica que los autores evitan llegar a esa afirmación."
+      "sol": "Stop short of claiming indica que los autores evitan llegar a esa afirmación.",
+      "teoria": {
+        "titulo": "El alcance de una conclusión",
+        "texto": "Verbos como suggest expresan cautela. Dos factores pueden variar juntos aunque uno no cause al otro. Stop short of señala el límite al que llega una afirmación.\n\n**Para practicar:** Si más ventas de helado coinciden con más uso de ventiladores, el calor podría explicar ambos cambios. La coincidencia por sí sola no identifica la causa."
+      }
     },
     {
       "id": 49,
@@ -654,7 +847,11 @@
       ],
       "a": 0,
       "sol": "This is my backpack. — This is presenta un objeto singular. My aparece delante del sustantivo.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Presentar un objeto",
+        "texto": "This señala una cosa singular cercana. Is la conecta con el nombre que la identifica. El posesivo my va delante de ese nombre y no cambia según el objeto.\n\n**Para practicar:** Al pasar a varios objetos, «This is my key» cambia a «These are my keys»."
+      }
     },
     {
       "id": 50,
@@ -667,7 +864,11 @@
       ],
       "a": 0,
       "sol": "an — Umbrella empieza con sonido vocálico y lleva el artículo indefinido an.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Elegir a o an por el sonido",
+        "texto": "Escuchá cómo empieza la palabra siguiente. An facilita el enlace ante un sonido vocálico y a se usa ante un sonido consonántico. La primera letra puede engañar.\n\n**Para practicar:** «An hour» empieza con sonido vocálico porque la h es muda. «A university» empieza con el sonido consonántico de yes."
+      }
     },
     {
       "id": 51,
@@ -680,7 +881,11 @@
       ],
       "a": 0,
       "sol": "children — Children es un plural irregular.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Plurales irregulares",
+        "texto": "Muchos plurales llevan -s, pero un grupo frecuente tiene formas propias. Conviene memorizar pares completos y usarlos con números o demostrativos.\n\n**Para practicar:** «One child, two children» se parece en su irregularidad a «one person, two people». Con plural dirías «These children are here»."
+      }
     },
     {
       "id": 52,
@@ -693,7 +898,11 @@
       ],
       "a": 0,
       "sol": "How much does this cost? — Para esta pregunta se usa does después de how much, seguido del sujeto this.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Preguntar por un precio",
+        "texto": "How much pide una cantidad de dinero. Con cost en presente simple, prepará la pregunta con does si el artículo es singular o do si es plural. El verbo cost queda en forma base.\n\n**Para practicar:** Compará «How much does this coat cost?» con «How much do these shoes cost?»."
+      }
     },
     {
       "id": 53,
@@ -706,7 +915,11 @@
       ],
       "a": 0,
       "sol": "boxes — Los sustantivos terminados en -x forman el plural añadiendo -es.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Plurales con una sílaba extra",
+        "texto": "Las palabras que terminan en sonidos como el final de box o bus necesitan una vocal de apoyo para pronunciar el plural. En la escritura suele aparecer -es.\n\n**Para practicar:** «One box, two boxes» sigue el mismo patrón que «one bus, two buses». Decí ambos plurales marcando la sílaba final."
+      }
     },
     {
       "id": 54,
@@ -719,7 +932,11 @@
       ],
       "a": 0,
       "sol": "Whose jacket is this? — Whose expresa posesión y acompaña al nombre jacket.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Preguntar por el dueño",
+        "texto": "Whose pregunta por posesión. Puede acompañar al sustantivo de la pregunta y se responde con un nombre en posesivo o con un pronombre posesivo.\n\n**Para practicar:** «Whose bag is this?» admite «It's Ana's» o «It's mine». Who's se desarrolla como who is o who has."
+      }
     },
     {
       "id": 55,
@@ -732,7 +949,11 @@
       ],
       "a": 0,
       "sol": "meeting — To funciona aquí como preposición, por eso el verbo que sigue toma -ing.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "To como preposición",
+        "texto": "Después de una preposición, una acción puede expresarse con la forma en -ing. En look forward to, to pertenece a la expresión. Probá sustituir lo que sigue por un sustantivo: «I look forward to the trip».\n\n**Para practicar:** Al volver a un verbo obtenés «I look forward to travelling». La misma estructura admite «hearing from you»."
+      }
     },
     {
       "id": 56,
@@ -745,7 +966,11 @@
       ],
       "a": 0,
       "sol": "Please let me know if the date changes. — Let me know significa «avisame». El singular the date requiere changes.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Pedir que te avisen",
+        "texto": "En let someone know, la persona que recibe la información va entre let y know. Después podés agregar una condición con if. Una condición futura suele usar presente simple en esa parte.\n\n**Para practicar:** «Let us know if the train arrives early» pide que nos avisen solo si se cumple esa condición."
+      }
     },
     {
       "id": 57,
@@ -758,7 +983,11 @@
       ],
       "a": 0,
       "sol": "its — Its indica posesión. It's es la contracción de it is o it has.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Its e it's",
+        "texto": "Para decidir si se usa apóstrofo, intentá expandir la palabra como it is o it has. Si la expansión rompe la frase y lo que se indica es posesión, elegí its.\n\n**Para practicar:** «It's cold» se expande a «It is cold». En «The dog wagged its tail», la cola pertenece al perro."
+      }
     },
     {
       "id": 58,
@@ -771,7 +1000,11 @@
       ],
       "a": 0,
       "sol": "You should have told me. — Should have seguido del participio told expresa un reproche sobre el pasado.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Evaluar una acción pasada",
+        "texto": "Should have + participio expresa que una acción habría sido aconsejable. La forma se aplica tanto a un reproche como a una reflexión propia. El participio de tell es told.\n\n**Para practicar:** «I should have called» mira hacia una ocasión pasada. «I should call» propone una acción todavía posible."
+      }
     },
     {
       "id": 59,
@@ -784,7 +1017,11 @@
       ],
       "a": 0,
       "sol": "be — En el subjuntivo mandativo formal se usa la forma base be para todas las personas.",
-      "tipo": "escribir"
+      "tipo": "escribir",
+      "teoria": {
+        "titulo": "Subjuntivo en recomendaciones",
+        "texto": "En inglés formal, recommend that puede introducir una acción deseada con el verbo en forma base para cualquier persona. Esto se ve con claridad en be, porque se diferencia de is y are.\n\n**Para practicar:** «They request that she be there» tiene la misma estructura. Para afirmar un hecho ordinario dirías «She is there»."
+      }
     },
     {
       "id": 60,
@@ -797,7 +1034,11 @@
       ],
       "a": 0,
       "sol": "Had I known I would have waited. — Had I known equivale a If I had known. La consecuencia usa would have más participio.",
-      "tipo": "ordenar"
+      "tipo": "ordenar",
+      "teoria": {
+        "titulo": "Una condición sin if",
+        "texto": "Una condición pasada formada con if y had puede escribirse sin if, invirtiendo had y el sujeto. El participio y la consecuencia se conservan. La variante es frecuente en prosa formal.\n\n**Para practicar:** «If she had called, I would have answered» se convierte en «Had she called, I would have answered»."
+      }
     },
     {
       "id": 61,
@@ -825,7 +1066,11 @@
         "baño · dormitorio · cocina"
       ],
       "a": 0,
-      "sol": "kitchen → cocina / bedroom → dormitorio / bathroom → baño."
+      "sol": "kitchen → cocina / bedroom → dormitorio / bathroom → baño.",
+      "teoria": {
+        "titulo": "Habitaciones y actividades",
+        "texto": "Asociá cada habitación con una acción: cook in the kitchen, sleep in the bedroom, shower in the bathroom. En los compuestos bedroom y bathroom, room indica un espacio.\n\n**Para practicar:** Imaginá que das indicaciones: «The kitchen is next to the bathroom» ubica el lugar donde cocinás junto al baño."
+      }
     },
     {
       "id": 62,
@@ -853,7 +1098,11 @@
         "plaza · puente · esquina"
       ],
       "a": 0,
-      "sol": "corner → esquina / bridge → puente / square → plaza."
+      "sol": "corner → esquina / bridge → puente / square → plaza.",
+      "teoria": {
+        "titulo": "Puntos de referencia en la ciudad",
+        "texto": "Pensá en qué permite hacer cada lugar. En una corner doblás, por un bridge cruzás un obstáculo y en una square podés encontrarte con alguien. Square también nombra una figura geométrica.\n\n**Para practicar:** Recorré mentalmente esta indicación: «Turn at the corner, cross the bridge and meet me in the square»."
+      }
     },
     {
       "id": 63,
@@ -881,7 +1130,11 @@
         "sala de espera · andén · boletería"
       ],
       "a": 0,
-      "sol": "ticket office → boletería / platform → andén / waiting room → sala de espera."
+      "sol": "ticket office → boletería / platform → andén / waiting room → sala de espera.",
+      "teoria": {
+        "titulo": "Etapas de un viaje en tren",
+        "texto": "Ordená las palabras según el recorrido del pasajero. Primero comprás un pasaje en la ticket office, podés esperar en la waiting room y subís al tren desde el platform.\n\n**Para practicar:** En «The train leaves from platform four», four identifica el andén. No designa el lugar de compra."
+      }
     },
     {
       "id": 64,
@@ -909,7 +1162,11 @@
         "revolver · pelar · hervir"
       ],
       "a": 0,
-      "sol": "boil → hervir / peel → pelar / stir → revolver."
+      "sol": "boil → hervir / peel → pelar / stir → revolver.",
+      "teoria": {
+        "titulo": "Verbos de cocina",
+        "texto": "Imaginá qué cambia en el alimento. Boil requiere líquido hirviendo, peel quita una capa exterior y stir mueve los ingredientes para mezclarlos. Elegir el verbo correcto permite seguir una receta en orden.\n\n**Para practicar:** «Peel the potatoes, boil them, then stir the soup» reúne las tres acciones."
+      }
     },
     {
       "id": 65,
@@ -937,7 +1194,11 @@
         "granizo · niebla · llovizna"
       ],
       "a": 0,
-      "sol": "drizzle → llovizna / fog → niebla / hail → granizo."
+      "sol": "drizzle → llovizna / fog → niebla / hail → granizo.",
+      "teoria": {
+        "titulo": "Distinguir fenómenos meteorológicos",
+        "texto": "Fijate en lo que se observa: drizzle son gotitas que caen, fog es una nube baja que dificulta ver y hail son partículas de hielo que caen. No todos implican que algo caiga del cielo.\n\n**Para practicar:** Si cuesta ver el camino aunque el suelo esté seco, fog es una descripción posible. Si golpea hielo en el techo, pensá en hail."
+      }
     },
     {
       "id": 66,
@@ -965,7 +1226,11 @@
         "aduana · retiro de equipaje · tarjeta de embarque"
       ],
       "a": 0,
-      "sol": "boarding pass → tarjeta de embarque / baggage claim → retiro de equipaje / customs → aduana."
+      "sol": "boarding pass → tarjeta de embarque / baggage claim → retiro de equipaje / customs → aduana.",
+      "teoria": {
+        "titulo": "El recorrido por el aeropuerto",
+        "texto": "La boarding pass es el documento que mostrás para embarcar. Baggage claim es donde recuperás lo despachado. Customs controla la entrada de bienes y es diferente del control del pasaporte.\n\n**Para practicar:** «After baggage claim, go through customs» indica que primero retirás la valija y luego pasás por la aduana."
+      }
     },
     {
       "id": 67,
@@ -993,7 +1258,11 @@
         "desde el viernes en adelante · hasta el viernes · a más tardar el viernes"
       ],
       "a": 0,
-      "sol": "by Friday → a más tardar el viernes / until Friday → hasta el viernes / from Friday onward → desde el viernes en adelante."
+      "sol": "by Friday → a más tardar el viernes / until Friday → hasta el viernes / from Friday onward → desde el viernes en adelante.",
+      "teoria": {
+        "titulo": "Límite, duración e inicio",
+        "texto": "By fija una fecha límite para terminar una acción. Until marca hasta cuándo continúa una situación. From … onward marca el comienzo de un período que sigue hacia adelante.\n\n**Para practicar:** «Send it by Friday» pide enviarlo a tiempo. «Keep it until Friday» pide conservarlo hasta entonces."
+      }
     },
     {
       "id": 68,
@@ -1021,7 +1290,11 @@
         "impermeable · rígido · quebradizo"
       ],
       "a": 0,
-      "sol": "brittle → quebradizo / stiff → rígido / waterproof → impermeable."
+      "sol": "brittle → quebradizo / stiff → rígido / waterproof → impermeable.",
+      "teoria": {
+        "titulo": "Propiedades de los materiales",
+        "texto": "Preguntá qué le pasa al material al someterlo a una acción. Algo brittle puede romperse con poca deformación, algo stiff se resiste a doblarse y algo waterproof impide el paso del agua.\n\n**Para practicar:** Una tela puede ser flexible y waterproof al mismo tiempo. La resistencia al agua describe otra propiedad."
+      }
     },
     {
       "id": 69,
@@ -1049,7 +1322,11 @@
         "respaldar una afirmación · investigar · descartar"
       ],
       "a": 0,
-      "sol": "rule out → descartar / look into → investigar / back up a claim → respaldar una afirmación."
+      "sol": "rule out → descartar / look into → investigar / back up a claim → respaldar una afirmación.",
+      "teoria": {
+        "titulo": "Describir una investigación",
+        "texto": "Look into abre una investigación. Rule out elimina una explicación posible a partir de pruebas. Back up a claim aporta evidencia a favor de una afirmación.\n\n**Para practicar:** «We looked into the fault and ruled out the battery» indica que investigaron la falla y descartaron una de sus posibles causas."
+      }
     },
     {
       "id": 70,
@@ -1077,7 +1354,11 @@
         "ceder · mantenerse firme · llegar a un punto medio"
       ],
       "a": 0,
-      "sol": "meet halfway → llegar a un punto medio / stand firm → mantenerse firme / give in → ceder."
+      "sol": "meet halfway → llegar a un punto medio / stand firm → mantenerse firme / give in → ceder.",
+      "teoria": {
+        "titulo": "Cómo cambia una postura",
+        "texto": "En una negociación, distinguí quién modifica su posición. Si ambas partes conceden algo, pueden meet halfway. Si una conserva su postura, puede stand firm. Give in indica que termina cediendo.\n\n**Para practicar:** Dos ofertas de 80 y 100 pueden encontrarse en 90. «Let's meet halfway» propone ese tipo de acuerdo."
+      }
     },
     {
       "id": 71,
@@ -1105,7 +1386,11 @@
         "del mismo modo · por consiguiente · sin embargo"
       ],
       "a": 0,
-      "sol": "nevertheless → sin embargo / consequently → por consiguiente / likewise → del mismo modo."
+      "sol": "nevertheless → sin embargo / consequently → por consiguiente / likewise → del mismo modo.",
+      "teoria": {
+        "titulo": "La relación entre ideas",
+        "texto": "Leé las dos oraciones antes de elegir el conector. Nevertheless introduce un giro inesperado, consequently presenta una consecuencia y likewise suma una idea paralela.\n\n**Para practicar:** «It rained; consequently, the path flooded» muestra causa y resultado. Con nevertheless esperarías algo como «the path stayed dry»."
+      }
     },
     {
       "id": 72,
@@ -1133,7 +1418,794 @@
         "convincente · engañoso · provisional"
       ],
       "a": 0,
-      "sol": "tentative → provisional / misleading → engañoso / compelling → convincente."
+      "sol": "tentative → provisional / misleading → engañoso / compelling → convincente.",
+      "teoria": {
+        "titulo": "Fuerza de una afirmación",
+        "texto": "Tentative indica que una conclusión queda abierta a revisión. Compelling describe evidencia difícil de ignorar. Misleading advierte que algo puede llevar a una interpretación equivocada.\n\n**Para practicar:** «The result is tentative» pide prudencia. Un gráfico con un eje recortado puede ser misleading incluso si los datos son reales."
+      }
+    },
+    {
+      "id": 73,
+      "tema": "Conversación",
+      "elo": 630,
+      "q": "En una tienda, completá el pedido para probarte un abrigo. Can I ___ it on? Usá try en la forma adecuada.",
+      "opts": [
+        "try",
+        "tried"
+      ],
+      "a": 0,
+      "sol": "try",
+      "teoria": {
+        "titulo": "Probarse ropa",
+        "texto": "Try on significa probarse una prenda para ver cómo queda. Con un pronombre como it o them, este se coloca entre las dos partes. Después del auxiliar can se usa la forma base.\n\n**Para practicar:** Para unos zapatos dirías «Can I try them on?»."
+      },
+      "tipo": "escribir"
+    },
+    {
+      "id": 74,
+      "tema": "Conversación",
+      "elo": 1120,
+      "q": "Con las fichas, ofrecete a llevar una valija. Empezá con Shall.",
+      "opts": [
+        "Shall I carry your suitcase?",
+        "Shall carry I your suitcase?"
+      ],
+      "a": 0,
+      "sol": "Shall I carry your suitcase?",
+      "teoria": {
+        "titulo": "Ofrecer ayuda",
+        "texto": "Shall I + verbo propone que la persona que habla haga algo por otra. Es una fórmula de ofrecimiento, especialmente habitual en inglés británico.\n\n**Para practicar:** «Shall I open the door?» ofrece ayuda. «Could you open the door?» se la pide a otra persona."
+      },
+      "tipo": "ordenar"
+    },
+    {
+      "id": 75,
+      "tema": "Conversación",
+      "elo": 1700,
+      "q": "Escuchás «I'm afraid we're fully booked» al llamar a un hotel. ¿Qué te está comunicando la recepcionista?",
+      "opts": [
+        "Que no quedan habitaciones.",
+        "Que hay que confirmar mañana.",
+        "Que tiene miedo de hacer la reserva."
+      ],
+      "a": 0,
+      "sol": "Que no quedan habitaciones.",
+      "teoria": {
+        "titulo": "Suavizar una mala noticia",
+        "texto": "I'm afraid puede introducir con cortesía una noticia desfavorable. Fully booked indica que todas las plazas están reservadas. Juntas, las expresiones explican por qué el hotel no puede aceptar tu pedido.\n\n**Para practicar:** «I'm afraid the last train has left» comunica una mala noticia con el mismo recurso."
+      }
+    },
+    {
+      "id": 76,
+      "tema": "Gramática",
+      "elo": 700,
+      "q": "Completá con is o are. There ___ two towels in the room.",
+      "opts": [
+        "are",
+        "is"
+      ],
+      "a": 0,
+      "sol": "are",
+      "teoria": {
+        "titulo": "Expresar existencia",
+        "texto": "En la construcción there is o there are, el grupo que nombra lo que existe guía la concordancia estándar. Dos toallas forman un plural.\n\n**Para practicar:** Probá el singular «There is a towel» y después cambiá la cantidad: «There are three towels»."
+      },
+      "tipo": "escribir"
+    },
+    {
+      "id": 77,
+      "tema": "Gramática",
+      "elo": 1250,
+      "q": "Elegí much o many. How ___ information do we need?",
+      "opts": [
+        "much",
+        "many"
+      ],
+      "a": 0,
+      "sol": "much",
+      "teoria": {
+        "titulo": "Contables e incontables",
+        "texto": "En este uso, information se trata como una cantidad sin unidades separadas. Much pregunta por esa cantidad. Many se combina con plurales contables.\n\n**Para practicar:** Para contar elementos podés decir «How many pieces of information do we need?»."
+      },
+      "tipo": "escribir"
+    },
+    {
+      "id": 78,
+      "tema": "Gramática",
+      "elo": 1740,
+      "q": "Transmití en estilo indirecto «I am tired». Empezá con She said y usá pasado en ambas partes.",
+      "opts": [
+        "She said she was tired.",
+        "She said was she tired."
+      ],
+      "a": 0,
+      "sol": "She said she was tired.",
+      "teoria": {
+        "titulo": "Informar lo que alguien dijo",
+        "texto": "Al contar después lo que otra persona dijo, cambia el punto de vista. I puede pasar a she y am puede pasar a was. La parte que transmite el mensaje conserva el orden de una afirmación.\n\n**Para practicar:** «I am ready», dicho por Leo, puede convertirse en «Leo said he was ready»."
+      },
+      "tipo": "ordenar"
+    },
+    {
+      "id": 79,
+      "tema": "Vocabulario en contexto",
+      "elo": 730,
+      "q": "La biblioteca anuncia «You can renew your loan online». ¿Qué podés hacer?",
+      "opts": [
+        "Extender el plazo del préstamo.",
+        "Comprar el libro.",
+        "Devolverlo solo en persona."
+      ],
+      "a": 0,
+      "sol": "Extender el plazo del préstamo.",
+      "teoria": {
+        "titulo": "El significado de loan en una biblioteca",
+        "texto": "Loan designa algo prestado o el préstamo mismo. Renew en este contexto permite continuar el préstamo por otro período. La acción concreta se deduce del lugar donde aparece la frase.\n\n**Para practicar:** Si leés «renew before the due date», renová antes de la fecha de vencimiento."
+      }
+    },
+    {
+      "id": 80,
+      "tema": "Vocabulario en contexto",
+      "elo": 1290,
+      "q": "Completá con miss o lose. Hurry up or we'll ___ the bus.",
+      "opts": [
+        "miss",
+        "lose"
+      ],
+      "a": 0,
+      "sol": "miss",
+      "teoria": {
+        "titulo": "Perder un medio de transporte",
+        "texto": "En inglés, miss se usa cuando una salida o una oportunidad pasa sin que llegues a tiempo. Lose suele expresar que dejaste de tener algo o que no sabés dónde está.\n\n**Para practicar:** «I missed the train because I lost my ticket» reúne los dos sentidos."
+      },
+      "tipo": "escribir"
+    },
+    {
+      "id": 81,
+      "tema": "Vocabulario en contexto",
+      "elo": 1730,
+      "q": "Un manual te pide «Keep a spare battery handy». ¿Qué tenés que hacer?",
+      "opts": [
+        "Tener a mano una batería de repuesto.",
+        "Recargar siempre la batería principal.",
+        "Desechar la batería usada."
+      ],
+      "a": 0,
+      "sol": "Tener a mano una batería de repuesto.",
+      "teoria": {
+        "titulo": "Interpretar una instrucción práctica",
+        "texto": "Spare describe una unidad adicional disponible si falla la principal. Handy en keep something handy significa que se puede alcanzar o usar enseguida.\n\n**Para practicar:** «Keep a spare key handy» aplica el mismo patrón a una llave."
+      }
+    },
+    {
+      "id": 82,
+      "tema": "Lectura",
+      "elo": 680,
+      "q": "«Breakfast is served upstairs. Lunch is served downstairs.» Copiá en inglés dónde se sirve el almuerzo.",
+      "opts": [
+        "downstairs",
+        "upstairs"
+      ],
+      "a": 0,
+      "sol": "downstairs",
+      "teoria": {
+        "titulo": "Relacionar lugar y actividad",
+        "texto": "Cada oración vincula una comida con un lugar. Localizá primero la comida preguntada y después leé el adverbio que pertenece a esa oración.\n\n**Para practicar:** Upstairs indica un piso superior y downstairs uno inferior. Cambiar el orden de las oraciones no cambia esas relaciones."
+      },
+      "tipo": "escribir"
+    },
+    {
+      "id": 83,
+      "tema": "Lectura",
+      "elo": 1240,
+      "q": "«The return ticket is valid on weekdays only.» ¿En qué día podés usarlo?",
+      "opts": [
+        "Un jueves.",
+        "Un sábado.",
+        "Un domingo."
+      ],
+      "a": 0,
+      "sol": "Un jueves.",
+      "teoria": {
+        "titulo": "Restricciones con only",
+        "texto": "Only limita la validez a la categoría que menciona el aviso. En horarios de este tipo, weekdays son los días de lunes a viernes, mientras que el fin de semana suele abarcar sábado y domingo.\n\n**Para practicar:** «Valid on Sundays only» modifica esa categoría y restringe el uso a los domingos."
+      }
+    },
+    {
+      "id": 84,
+      "tema": "Lectura",
+      "elo": 1750,
+      "q": "«Either route takes an hour, but only the coastal one has steps.» Viajás con una valija pesada y querés evitar escaleras. ¿Qué ruta elegís?",
+      "opts": [
+        "La que va por el interior.",
+        "La de la costa.",
+        "Cualquiera, ambas tienen escaleras."
+      ],
+      "a": 0,
+      "sol": "La que va por el interior.",
+      "teoria": {
+        "titulo": "Seguir el alcance de un contraste",
+        "texto": "Either route extiende el dato de la duración a ambas rutas. Only the coastal one restringe la presencia de escalones a una sola. Separar esos dos datos evita atribuir la misma propiedad a las dos rutas.\n\n**Para practicar:** La duración empata. Para elegir, usá la segunda parte de la frase, que sí distingue entre las alternativas."
+      }
+    },
+    {
+      "id": 85,
+      "tema": "Escritura y precisión",
+      "elo": 700,
+      "q": "Reescribí el posesivo entre paréntesis. This is (Maria) bike. La bici pertenece a Maria.",
+      "opts": [
+        "Maria's",
+        "Marias"
+      ],
+      "a": 0,
+      "sol": "Maria's",
+      "teoria": {
+        "titulo": "Posesión con un nombre singular",
+        "texto": "En un nombre singular, se puede agregar apóstrofo y s para indicar de quién es algo. La expresión completa funciona como determinante delante del objeto poseído.\n\n**Para practicar:** «Tom's coat» designa el abrigo de Tom. La palabra siguiente indica qué le pertenece."
+      },
+      "tipo": "escribir"
+    },
+    {
+      "id": 86,
+      "tema": "Escritura y precisión",
+      "elo": 1230,
+      "q": "Con las fichas, pedí dos consejos. Empezá con Could.",
+      "opts": [
+        "Could you give me two pieces of advice?",
+        "Could you give me two advices?"
+      ],
+      "a": 0,
+      "sol": "Could you give me two pieces of advice?",
+      "teoria": {
+        "titulo": "Contar consejos en inglés",
+        "texto": "Advice se usa como nombre incontable. Para señalar unidades separadas se usa piece of advice. El plural recae en piece, que sí se puede contar.\n\n**Para practicar:** Un consejo es «a piece of advice». Para tres, escribí «three pieces of advice»."
+      },
+      "tipo": "ordenar"
+    },
+    {
+      "id": 87,
+      "tema": "Escritura y precisión",
+      "elo": 1700,
+      "q": "Corregí solo el verbo destacado. Each of these answers <b>seem</b> plausible.",
+      "opts": [
+        "seems",
+        "seeming"
+      ],
+      "a": 0,
+      "sol": "seems",
+      "teoria": {
+        "titulo": "Identificar el núcleo del sujeto",
+        "texto": "Each presenta los elementos uno por uno y requiere concordancia singular en este tipo de oración. El plural dentro de of these answers puede distraer porque está más cerca del verbo.\n\n**Para practicar:** Tapá el complemento: «Each seems plausible». Volvé a colocarlo y conservá la misma forma verbal."
+      },
+      "tipo": "escribir"
+    },
+    {
+      "id": 88,
+      "tema": "Fonética",
+      "elo": 520,
+      "q": "¿Qué palabra empieza con el mismo sonido que shoe?",
+      "opts": [
+        "ship",
+        "zip",
+        "chip"
+      ],
+      "a": 0,
+      "sol": "ship",
+      "teoria": {
+        "titulo": "El sonido /ʃ/",
+        "texto": "En el alfabeto fonético, /ʃ/ representa un roce continuo, como al pedir silencio. Para producirlo, acercá la lengua al paladar sin cerrar por completo el paso del aire. En chip, /tʃ/ empieza con un cierre breve.\n\n**Para practicar:** Decí «ship, chip». Si podés sostener el primer sonido desde el comienzo, estás produciendo el de ship."
+      },
+      "audio": "shoe, ship, chip"
+    },
+    {
+      "id": 89,
+      "tema": "Fonética",
+      "elo": 560,
+      "q": "Escribí la letra muda al comienzo de knee.",
+      "opts": [
+        "k",
+        "n"
+      ],
+      "a": 0,
+      "sol": "k",
+      "teoria": {
+        "titulo": "El inicio kn",
+        "texto": "Una letra escrita puede conservarse aunque haya dejado de pronunciarse. En palabras frecuentes que empiezan por kn, como knee, la pronunciación moderna comienza directamente con /n/.\n\n**Para practicar:** Probá con know y knife. Evitá agregar una sílaba antes de la n."
+      },
+      "tipo": "escribir",
+      "audio": "knee, know, knife"
+    },
+    {
+      "id": 90,
+      "tema": "Fonética",
+      "elo": 610,
+      "q": "¿Qué par rima? Compará desde la vocal acentuada hasta el final.",
+      "opts": [
+        "day y say",
+        "day y sad",
+        "day y die"
+      ],
+      "a": 0,
+      "sol": "day y say",
+      "teoria": {
+        "titulo": "Rima y diptongo /eɪ/",
+        "texto": "Una rima depende de los sonidos desde la vocal acentuada, aunque las primeras consonantes sean distintas. Day y say comparten el movimiento vocálico /eɪ/. Die lleva otro diptongo, /aɪ/.\n\n**Para practicar:** Decí «day, say, way» manteniendo igual la terminación y cambiando solo el comienzo."
+      },
+      "audio": "day, say, sad, die"
+    },
+    {
+      "id": 91,
+      "tema": "Fonética",
+      "elo": 670,
+      "q": "En very y berry cambia el primer sonido. ¿Cómo empieza very?",
+      "opts": [
+        "Con los dientes superiores sobre el labio inferior y vibración.",
+        "Con ambos labios cerrados.",
+        "Con la lengua entre los dientes."
+      ],
+      "a": 0,
+      "sol": "Con los dientes superiores sobre el labio inferior y vibración.",
+      "teoria": {
+        "titulo": "Distinguir /v/ de /b/",
+        "texto": "Para /v/ acercá los dientes superiores al labio inferior y dejá pasar aire con vibración. Para /b/ juntá los labios, detené el aire y soltalo. La diferencia puede cambiar una palabra inglesa.\n\n**Para practicar:** Probá también «vest, best» frente a un espejo y observá si los labios llegan a cerrarse."
+      },
+      "audio": "very, berry"
+    },
+    {
+      "id": 92,
+      "tema": "Fonética",
+      "elo": 720,
+      "q": "¿Qué letra final se escribe pero no se pronuncia en lamb?",
+      "opts": [
+        "b",
+        "m"
+      ],
+      "a": 0,
+      "sol": "b",
+      "teoria": {
+        "titulo": "La b final de lamb",
+        "texto": "En palabras como lamb, thumb y comb, el grupo final mb suele pronunciarse /m/. Cerrá los labios para la m y terminá la palabra allí, sin una segunda explosión.\n\n**Para practicar:** Compará «a lamb» con «two lambs». El plural agrega un sonido después de la m y la b sigue muda."
+      },
+      "tipo": "escribir",
+      "audio": "lamb, comb, thumb"
+    },
+    {
+      "id": 93,
+      "tema": "Fonética",
+      "elo": 770,
+      "q": "En ship /ʃɪp/ y sheep /ʃiːp/, ¿qué parte cambia?",
+      "opts": [
+        "La vocal central de la palabra.",
+        "La consonante inicial.",
+        "La consonante final."
+      ],
+      "a": 0,
+      "sol": "La vocal central de la palabra.",
+      "teoria": {
+        "titulo": "Dos vocales que distinguen significado",
+        "texto": "Las barras encierran una representación de los sonidos. /ɪ/ y /iː/ son vocales distintas. Para /iː/ la lengua suele estar más alta y adelantada. La duración también ayuda, aunque depende del contexto.\n\n**Para practicar:** Alterná «sit, seat». Mantené las consonantes iguales y variá la posición de la lengua."
+      },
+      "audio": "ship, sheep"
+    },
+    {
+      "id": 94,
+      "tema": "Fonética",
+      "elo": 820,
+      "q": "¿Cuántas sílabas tiene played en inglés? Escribí el número en cifras.",
+      "opts": [
+        "1",
+        "2"
+      ],
+      "a": 0,
+      "sol": "1",
+      "teoria": {
+        "titulo": "Pasado sin agregar una sílaba",
+        "texto": "Después de una vocal o de muchos sonidos sonoros, la terminación regular -ed suena /d/. En played, esa /d/ se une al final de la sílaba que ya tenía play.\n\n**Para practicar:** Poné una mano bajo la mandíbula y decí «play, played». En ambos casos vas a sentir un solo núcleo vocálico."
+      },
+      "tipo": "escribir",
+      "audio": "play, played"
+    },
+    {
+      "id": 95,
+      "tema": "Fonética",
+      "elo": 860,
+      "q": "¿Qué palabra empieza con /θ/, el sonido inicial de thin?",
+      "opts": [
+        "think",
+        "then",
+        "tin"
+      ],
+      "a": 0,
+      "sol": "think",
+      "teoria": {
+        "titulo": "El aire en /θ/",
+        "texto": "Para /θ/, apoyá suavemente la punta de la lengua contra los dientes superiores o asomala un poco. Dejá escapar aire sin vibración de las cuerdas vocales. En /t/ se corta el aire antes de soltarlo.\n\n**Para practicar:** Pasá de «thin» a «tin». Fijate si podés sostener el primer sonido o si el aire se interrumpe."
+      },
+      "audio": "thin, think, then, tin"
+    },
+    {
+      "id": 96,
+      "tema": "Fonética",
+      "elo": 910,
+      "q": "Tocá tu garganta al empezar this. ¿Qué palabra comparte ese primer sonido sonoro?",
+      "opts": [
+        "those",
+        "thick",
+        "sick"
+      ],
+      "a": 0,
+      "sol": "those",
+      "teoria": {
+        "titulo": "El sonido /ð/",
+        "texto": "La combinación th puede representar /ð/ o /θ/. La lengua adopta posiciones parecidas, pero /ð/ tiene vibración laríngea. This y those comienzan con /ð/, mientras que thick comienza con /θ/.\n\n**Para practicar:** Alterná los sonidos iniciales de «then» y «thin» con dos dedos sobre la garganta."
+      },
+      "audio": "this, those, thick, sick"
+    },
+    {
+      "id": 97,
+      "tema": "Fonética",
+      "elo": 950,
+      "q": "En cats, ¿cómo suena la terminación de plural?",
+      "opts": [
+        "/s/",
+        "/z/",
+        "/ɪz/"
+      ],
+      "a": 0,
+      "sol": "/s/",
+      "teoria": {
+        "titulo": "Plural después de un sonido sordo",
+        "texto": "Escuchá el último sonido del singular. Después de un sonido sordo como /t/, /p/ o /k/, la s del plural suele pronunciarse /s/. No aparece una vocal adicional.\n\n**Para practicar:** Compará «cat, cats» con «book, books». Mantené la terminación en la misma sílaba."
+      },
+      "audio": "cat, cats"
+    },
+    {
+      "id": 98,
+      "tema": "Fonética",
+      "elo": 990,
+      "q": "En dogs, ¿cómo suena la terminación de plural?",
+      "opts": [
+        "/z/",
+        "/s/",
+        "/ɪz/"
+      ],
+      "a": 0,
+      "sol": "/z/",
+      "teoria": {
+        "titulo": "Plural después de un sonido sonoro",
+        "texto": "Después de una vocal o de una consonante sonora que no sea sibilante, la terminación de plural suele sonar /z/. En dog, el sonido final /ɡ/ es sonoro.\n\n**Para practicar:** Probá «key, keys» y «bag, bags». Prolongá el final y sentí la vibración de la z."
+      },
+      "audio": "dog, dogs"
+    },
+    {
+      "id": 99,
+      "tema": "Fonética",
+      "elo": 1040,
+      "q": "¿Cuántas sílabas tiene el plural dishes? Respondé en cifras.",
+      "opts": [
+        "2",
+        "1"
+      ],
+      "a": 0,
+      "sol": "2",
+      "teoria": {
+        "titulo": "El plural que incorpora una vocal",
+        "texto": "Después de sonidos sibilantes como /s/, /z/, /ʃ/ o /tʃ/, la terminación del plural forma otra sílaba. En dishes se oye una vocal entre /ʃ/ y /z/.\n\n**Para practicar:** Compará «one dish, two dishes» con «one cup, two cups». Solo el primer plural gana una sílaba."
+      },
+      "tipo": "escribir",
+      "audio": "dish, dishes"
+    },
+    {
+      "id": 100,
+      "tema": "Fonética",
+      "elo": 1100,
+      "q": "En washed, ¿qué sonido agrega -ed después del sonido sordo /ʃ/?",
+      "opts": [
+        "Una /t/ sin vocal adicional.",
+        "Una sílaba /ɪd/.",
+        "Una /d/ sonora."
+      ],
+      "a": 0,
+      "sol": "Una /t/ sin vocal adicional.",
+      "teoria": {
+        "titulo": "La terminación sorda del pasado",
+        "texto": "Para decidir cómo pronunciar -ed, escuchá el último sonido de la raíz. Tras un sonido sordo distinto de /t/, suele oírse /t/. En washed la base termina en /ʃ/, aunque se escriba con dos letras.\n\n**Para practicar:** Probá con «missed» y «looked». En ambos, el pasado cabe en la misma sílaba que la base."
+      },
+      "audio": "wash, washed, watch, watched"
+    },
+    {
+      "id": 101,
+      "tema": "Fonética",
+      "elo": 1160,
+      "q": "¿En qué palabra la terminación -ed forma una sílaba adicional?",
+      "opts": [
+        "needed",
+        "cleaned",
+        "kissed"
+      ],
+      "a": 0,
+      "sol": "needed",
+      "teoria": {
+        "titulo": "La vocal de apoyo en -ed",
+        "texto": "Tras /t/ o /d/, el pasado regular incorpora una vocal antes de la consonante final. Por eso need tiene una sílaba y needed tiene dos. La regla se decide por el sonido final de la raíz.\n\n**Para practicar:** Clasificá «waited» y «called»: wait termina en /t/ y gana una sílaba. Call termina en /l/ y solo suma /d/."
+      },
+      "audio": "needed, cleaned, kissed"
+    },
+    {
+      "id": 102,
+      "tema": "Fonética",
+      "elo": 1220,
+      "q": "¿Dónde cae el acento principal de banana en inglés?",
+      "opts": [
+        "En la segunda sílaba.",
+        "En la primera sílaba.",
+        "En la tercera sílaba."
+      ],
+      "a": 0,
+      "sol": "En la segunda sílaba.",
+      "teoria": {
+        "titulo": "Acento dentro de una palabra",
+        "texto": "Una sílaba suele sobresalir respecto de las demás por una combinación de duración, claridad y altura tonal. En banana el relieve está en el centro: ba-NA-na.\n\n**Para practicar:** Marcá tres golpes y destacá el segundo. Después repetí la palabra sin separar las sílabas."
+      },
+      "audio": "banana"
+    },
+    {
+      "id": 103,
+      "tema": "Fonética",
+      "elo": 1280,
+      "q": "El símbolo ˈ marca el acento principal antes de la sílaba destacada. En /əˈbaʊt/, ¿qué sílaba es tónica?",
+      "opts": [
+        "La segunda.",
+        "La primera.",
+        "Ambas por igual."
+      ],
+      "a": 0,
+      "sol": "La segunda.",
+      "teoria": {
+        "titulo": "Leer la marca de acento",
+        "texto": "El pequeño trazo vertical se coloca justo antes de la sílaba que recibe el acento principal. En about, la primera vocal es débil y la sílaba que contiene /aʊ/ recibe el relieve.\n\n**Para practicar:** Aplicá la misma lectura a /əˈɡəʊ/ (ago, pronunciación británica): el trazo precede a la segunda sílaba."
+      },
+      "audio": "about"
+    },
+    {
+      "id": 104,
+      "tema": "Fonética",
+      "elo": 1340,
+      "q": "¿Qué describe mejor /ə/, la primera vocal de about?",
+      "opts": [
+        "Una vocal central y átona, llamada schwa.",
+        "Una consonante muda.",
+        "Un diptongo acentuado."
+      ],
+      "a": 0,
+      "sol": "Una vocal central y átona, llamada schwa.",
+      "teoria": {
+        "titulo": "Reconocer la schwa",
+        "texto": "En muchas sílabas átonas, la vocal se reduce. La lengua queda cerca del centro y se oye /ə/, llamada schwa. Distintas letras pueden representar ese mismo sonido.\n\n**Para practicar:** Decí «about» dando el relieve a la segunda sílaba. Dejá que la primera sea breve y relajada."
+      },
+      "audio": "about, ago, above"
+    },
+    {
+      "id": 105,
+      "tema": "Fonética",
+      "elo": 1400,
+      "q": "Transcribí con letras inglesas la palabra /naɪt/ que significa «noche».",
+      "opts": [
+        "night",
+        "knight"
+      ],
+      "a": 0,
+      "sol": "night",
+      "teoria": {
+        "titulo": "Homófonos y contexto",
+        "texto": "Night y knight suenan igual en el inglés actual. Una transcripción fonética muestra los sonidos pero no siempre permite recuperar una única ortografía. El significado completa la pista.\n\n**Para practicar:** En «at night» se habla del momento del día. «A knight» designa a un caballero."
+      },
+      "tipo": "escribir",
+      "audio": "night, knight"
+    },
+    {
+      "id": 106,
+      "tema": "Fonética",
+      "elo": 1470,
+      "q": "¿Qué describe el sonido final /ŋ/ de sing en la pronunciación inglesa estándar?",
+      "opts": [
+        "La parte posterior de la lengua toca el paladar blando y el aire sale por la nariz.",
+        "Se cierran ambos labios y se suelta una b.",
+        "Se pronuncia primero una n y luego una g separada."
+      ],
+      "a": 0,
+      "sol": "La parte posterior de la lengua toca el paladar blando y el aire sale por la nariz.",
+      "teoria": {
+        "titulo": "La nasal /ŋ/",
+        "texto": "Para producir /ŋ/, elevá el dorso de la lengua como para una g, pero dejá que el aire salga por la nariz. En sing la palabra puede terminar en esa nasal, sin añadir una explosión oral.\n\n**Para practicar:** Alterná «sin, sing». En sin el contacto es con la punta de la lengua más adelante. En sing se desplaza hacia atrás."
+      },
+      "audio": "sing, sin, singer"
+    },
+    {
+      "id": 107,
+      "tema": "Fonética",
+      "elo": 1530,
+      "q": "¿Qué empieza como una /t/ y se libera con fricción en el inicio de chair?",
+      "opts": [
+        "/tʃ/",
+        "/ʃ/",
+        "/dʒ/"
+      ],
+      "a": 0,
+      "sol": "/tʃ/",
+      "teoria": {
+        "titulo": "La africada /tʃ/",
+        "texto": "Una africada combina cierre y fricción en un solo sonido. En chair hay un cierre corto antes del roce. En share el roce comienza directamente.\n\n**Para practicar:** Decí «cheap, sheep». Las vocales coinciden y el contraste está en ese cierre inicial."
+      },
+      "audio": "chair, share, cheap, sheep"
+    },
+    {
+      "id": 108,
+      "tema": "Fonética",
+      "elo": 1600,
+      "q": "¿En cuál de estas palabras se oye /aʊ/, el diptongo de now?",
+      "opts": [
+        "cloud",
+        "could",
+        "cold"
+      ],
+      "a": 0,
+      "sol": "cloud",
+      "teoria": {
+        "titulo": "Reconocer /aʊ/",
+        "texto": "Un diptongo cambia de posición dentro de una sílaba. En now y cloud comienza con la boca relativamente abierta y se desplaza hacia una vocal más cerrada y redondeada.\n\n**Para practicar:** Repetí «now, how, loud». La escritura varía, pero el recorrido de la vocal se parece."
+      },
+      "audio": "now, cloud, could, cold"
+    },
+    {
+      "id": 109,
+      "tema": "Fonética",
+      "elo": 1690,
+      "q": "En «a new record», record es un sustantivo. ¿Qué patrón de acento corresponde?",
+      "opts": [
+        "RE-cord",
+        "re-CORD",
+        "Las dos sílabas son átonas."
+      ],
+      "a": 0,
+      "sol": "RE-cord",
+      "teoria": {
+        "titulo": "El acento puede marcar la categoría",
+        "texto": "Algunas palabras de dos sílabas cambian su acento según sean sustantivos o verbos. En este par, el sustantivo record acentúa la primera y el verbo record la segunda. La escritura es idéntica.\n\n**Para practicar:** Contrastá «a new REcord» con «we reCORD music». Usá el contexto para elegir antes de pronunciar."
+      },
+      "audio": "a new record, to record a song"
+    },
+    {
+      "id": 110,
+      "tema": "Fonética",
+      "elo": 1780,
+      "q": "En «I asked for the BLUE cup», el hablante destaca BLUE. ¿Qué corrige de manera más natural?",
+      "opts": [
+        "El color de la taza.",
+        "La persona que hizo el pedido.",
+        "El tipo de recipiente."
+      ],
+      "a": 0,
+      "sol": "El color de la taza.",
+      "teoria": {
+        "titulo": "Acento contrastivo en una oración",
+        "texto": "Al destacar una palabra, el hablante orienta la atención hacia una alternativa. Destacar BLUE sugiere una oposición con otro color. Destacar I sugeriría una oposición con otra persona.\n\n**Para practicar:** Decí primero «the BLUE cup» y después «the blue CUP». Imaginá corregir primero el color y después que alguien te trajo un plato."
+      },
+      "audio": "I asked for the blue cup"
+    },
+    {
+      "id": 111,
+      "tema": "Fonética",
+      "elo": 1880,
+      "q": "En una frase fluida, to puede reducirse a /tə/. ¿En cuál es más natural esa forma débil?",
+      "opts": [
+        "I want to leave, con el énfasis en leave.",
+        "I said TO, not FROM, con to contrastado.",
+        "En to pronunciado aisladamente como ejemplo."
+      ],
+      "a": 0,
+      "sol": "I want to leave, con el énfasis en leave.",
+      "teoria": {
+        "titulo": "Formas débiles",
+        "texto": "Muchas palabras gramaticales tienen una pronunciación fuerte y otra reducida. Cuando to es átono delante de una consonante, su vocal puede reducirse a schwa. Al contrastar explícitamente la palabra, la vocal plena cobra importancia.\n\n**Para practicar:** Decí «time to go» con el énfasis en go. Luego pronunciá to de manera aislada y compará la vocal."
+      },
+      "audio": "I want to leave"
+    },
+    {
+      "id": 112,
+      "tema": "Palabras y expresiones",
+      "elo": 760,
+      "tipo": "pares",
+      "q": "En un restaurante. Uní cada expresión con su significado.",
+      "pares": [
+        [
+          "starter",
+          "entrada"
+        ],
+        [
+          "main course",
+          "plato principal"
+        ],
+        [
+          "dessert",
+          "postre"
+        ]
+      ],
+      "opts": [
+        "entrada · plato principal · postre",
+        "plato principal · postre · entrada",
+        "postre · plato principal · entrada"
+      ],
+      "a": 0,
+      "sol": "starter → entrada / main course → plato principal / dessert → postre",
+      "teoria": {
+        "titulo": "El orden de los platos",
+        "texto": "En un menú, el nombre del plato puede indicar cuándo se sirve. Un starter abre la comida, el main course es la parte principal y el dessert suele cerrar la comida.\n\n**Para practicar:** Si querés algo dulce al terminar, preguntá «What do you have for dessert?»"
+      }
+    },
+    {
+      "id": 113,
+      "tema": "Palabras y expresiones",
+      "elo": 1350,
+      "tipo": "pares",
+      "q": "Movimientos de precios. Uní cada expresión con su significado.",
+      "pares": [
+        [
+          "a sharp rise",
+          "un aumento brusco"
+        ],
+        [
+          "a slight drop",
+          "una leve caída"
+        ],
+        [
+          "a steady price",
+          "un precio estable"
+        ]
+      ],
+      "opts": [
+        "un aumento brusco · una leve caída · un precio estable",
+        "una leve caída · un precio estable · un aumento brusco",
+        "un precio estable · una leve caída · un aumento brusco"
+      ],
+      "a": 0,
+      "sol": "a sharp rise → un aumento brusco / a slight drop → una leve caída / a steady price → un precio estable",
+      "teoria": {
+        "titulo": "Describir cambios",
+        "texto": "Identificá primero la dirección: rise indica aumento y drop indica caída. El adjetivo después precisa la magnitud o el modo del cambio. Si el precio está steady, permanece relativamente estable.\n\n**Para practicar:** Cambiá solo el adjetivo de «a slight rise» a «a sharp rise». La dirección se mantiene y cambia la intensidad."
+      }
+    },
+    {
+      "id": 114,
+      "tema": "Palabras y expresiones",
+      "elo": 1750,
+      "tipo": "pares",
+      "q": "Al revisar un texto. Uní cada expresión con su significado.",
+      "pares": [
+        [
+          "draft",
+          "borrador"
+        ],
+        [
+          "proofread",
+          "revisar erratas"
+        ],
+        [
+          "submit",
+          "entregar formalmente"
+        ]
+      ],
+      "opts": [
+        "borrador · revisar erratas · entregar formalmente",
+        "revisar erratas · entregar formalmente · borrador",
+        "entregar formalmente · revisar erratas · borrador"
+      ],
+      "a": 0,
+      "sol": "draft → borrador / proofread → revisar erratas / submit → entregar formalmente",
+      "teoria": {
+        "titulo": "Etapas de escritura",
+        "texto": "Draft puede nombrar una versión preliminar. Proofread apunta a la lectura final para detectar erratas. Submit indica entregar el trabajo por el canal previsto.\n\n**Para practicar:** «Proofread your draft before you submit it» ordena dos acciones sobre el mismo documento."
+      }
     }
   ]
 }

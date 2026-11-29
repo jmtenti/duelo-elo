@@ -1159,6 +1159,7 @@ async function entrarAlJuego(){
 function logout(){
   if(!confirm('¿Cerrar sesión? Vas a necesitar tu token para volver a entrar.')) return;
   try{ localStorage.removeItem(USER_TOKEN_KEY); }catch(e){}
+  if(current?.audio) window.speechSynthesis?.cancel();
   currentUser = null;
   state = null;
   selectedFilename = null;
@@ -1656,7 +1657,34 @@ function renderAnswerControls(cont, problem){
   cont.append(form);
 }
 
+function appendPronunciation(container, sample){
+  if(!sample || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+  const synth = window.speechSynthesis;
+  const play = document.createElement('button');
+  play.type = 'button';
+  play.className = 'mini-btn';
+  play.textContent = '▶ Escuchar ejemplo en inglés';
+  play.addEventListener('click', () => {
+    synth.cancel();
+    const speech = new SpeechSynthesisUtterance(sample);
+    const voices = synth.getVoices();
+    const english = voices.find(v => /^en[-_]GB$/i.test(v.lang))
+      || voices.find(v => /^en(?:[-_]|$)/i.test(v.lang));
+    if(english) speech.voice = english;
+    speech.lang = english?.lang || 'en-GB';
+    speech.rate = 0.88;
+    speech.onerror = event => {
+      if(!['interrupted', 'canceled'].includes(event.error) && play.isConnected){
+        showToast('Audio no disponible. Podés resolver la consigna por escrito.');
+      }
+    };
+    synth.speak(speech);
+  });
+  container.append(play);
+}
+
 function renderRound(){
+  if(current?.audio) window.speechSynthesis?.cancel();
   answered = false;
   current = pickProblem();
   const temaActual = temaDe(current);
@@ -1682,6 +1710,7 @@ function renderRound(){
 
   const cont = document.getElementById('options');
   cont.replaceChildren();
+  appendPronunciation(pText, current.audio);
   renderAnswerControls(cont, current);
 
   document.getElementById('feedback').className = 'feedback';
