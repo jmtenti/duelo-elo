@@ -215,6 +215,18 @@ main{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
   overflow-x:auto;overflow-y:hidden;
 }
 
+
+.practice {display:grid;gap:12px}
+.practice .tiles {display:flex;flex-wrap:wrap;gap:8px}
+.practice .tray {min-height:48px;padding:8px;border:1px dashed var(--border2);border-radius:10px}
+.practice input,.practice select,.practice button {font:inherit;color:var(--text);background:#182235;border:1px solid var(--border2);border-radius:9px;padding:9px 12px;min-height:42px}
+.practice input {width:100%;box-sizing:border-box}
+.practice button {cursor:pointer}
+.practice button:disabled {opacity:.48;cursor:default}
+.practice button[type=submit] {justify-self:start;color:var(--accent);font-weight:700}
+.practice label {display:grid;gap:5px}
+.practice .cue {color:var(--muted);font-size:.9rem}
+
 .options{display:grid;gap:10px}
 .opt{
   display:flex;align-items:center;gap:13px;text-align:left;
@@ -670,7 +682,6 @@ function typesetMath(el){
 
 let state = null;
 let current = null;
-let currentShuffled = null;
 let answered = false;
 let temaForzado = null;
 let currentUser = null;  /* { token, data: { nombre, nombreCorto, createdAt, lastSeen, datasets } } */
@@ -1526,6 +1537,125 @@ function mdLite(src){
    SECCIÓN 19 · RONDA
    ═══════════════════════════════════════════════════════════════ */
 
+function normalizeAnswer(value){
+  return value.trim().toLowerCase().replace(/[‘’]/g, "'")
+    .replace(/[.,!?]+$/g, '').trim().replace(/\s+/g, ' ');
+}
+
+function renderAnswerControls(cont, problem){
+  if(!['escribir', 'ordenar', 'pares'].includes(problem.tipo)){
+    const currentShuffled = shuffleOptionsWithAnswer(problem.opts, problem.a);
+    currentShuffled.opts.forEach((op, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = '<span class="letter">' + 'ABCDEFGH'[i] + '</span><span class="txt">' + op + '</span>';
+      b.addEventListener('click', () => responder(i === currentShuffled.a, 1 / currentShuffled.opts.length, i, currentShuffled.a));
+      cont.appendChild(b);
+    });
+    return;
+  }
+  const form = document.createElement('form');
+  form.className = 'practice';
+  const submit = document.createElement('button');
+  submit.type = 'submit';
+  submit.textContent = 'Comprobar';
+  submit.disabled = true;
+  let evaluate;
+  let chance = 0;
+  if(problem.tipo === 'pares'){
+    const pairs = problem.pares;
+    const meanings = shuffleOptionsWithAnswer(pairs.map(pair => pair[1]), 0).opts;
+    const selects = pairs.map(([word]) => {
+      const label = document.createElement('label');
+      label.textContent = word;
+      const select = document.createElement('select');
+      select.add(new Option('Elegí el significado', ''));
+      meanings.forEach(m => select.add(new Option(m, m)));
+      label.append(select);
+      form.append(label);
+      return select;
+    });
+    form.addEventListener('change', () => {
+      const values = selects.map(el => el.value);
+      selects.forEach(el => Array.from(el.options).forEach(opt => {
+        opt.disabled = !!opt.value && opt.value !== el.value && values.includes(opt.value);
+      }));
+      submit.disabled = values.includes('');
+    });
+    chance = pairs.reduce((v, _, i) => v / (i + 1), 1);
+    evaluate = () => {
+      const results = selects.map((el, i) => {
+        const correct = el.value === pairs[i][1];
+        const note = document.createElement('small');
+        note.textContent = correct ? '✓ Correcto' : '✗ ' + pairs[i][1];
+        el.parentNode.append(note);
+        return correct;
+      });
+      return results.every(Boolean);
+    };
+  } else {
+    const solutions = [problem.opts[problem.a], ...(problem.acepta || [])].map(normalizeAnswer);
+    let read;
+    if(problem.tipo === 'escribir'){
+      const label = document.createElement('label');
+      label.textContent = 'Tu respuesta en inglés';
+      const input = document.createElement('input');
+      input.lang = 'en';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.setAttribute('autocorrect', 'off');
+      input.addEventListener('input', () => { submit.disabled = !input.value.trim(); });
+      label.append(input);
+      form.append(label);
+      read = () => input.value;
+    } else {
+      const cue = document.createElement('div');
+      cue.className = 'cue';
+      cue.textContent = 'Tocá las fichas en orden. Para devolver una, tocala de nuevo.';
+      const tray = document.createElement('div');
+      tray.className = 'tiles tray';
+      tray.setAttribute('aria-label', 'Frase armada');
+      tray.setAttribute('aria-live', 'polite');
+      const bank = document.createElement('div');
+      bank.className = 'tiles';
+      const words = problem.opts[problem.a].replace(/[.!?]+$/, '').split(/\s+/);
+      const mixed = shuffleOptionsWithAnswer(words, 0).opts;
+      if(solutions.includes(normalizeAnswer(mixed.join(' ')))) mixed.push(mixed.shift());
+      mixed.forEach(word => {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.textContent = word;
+        tile.addEventListener('click', () => {
+          (tile.parentNode === bank ? tray : bank).append(tile);
+          tile.focus();
+          submit.disabled = bank.childElementCount > 0;
+        });
+        bank.append(tile);
+      });
+      form.append(cue, tray, bank);
+      read = () => Array.from(tray.children, el => el.textContent).join(' ');
+      const counts = new Map();
+      let permutations = 1;
+      words.forEach((word, i) => {
+        const key = normalizeAnswer(word);
+        counts.set(key, (counts.get(key) || 0) + 1);
+        permutations *= (i + 1) / counts.get(key);
+      });
+      chance = Math.min(1, new Set(solutions).size / permutations);
+    }
+    evaluate = () => solutions.includes(normalizeAnswer(read()));
+  }
+  form.append(submit);
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if(submit.disabled || answered) return;
+    const correct = evaluate();
+    Array.from(form.elements).forEach(el => { el.disabled = true; });
+    responder(correct, chance);
+  });
+  cont.append(form);
+}
+
 function renderRound(){
   answered = false;
   current = pickProblem();
@@ -1550,16 +1680,9 @@ function renderRound(){
     nombreProblema(current) + ' · Dificultad ' + Math.round(pElo) + '</div>' +
     '<div class="q">' + current.q + '</div>';
 
-const cont = document.getElementById('options');
-cont.innerHTML = '';
-currentShuffled = shuffleOptionsWithAnswer(current.opts, current.a);
-currentShuffled.opts.forEach((op, i) => {
-  const b = document.createElement('button');
-  b.className = 'opt';
-  b.innerHTML = '<span class="letter">' + 'ABCDEFGH'[i] + '</span><span class="txt">' + op + '</span>';
-  b.addEventListener('click', () => responder(i));
-  cont.appendChild(b);
-});
+  const cont = document.getElementById('options');
+  cont.replaceChildren();
+  renderAnswerControls(cont, current);
 
   document.getElementById('feedback').className = 'feedback';
   document.getElementById('feedback').innerHTML = '';
@@ -1573,21 +1696,15 @@ currentShuffled.opts.forEach((op, i) => {
   typesetMath(cont);
 }
 
-function responder(indice){
+function responder(acierto, q, indice, indiceCorrecto){
   if(answered) return;
   answered = true;
 
   const temaActual = temaDe(current);
-  const acierto = (indice === currentShuffled.a);
   const pEloAntes = current.elo;
   const uTemaAntes = state.usuario.temaElo[temaActual] ?? META.eloStart;
   const S = acierto ? 1 : 0;
 
-  /* ─── Corrección por adivinanza en MCQ ───
-     Con N opciones, incluso sin saber nada acertás q = 1/N.
-     El ELO de ajedrez asume q = 0, así que comprimimos E. */
-  const N_OPTS = (currentShuffled.opts && currentShuffled.opts.length) || 4;
-  const q = 1 / N_OPTS;
   const adjE = (E_raw) => q + (1 - q) * E_raw;
 
   /* ─── ELO global ─── */
@@ -1648,7 +1765,7 @@ function responder(indice){
   const botones = [...document.querySelectorAll('.opt')];
   botones.forEach((b, i) => {
     b.disabled = true;
-    if(i === currentShuffled.a) b.classList.add('correct');
+    if(i === indiceCorrecto) b.classList.add('correct');
     else if(i === indice) b.classList.add('wrong');
     else b.classList.add('dim');
   });
@@ -1986,7 +2103,7 @@ function showToast(msg, isError = false){
 
 document.addEventListener('keydown', (e) => {
   /* Si no hay app (login screen), no procesar teclas de juego */
-  if(!state || !current) return;
+  if(!state || !current || e.target.closest?.('input, select, textarea')) return;
   if(!answered && ['1','2','3','4','5','6','7','8'].includes(e.key)){
     const i = parseInt(e.key) - 1;
     const botones = [...document.querySelectorAll('.opt')];

@@ -1,0 +1,1139 @@
+{
+  "meta": {
+    "id": "ingles",
+    "titulo": "Inglés",
+    "subtitulo": "Del inglés cotidiano a la lectura y la escritura avanzada",
+    "eloMin": 400,
+    "eloMax": 2200,
+    "eloStart": 600
+  },
+  "temas": [
+    "Conversación",
+    "Gramática",
+    "Vocabulario en contexto",
+    "Lectura",
+    "Escritura y precisión",
+    "Palabras y expresiones"
+  ],
+  "problemas": [
+    {
+      "id": 1,
+      "tema": "Conversación",
+      "elo": 480,
+      "q": "Te presentan a Sam por primera vez. ¿Cómo lo saludás?",
+      "opts": [
+        "Nice to meet you.",
+        "See you yesterday.",
+        "You're welcome."
+      ],
+      "a": 0,
+      "sol": "Se usa al conocer a alguien. «You're welcome» responde a un agradecimiento."
+    },
+    {
+      "id": 2,
+      "tema": "Conversación",
+      "elo": 560,
+      "q": "Presentate diciendo «Me llamo Ana».",
+      "opts": [
+        "My name is Ana.",
+        "My is name Ana."
+      ],
+      "a": 0,
+      "sol": "My name is Ana. — El posesivo my acompaña a name. El verbo is une el sujeto con el nombre.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 3,
+      "tema": "Conversación",
+      "elo": 650,
+      "q": "Completá el saludo de la mañana. Good ___, everyone!",
+      "opts": [
+        "morning",
+        "night"
+      ],
+      "a": 0,
+      "sol": "morning — Good morning se usa al saludar por la mañana.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 4,
+      "tema": "Conversación",
+      "elo": 750,
+      "q": "En una cafetería te preguntan «For here or to go?». Querés llevarte el café.",
+      "opts": [
+        "To go, please.",
+        "Here you go.",
+        "Yes, I do."
+      ],
+      "a": 0,
+      "sol": "To go indica que te llevás el pedido. Here you go se dice al entregar algo."
+    },
+    {
+      "id": 5,
+      "tema": "Conversación",
+      "elo": 850,
+      "q": "Pedí la cuenta con una pregunta que empiece con Could.",
+      "opts": [
+        "Could we have the bill please?",
+        "Could have we the bill please?"
+      ],
+      "a": 0,
+      "sol": "Could we have the bill please? — En una petición cortés, could precede al sujeto we.",
+      "tipo": "ordenar",
+      "acepta": [
+        "Could we please have the bill"
+      ]
+    },
+    {
+      "id": 6,
+      "tema": "Conversación",
+      "elo": 950,
+      "q": "No oíste bien. Completá con el verbo repeat. Could you ___ that, please?",
+      "opts": [
+        "repeat",
+        "repeated"
+      ],
+      "a": 0,
+      "sol": "repeat — Después de could you va el verbo en su forma base.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 7,
+      "tema": "Conversación",
+      "elo": 1080,
+      "q": "Un colega pregunta «Do you mind if I open the window?». Querés darle permiso de forma inequívoca.",
+      "opts": [
+        "Not at all. Go ahead.",
+        "I'd rather you didn't.",
+        "Actually, please keep it closed."
+      ],
+      "a": 0,
+      "sol": "Do you mind pregunta si te molesta. Not at all expresa que puede abrirla."
+    },
+    {
+      "id": 8,
+      "tema": "Conversación",
+      "elo": 1190,
+      "q": "Preguntá con cortesía dónde está la estación. Empezá con Could.",
+      "opts": [
+        "Could you tell me where the station is?",
+        "Could you tell me where is the station?"
+      ],
+      "a": 0,
+      "sol": "Could you tell me where the station is? — Dentro de la pregunta indirecta se conserva el orden the station is.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 9,
+      "tema": "Conversación",
+      "elo": 1320,
+      "q": "Alguien propone el viernes. Aceptá completando con el presente de work. Friday ___ for me.",
+      "opts": [
+        "works",
+        "work"
+      ],
+      "a": 0,
+      "sol": "works — Friday es singular. That works for me expresa que un plan te viene bien.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 10,
+      "tema": "Conversación",
+      "elo": 1460,
+      "q": "Te invitan a cenar hoy. Querés posponer la invitación sin rechazarla definitivamente.",
+      "opts": [
+        "Could I take a rain check?",
+        "It's on me.",
+        "Help yourself."
+      ],
+      "a": 0,
+      "sol": "Take a rain check propone aceptar la invitación en otra ocasión."
+    },
+    {
+      "id": 11,
+      "tema": "Conversación",
+      "elo": 1650,
+      "q": "Disculpate por interrumpir. Empezá con Sorry.",
+      "opts": [
+        "Sorry to interrupt but could I add something?",
+        "Sorry interrupt to but could I add something?"
+      ],
+      "a": 0,
+      "sol": "Sorry to interrupt but could I add something? — Sorry to interrupt introduce con cortesía una intervención.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 12,
+      "tema": "Conversación",
+      "elo": 1870,
+      "q": "En una reunión alguien dice «Let's play it by ear». ¿Qué propone?",
+      "opts": [
+        "Decidir sobre la marcha.",
+        "Escuchar una grabación.",
+        "Votar inmediatamente."
+      ],
+      "a": 0,
+      "sol": "Play it by ear significa adaptar la decisión a cómo se desarrollen las cosas."
+    },
+    {
+      "id": 13,
+      "tema": "Gramática",
+      "elo": 470,
+      "q": "Completá con el presente de be. I ___ from Córdoba.",
+      "opts": [
+        "am",
+        "is"
+      ],
+      "a": 0,
+      "sol": "am — I se combina con am en presente.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 14,
+      "tema": "Gramática",
+      "elo": 570,
+      "q": "Armá la pregunta «¿Vivís acá?».",
+      "opts": [
+        "Do you live here?",
+        "Live you do here?"
+      ],
+      "a": 0,
+      "sol": "Do you live here? — Para preguntar en presente simple con you se usa do seguido del sujeto y el verbo base.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 15,
+      "tema": "Gramática",
+      "elo": 670,
+      "q": "Corregí solo el verbo. My sister walk to school every day.",
+      "opts": [
+        "walks",
+        "walking"
+      ],
+      "a": 0,
+      "sol": "walks — En presente simple, la tercera persona singular agrega -s.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 16,
+      "tema": "Gramática",
+      "elo": 770,
+      "q": "Elegí la frase que describe una acción en curso ahora mismo.",
+      "opts": [
+        "They are cooking dinner.",
+        "They cook dinner every Sunday.",
+        "They cooked dinner yesterday."
+      ],
+      "a": 0,
+      "sol": "Are cooking combina be con la forma en -ing para mostrar una acción en desarrollo."
+    },
+    {
+      "id": 17,
+      "tema": "Gramática",
+      "elo": 880,
+      "q": "Usá el pasado de go. Yesterday we ___ to the museum.",
+      "opts": [
+        "went",
+        "gone"
+      ],
+      "a": 0,
+      "sol": "went — Went es el pasado simple de go. Gone es el participio.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 18,
+      "tema": "Gramática",
+      "elo": 1000,
+      "q": "Negá que compraste ese libro. Empezá con I.",
+      "opts": [
+        "I did not buy that book.",
+        "I did not bought that book."
+      ],
+      "a": 0,
+      "sol": "I did not buy that book. — Did ya lleva la marca de pasado. Buy queda en forma base.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 19,
+      "tema": "Gramática",
+      "elo": 1140,
+      "q": "Completá con since o for. We have lived here ___ 2021.",
+      "opts": [
+        "since",
+        "for"
+      ],
+      "a": 0,
+      "sol": "since — Since introduce el punto de inicio. For introduce una duración.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 20,
+      "tema": "Gramática",
+      "elo": 1280,
+      "q": "Llegaste tarde y el tren ya había partido. Elegí la secuencia correcta.",
+      "opts": [
+        "The train had left before I arrived.",
+        "I arrived before the train left.",
+        "The train will leave after I arrive."
+      ],
+      "a": 0,
+      "sol": "Had left ubica la partida antes de otro momento pasado."
+    },
+    {
+      "id": 21,
+      "tema": "Gramática",
+      "elo": 1450,
+      "q": "Formá la pasiva en pasado. Empezá con The bridge.",
+      "opts": [
+        "The bridge was built in May.",
+        "The bridge built was in May."
+      ],
+      "a": 0,
+      "sol": "The bridge was built in May. — La pasiva combina be con el participio. El participio de build es built.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 22,
+      "tema": "Gramática",
+      "elo": 1600,
+      "q": "Completá con el pasado perfecto de leave. If we ___ earlier, we would have caught the train.",
+      "opts": [
+        "had left",
+        "have left"
+      ],
+      "a": 0,
+      "sol": "had left — La condición irreal en el pasado se expresa con if más pasado perfecto.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 23,
+      "tema": "Gramática",
+      "elo": 1810,
+      "q": "Usá una sola palabra. She wishes she ___ told him the secret, but she did and now regrets it.",
+      "opts": [
+        "hadn't",
+        "hasn't"
+      ],
+      "a": 0,
+      "sol": "hadn't — Wish con pasado perfecto negativo expresa arrepentimiento por algo que sí ocurrió.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 24,
+      "tema": "Gramática",
+      "elo": 2050,
+      "q": "Empezá con Rarely y expresá «Rara vez hemos visto tal paciencia».",
+      "opts": [
+        "Rarely have we seen such patience.",
+        "Rarely we have seen such patience."
+      ],
+      "a": 0,
+      "sol": "Rarely have we seen such patience. — Al anteponer rarely en este registro se invierten el auxiliar y el sujeto.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 25,
+      "tema": "Vocabulario en contexto",
+      "elo": 500,
+      "q": "Escribí en inglés el día que sigue a Monday.",
+      "opts": [
+        "Tuesday",
+        "Thursday"
+      ],
+      "a": 0,
+      "sol": "Tuesday — La secuencia comienza Monday, Tuesday, Wednesday.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 26,
+      "tema": "Vocabulario en contexto",
+      "elo": 600,
+      "q": "En un cartel de una tienda, ¿qué significa «Closed»?",
+      "opts": [
+        "Que está cerrada.",
+        "Que está cerca.",
+        "Que está por abrir."
+      ],
+      "a": 0,
+      "sol": "Closed indica que el local está cerrado. Close también puede significar cerca, según el contexto."
+    },
+    {
+      "id": 27,
+      "tema": "Vocabulario en contexto",
+      "elo": 700,
+      "q": "Completá con borrow o lend. Can I ___ your pen for a minute?",
+      "opts": [
+        "borrow",
+        "lend"
+      ],
+      "a": 0,
+      "sol": "borrow — Borrow describe la acción de quien recibe algo prestado.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 28,
+      "tema": "Vocabulario en contexto",
+      "elo": 820,
+      "q": "Decí que tenés hambre. Usá hungry.",
+      "opts": [
+        "I am hungry.",
+        "I have hungry."
+      ],
+      "a": 0,
+      "sol": "I am hungry. — En inglés se usa be seguido del adjetivo hungry.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 29,
+      "tema": "Vocabulario en contexto",
+      "elo": 920,
+      "q": "Completá con el comparativo de cheap. This ticket is ___ than the other one.",
+      "opts": [
+        "cheaper",
+        "cheapest"
+      ],
+      "a": 0,
+      "sol": "cheaper — Cheap forma su comparativo con -er. Than introduce el segundo término.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 30,
+      "tema": "Vocabulario en contexto",
+      "elo": 1040,
+      "q": "Una receta pide «a pinch of salt». ¿Cuánta sal agregás?",
+      "opts": [
+        "Una pizca.",
+        "Una cucharada.",
+        "Una taza."
+      ],
+      "a": 0,
+      "sol": "A pinch es una cantidad pequeña que se puede tomar entre los dedos."
+    },
+    {
+      "id": 31,
+      "tema": "Vocabulario en contexto",
+      "elo": 1170,
+      "q": "Completá con make o do. Let's ___ a decision today.",
+      "opts": [
+        "make",
+        "do"
+      ],
+      "a": 0,
+      "sol": "make — La combinación habitual es make a decision.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 32,
+      "tema": "Vocabulario en contexto",
+      "elo": 1310,
+      "q": "Expresá que ya no queda leche. Empezá con We.",
+      "opts": [
+        "We have run out of milk.",
+        "We have run of out milk."
+      ],
+      "a": 0,
+      "sol": "We have run out of milk. — Run out of significa quedarse sin algo. Después de have se usa el participio run.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 33,
+      "tema": "Vocabulario en contexto",
+      "elo": 1460,
+      "q": "Tu supervisora llama a un presupuesto «a rough estimate». ¿Cómo interpretás la cifra?",
+      "opts": [
+        "Es aproximada.",
+        "Es definitiva.",
+        "Es un límite obligatorio."
+      ],
+      "a": 0,
+      "sol": "Rough describe aquí una estimación preliminar que puede cambiar."
+    },
+    {
+      "id": 34,
+      "tema": "Vocabulario en contexto",
+      "elo": 1590,
+      "q": "Completá con una partícula. We need to cut ___ on sugar. Queremos reducir el consumo.",
+      "opts": [
+        "down",
+        "out"
+      ],
+      "a": 0,
+      "sol": "down — Cut down on significa reducir el consumo. Cut out sugar indicaría eliminarlo.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 35,
+      "tema": "Vocabulario en contexto",
+      "elo": 1790,
+      "q": "«The extra fee was waived». ¿Qué ocurrió con el cargo?",
+      "opts": [
+        "Se decidió no cobrarlo.",
+        "Se pagó por adelantado.",
+        "Se duplicó."
+      ],
+      "a": 0,
+      "sol": "To waive a fee significa renunciar a cobrar ese cargo."
+    },
+    {
+      "id": 36,
+      "tema": "Vocabulario en contexto",
+      "elo": 2000,
+      "q": "Elegí affect o effect y escribilo en forma base. The board hopes to ___ lasting change, es decir, producir un cambio duradero.",
+      "opts": [
+        "effect",
+        "affect"
+      ],
+      "a": 0,
+      "sol": "effect — El verbo effect significa producir o llevar a cabo. Affect significa influir en algo.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 37,
+      "tema": "Lectura",
+      "elo": 490,
+      "q": "«Open Monday to Friday». ¿Podés entrar un martes durante el horario de atención?",
+      "opts": [
+        "Sí, está incluido.",
+        "Solo con reserva.",
+        "Solo los fines de semana."
+      ],
+      "a": 0,
+      "sol": "Tuesday está dentro del intervalo de Monday a Friday."
+    },
+    {
+      "id": 38,
+      "tema": "Lectura",
+      "elo": 580,
+      "q": "«Meet me at gate six.» Escribí con letras en inglés el número de la puerta.",
+      "opts": [
+        "six",
+        "seven"
+      ],
+      "a": 0,
+      "sol": "six — Gate six es la puerta seis.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 39,
+      "tema": "Lectura",
+      "elo": 690,
+      "q": "«Please leave your key at reception before you go.» ¿Dónde dejás la llave?",
+      "opts": [
+        "En recepción.",
+        "En la habitación.",
+        "En la puerta de salida."
+      ],
+      "a": 0,
+      "sol": "At reception indica el lugar y before you go indica cuándo."
+    },
+    {
+      "id": 40,
+      "tema": "Lectura",
+      "elo": 800,
+      "q": "«Maya takes the bus to work but walks home.» Copiá el verbo que dice cómo vuelve.",
+      "opts": [
+        "walks",
+        "takes"
+      ],
+      "a": 0,
+      "sol": "walks — Walks home quiere decir que vuelve caminando. El colectivo corresponde al viaje de ida.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 41,
+      "tema": "Lectura",
+      "elo": 930,
+      "q": "«Buy two sandwiches and get the cheaper one free.» Comprás uno de £4 y otro de £6. ¿Cuánto pagás?",
+      "opts": [
+        "£6",
+        "£4",
+        "£10"
+      ],
+      "a": 0,
+      "sol": "El más barato queda gratis, así que solo pagás el de seis libras."
+    },
+    {
+      "id": 42,
+      "tema": "Lectura",
+      "elo": 1050,
+      "q": "«The class was put off until Friday.» Copiá las dos palabras que significan «pospuesta».",
+      "opts": [
+        "put off",
+        "until Friday"
+      ],
+      "a": 0,
+      "sol": "put off — Put off es un verbo compuesto que significa posponer.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 43,
+      "tema": "Lectura",
+      "elo": 1180,
+      "q": "«The last ferry leaves at eight, unless the wind picks up.» ¿Qué podría cambiar la salida?",
+      "opts": [
+        "Que aumente el viento.",
+        "Que baje el precio.",
+        "Que el barco se llene."
+      ],
+      "a": 0,
+      "sol": "Unless introduce una excepción. Picks up indica aquí que el viento se intensifica."
+    },
+    {
+      "id": 44,
+      "tema": "Lectura",
+      "elo": 1330,
+      "q": "«Although the room was small, it was bright.» Copiá el conector que introduce la concesión.",
+      "opts": [
+        "Although",
+        "bright"
+      ],
+      "a": 0,
+      "sol": "Although — Although equivale aquí a «aunque» y contrapone tamaño y luminosidad.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 45,
+      "tema": "Lectura",
+      "elo": 1470,
+      "q": "«Tickets are refundable provided that you cancel 48 hours in advance.» Cancelás un día antes. ¿Qué dice la condición?",
+      "opts": [
+        "No cumplís el plazo para el reembolso.",
+        "Te corresponde un reembolso total.",
+        "Podés cancelar después del evento."
+      ],
+      "a": 0,
+      "sol": "Provided that establece una condición. Un día equivale a 24 horas y se exigen 48."
+    },
+    {
+      "id": 46,
+      "tema": "Lectura",
+      "elo": 1630,
+      "q": "«I wouldn't say the pilot failed, but I wouldn't roll it out just yet.» ¿Qué postura expresa?",
+      "opts": [
+        "Prefiere esperar antes de ampliarlo.",
+        "Considera que el piloto fracasó.",
+        "Quiere implementarlo de inmediato."
+      ],
+      "a": 0,
+      "sol": "Roll it out significa extender la implementación. Just yet indica que todavía es pronto."
+    },
+    {
+      "id": 47,
+      "tema": "Lectura",
+      "elo": 1850,
+      "q": "«The proposal is feasible, albeit costly.» Copiá la palabra que equivale a «aunque».",
+      "opts": [
+        "albeit",
+        "feasible"
+      ],
+      "a": 0,
+      "sol": "albeit — Albeit introduce una concesión breve. La propuesta es viable, aunque costosa.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 48,
+      "tema": "Lectura",
+      "elo": 2040,
+      "q": "«The survey suggests a link, though the authors stop short of claiming that one factor causes the other.» ¿Qué concluyen los autores?",
+      "opts": [
+        "Se observa una asociación y queda abierta la causalidad.",
+        "Demostraron una relación causal.",
+        "Descartaron cualquier relación."
+      ],
+      "a": 0,
+      "sol": "Stop short of claiming indica que los autores evitan llegar a esa afirmación."
+    },
+    {
+      "id": 49,
+      "tema": "Escritura y precisión",
+      "elo": 510,
+      "q": "Escribí «Esta es mi mochila» con las fichas.",
+      "opts": [
+        "This is my backpack.",
+        "This my is backpack."
+      ],
+      "a": 0,
+      "sol": "This is my backpack. — This is presenta un objeto singular. My aparece delante del sustantivo.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 50,
+      "tema": "Escritura y precisión",
+      "elo": 610,
+      "q": "Corregí solo el artículo. She has <b>a</b> umbrella.",
+      "opts": [
+        "an",
+        "the"
+      ],
+      "a": 0,
+      "sol": "an — Umbrella empieza con sonido vocálico y lleva el artículo indefinido an.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 51,
+      "tema": "Escritura y precisión",
+      "elo": 710,
+      "q": "Escribí el plural de child.",
+      "opts": [
+        "children",
+        "childs"
+      ],
+      "a": 0,
+      "sol": "children — Children es un plural irregular.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 52,
+      "tema": "Escritura y precisión",
+      "elo": 810,
+      "q": "Preguntá cuánto cuesta esto. Empezá con How much.",
+      "opts": [
+        "How much does this cost?",
+        "How much this does cost?"
+      ],
+      "a": 0,
+      "sol": "How much does this cost? — Para esta pregunta se usa does después de how much, seguido del sujeto this.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 53,
+      "tema": "Escritura y precisión",
+      "elo": 940,
+      "q": "Corregí la palabra destacada. There are two <b>boxs</b> on the table.",
+      "opts": [
+        "boxes",
+        "boxies"
+      ],
+      "a": 0,
+      "sol": "boxes — Los sustantivos terminados en -x forman el plural añadiendo -es.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 54,
+      "tema": "Escritura y precisión",
+      "elo": 1070,
+      "q": "Preguntá de quién es esta chaqueta. Empezá con Whose.",
+      "opts": [
+        "Whose jacket is this?",
+        "Whose is jacket this?"
+      ],
+      "a": 0,
+      "sol": "Whose jacket is this? — Whose expresa posesión y acompaña al nombre jacket.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 55,
+      "tema": "Escritura y precisión",
+      "elo": 1210,
+      "q": "Reemplazá solo la palabra en negrita. I'm looking forward to <b>meet</b> you.",
+      "opts": [
+        "meeting",
+        "met"
+      ],
+      "a": 0,
+      "sol": "meeting — To funciona aquí como preposición, por eso el verbo que sigue toma -ing.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 56,
+      "tema": "Escritura y precisión",
+      "elo": 1360,
+      "q": "Pedí que te avisen si cambia la fecha. Empezá con Please.",
+      "opts": [
+        "Please let me know if the date changes.",
+        "Please let know me if the date changes."
+      ],
+      "a": 0,
+      "sol": "Please let me know if the date changes. — Let me know significa «avisame». El singular the date requiere changes.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 57,
+      "tema": "Escritura y precisión",
+      "elo": 1510,
+      "q": "Corregí solo el posesivo. The company changed <b>it's</b> name.",
+      "opts": [
+        "its",
+        "it is"
+      ],
+      "a": 0,
+      "sol": "its — Its indica posesión. It's es la contracción de it is o it has.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 58,
+      "tema": "Escritura y precisión",
+      "elo": 1690,
+      "q": "Escribí «Deberías habérmelo dicho». Empezá con You.",
+      "opts": [
+        "You should have told me.",
+        "You should told have me."
+      ],
+      "a": 0,
+      "sol": "You should have told me. — Should have seguido del participio told expresa un reproche sobre el pasado.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 59,
+      "tema": "Escritura y precisión",
+      "elo": 1880,
+      "q": "Reemplazá el verbo por el subjuntivo formal. They recommend that he <b>is</b> present.",
+      "opts": [
+        "be",
+        "was"
+      ],
+      "a": 0,
+      "sol": "be — En el subjuntivo mandativo formal se usa la forma base be para todas las personas.",
+      "tipo": "escribir"
+    },
+    {
+      "id": 60,
+      "tema": "Escritura y precisión",
+      "elo": 2100,
+      "q": "Empezá con Had y expresá «Si lo hubiera sabido, habría esperado».",
+      "opts": [
+        "Had I known I would have waited.",
+        "Had I knew I would have waited."
+      ],
+      "a": 0,
+      "sol": "Had I known I would have waited. — Had I known equivale a If I had known. La consecuencia usa would have más participio.",
+      "tipo": "ordenar"
+    },
+    {
+      "id": 61,
+      "tema": "Palabras y expresiones",
+      "elo": 520,
+      "tipo": "pares",
+      "q": "En casa. Uní cada expresión en inglés con su significado.",
+      "pares": [
+        [
+          "kitchen",
+          "cocina"
+        ],
+        [
+          "bedroom",
+          "dormitorio"
+        ],
+        [
+          "bathroom",
+          "baño"
+        ]
+      ],
+      "opts": [
+        "cocina · dormitorio · baño",
+        "dormitorio · baño · cocina",
+        "baño · dormitorio · cocina"
+      ],
+      "a": 0,
+      "sol": "kitchen → cocina / bedroom → dormitorio / bathroom → baño."
+    },
+    {
+      "id": 62,
+      "tema": "Palabras y expresiones",
+      "elo": 630,
+      "tipo": "pares",
+      "q": "Por la ciudad. Uní cada expresión en inglés con su significado.",
+      "pares": [
+        [
+          "corner",
+          "esquina"
+        ],
+        [
+          "bridge",
+          "puente"
+        ],
+        [
+          "square",
+          "plaza"
+        ]
+      ],
+      "opts": [
+        "esquina · puente · plaza",
+        "puente · plaza · esquina",
+        "plaza · puente · esquina"
+      ],
+      "a": 0,
+      "sol": "corner → esquina / bridge → puente / square → plaza."
+    },
+    {
+      "id": 63,
+      "tema": "Palabras y expresiones",
+      "elo": 730,
+      "tipo": "pares",
+      "q": "Una jornada de viaje. Uní cada expresión en inglés con su significado.",
+      "pares": [
+        [
+          "ticket office",
+          "boletería"
+        ],
+        [
+          "platform",
+          "andén"
+        ],
+        [
+          "waiting room",
+          "sala de espera"
+        ]
+      ],
+      "opts": [
+        "boletería · andén · sala de espera",
+        "andén · sala de espera · boletería",
+        "sala de espera · andén · boletería"
+      ],
+      "a": 0,
+      "sol": "ticket office → boletería / platform → andén / waiting room → sala de espera."
+    },
+    {
+      "id": 64,
+      "tema": "Palabras y expresiones",
+      "elo": 840,
+      "tipo": "pares",
+      "q": "Al cocinar. Uní cada expresión en inglés con su significado.",
+      "pares": [
+        [
+          "boil",
+          "hervir"
+        ],
+        [
+          "peel",
+          "pelar"
+        ],
+        [
+          "stir",
+          "revolver"
+        ]
+      ],
+      "opts": [
+        "hervir · pelar · revolver",
+        "pelar · revolver · hervir",
+        "revolver · pelar · hervir"
+      ],
+      "a": 0,
+      "sol": "boil → hervir / peel → pelar / stir → revolver."
+    },
+    {
+      "id": 65,
+      "tema": "Palabras y expresiones",
+      "elo": 980,
+      "tipo": "pares",
+      "q": "El pronóstico. Uní cada expresión en inglés con su significado.",
+      "pares": [
+        [
+          "drizzle",
+          "llovizna"
+        ],
+        [
+          "fog",
+          "niebla"
+        ],
+        [
+          "hail",
+          "granizo"
+        ]
+      ],
+      "opts": [
+        "llovizna · niebla · granizo",
+        "niebla · granizo · llovizna",
+        "granizo · niebla · llovizna"
+      ],
+      "a": 0,
+      "sol": "drizzle → llovizna / fog → niebla / hail → granizo."
+    },
+    {
+      "id": 66,
+      "tema": "Palabras y expresiones",
+      "elo": 1120,
+      "tipo": "pares",
+      "q": "En el aeropuerto. Uní cada expresión en inglés con su significado.",
+      "pares": [
+        [
+          "boarding pass",
+          "tarjeta de embarque"
+        ],
+        [
+          "baggage claim",
+          "retiro de equipaje"
+        ],
+        [
+          "customs",
+          "aduana"
+        ]
+      ],
+      "opts": [
+        "tarjeta de embarque · retiro de equipaje · aduana",
+        "retiro de equipaje · aduana · tarjeta de embarque",
+        "aduana · retiro de equipaje · tarjeta de embarque"
+      ],
+      "a": 0,
+      "sol": "boarding pass → tarjeta de embarque / baggage claim → retiro de equipaje / customs → aduana."
+    },
+    {
+      "id": 67,
+      "tema": "Palabras y expresiones",
+      "elo": 1260,
+      "tipo": "pares",
+      "q": "Hablar de plazos. Uní cada expresión en inglés con su significado.",
+      "pares": [
+        [
+          "by Friday",
+          "a más tardar el viernes"
+        ],
+        [
+          "until Friday",
+          "hasta el viernes"
+        ],
+        [
+          "from Friday onward",
+          "desde el viernes en adelante"
+        ]
+      ],
+      "opts": [
+        "a más tardar el viernes · hasta el viernes · desde el viernes en adelante",
+        "hasta el viernes · desde el viernes en adelante · a más tardar el viernes",
+        "desde el viernes en adelante · hasta el viernes · a más tardar el viernes"
+      ],
+      "a": 0,
+      "sol": "by Friday → a más tardar el viernes / until Friday → hasta el viernes / from Friday onward → desde el viernes en adelante."
+    },
+    {
+      "id": 68,
+      "tema": "Palabras y expresiones",
+      "elo": 1390,
+      "tipo": "pares",
+      "q": "Describir materiales. Uní cada expresión en inglés con su significado.",
+      "pares": [
+        [
+          "brittle",
+          "quebradizo"
+        ],
+        [
+          "stiff",
+          "rígido"
+        ],
+        [
+          "waterproof",
+          "impermeable"
+        ]
+      ],
+      "opts": [
+        "quebradizo · rígido · impermeable",
+        "rígido · impermeable · quebradizo",
+        "impermeable · rígido · quebradizo"
+      ],
+      "a": 0,
+      "sol": "brittle → quebradizo / stiff → rígido / waterproof → impermeable."
+    },
+    {
+      "id": 69,
+      "tema": "Palabras y expresiones",
+      "elo": 1530,
+      "tipo": "pares",
+      "q": "Verbos de investigación. Uní cada expresión en inglés con su significado.",
+      "pares": [
+        [
+          "rule out",
+          "descartar"
+        ],
+        [
+          "look into",
+          "investigar"
+        ],
+        [
+          "back up a claim",
+          "respaldar una afirmación"
+        ]
+      ],
+      "opts": [
+        "descartar · investigar · respaldar una afirmación",
+        "investigar · respaldar una afirmación · descartar",
+        "respaldar una afirmación · investigar · descartar"
+      ],
+      "a": 0,
+      "sol": "rule out → descartar / look into → investigar / back up a claim → respaldar una afirmación."
+    },
+    {
+      "id": 70,
+      "tema": "Palabras y expresiones",
+      "elo": 1720,
+      "tipo": "pares",
+      "q": "En una negociación. Uní cada expresión en inglés con su significado.",
+      "pares": [
+        [
+          "meet halfway",
+          "llegar a un punto medio"
+        ],
+        [
+          "stand firm",
+          "mantenerse firme"
+        ],
+        [
+          "give in",
+          "ceder"
+        ]
+      ],
+      "opts": [
+        "llegar a un punto medio · mantenerse firme · ceder",
+        "mantenerse firme · ceder · llegar a un punto medio",
+        "ceder · mantenerse firme · llegar a un punto medio"
+      ],
+      "a": 0,
+      "sol": "meet halfway → llegar a un punto medio / stand firm → mantenerse firme / give in → ceder."
+    },
+    {
+      "id": 71,
+      "tema": "Palabras y expresiones",
+      "elo": 1900,
+      "tipo": "pares",
+      "q": "Conectores de un argumento. Uní cada expresión en inglés con su significado.",
+      "pares": [
+        [
+          "nevertheless",
+          "sin embargo"
+        ],
+        [
+          "consequently",
+          "por consiguiente"
+        ],
+        [
+          "likewise",
+          "del mismo modo"
+        ]
+      ],
+      "opts": [
+        "sin embargo · por consiguiente · del mismo modo",
+        "por consiguiente · del mismo modo · sin embargo",
+        "del mismo modo · por consiguiente · sin embargo"
+      ],
+      "a": 0,
+      "sol": "nevertheless → sin embargo / consequently → por consiguiente / likewise → del mismo modo."
+    },
+    {
+      "id": 72,
+      "tema": "Palabras y expresiones",
+      "elo": 2090,
+      "tipo": "pares",
+      "q": "Matices de una postura. Uní cada expresión en inglés con su significado.",
+      "pares": [
+        [
+          "tentative",
+          "provisional"
+        ],
+        [
+          "misleading",
+          "engañoso"
+        ],
+        [
+          "compelling",
+          "convincente"
+        ]
+      ],
+      "opts": [
+        "provisional · engañoso · convincente",
+        "engañoso · convincente · provisional",
+        "convincente · engañoso · provisional"
+      ],
+      "a": 0,
+      "sol": "tentative → provisional / misleading → engañoso / compelling → convincente."
+    }
+  ]
+}
